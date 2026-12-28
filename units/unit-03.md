@@ -413,6 +413,11 @@ In UML an association is a plain line between two classes. Its parts are:
 
 In a domain model an association is **not** a data flow, a foreign key or a software pointer. It only says "this connection is real and must be remembered". So domain models have **no arrowheads** (navigability is a design decision, Unit 4).
 
+| Notation | Symbol | Notation | Symbol |
+|--------------------|------------------------------|--------------------|------------------------------|
+| Name and reading direction | ![Name and reading direction](notation/cls_assoc.png){width=1.55in} | Multiplicity | ![Multiplicity](notation/cls_mult.png){width=1.55in} |
+| Role name | ![Role name](notation/cls_role.png){width=1.55in} |   |   |
+
 ### Multiplicity
 | Notation | Meaning | Example (at one moment) |
 |---|---|---|
@@ -655,21 +660,21 @@ An **action** is a single step in an activity. An **activity** is the whole beha
 In plain words: an activity diagram is a flowchart with extra powers. It can show steps that run **at the same time**, and **who** does each step.
 
 ### Notation
-| Element | UML symbol | Meaning |
-|---|---|---|
-| Initial node | small filled black circle | where the flow starts |
-| Action | rounded rectangle with a verb phrase | one step: "Scan item" |
-| Control flow | arrow | "then": the next step starts when this one ends |
-| Decision node | diamond with one flow in and several out, each with a **guard** in square brackets, such as `[more items]` | exactly one outgoing flow is taken, the one whose guard is true |
-| Merge node | diamond with several flows in and one out | joins alternative paths back together; does not wait |
-| Fork | thick black bar, one flow in, several out | the flows that leave it run **in parallel** |
-| Join | thick black bar, several flows in, one out | waits until **all** incoming flows have arrived, then continues |
-| Activity final | filled circle inside a ring (bull's-eye) | the whole activity ends |
-| Flow final | circle with an X | only this one flow ends; others go on |
-| Object node | plain rectangle on a flow, such as `Purchase order` | an object produced by one action and used by the next |
-| Partition (swimlane) | a column or row with a name at the top | all actions in it are done by that person, role or system |
-| Time event | hourglass | the flow starts or waits at a time ("every night at 10 pm") |
-| Call activity (rake) | rake symbol inside an action | the action is a whole activity drawn in another diagram |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Initial node | ![Initial node](notation/act_initial.png){width=1.55in} | small filled black circle | where the flow starts |
+| Action | ![Action](notation/act_action.png){width=1.55in} | rounded rectangle with a verb phrase | one step: "Scan item" |
+| Control flow | ![Control flow](notation/act_flow.png){width=1.55in} | arrow | "then": the next step starts when this one ends |
+| Decision node | ![Decision node](notation/act_decision.png){width=1.55in} | diamond with one flow in and several out, each with a **guard** in square brackets, such as `[more items]` | exactly one outgoing flow is taken, the one whose guard is true |
+| Merge node | ![Merge node](notation/act_merge.png){width=1.55in} | diamond with several flows in and one out | joins alternative paths back together; does not wait |
+| Fork | ![Fork](notation/act_fork.png){width=1.55in} | thick black bar, one flow in, several out | the flows that leave it run **in parallel** |
+| Join | ![Join](notation/act_join.png){width=1.55in} | thick black bar, several flows in, one out | waits until **all** incoming flows have arrived, then continues |
+| Activity final | ![Activity final](notation/act_final.png){width=1.55in} | filled circle inside a ring (bull's-eye) | the whole activity ends |
+| Flow final | ![Flow final](notation/act_flowfinal.png){width=1.55in} | circle with an X | only this one flow ends; others go on |
+| Object node | ![Object node](notation/act_object.png){width=1.55in} | plain rectangle on a flow, such as `Purchase order` | an object produced by one action and used by the next |
+| Partition (swimlane) | ![Partition (swimlane)](notation/act_partition.png){width=1.55in} | a column or row with a name at the top | all actions in it are done by that person, role or system |
+| Time event | ![Time event](notation/act_time.png){width=1.55in} | hourglass | the flow starts or waits at a time ("every night at 10 pm") |
+| Call activity (rake) | ![Call activity (rake)](notation/act_call.png){width=1.55in} | rake symbol inside an action | the action is a whole activity drawn in another diagram |
 
 UML 2 explains the meaning with **tokens**. Imagine a coin moving along the arrows. An action runs when a token has arrived on each of its incoming flows; that is why alternative paths must meet at a merge node first. A decision sends the token down one path. A fork makes a copy of the token for each outgoing flow, so several actions run at once. A join waits until a token has arrived on *every* incoming flow, then sends one token on.
 
@@ -828,6 +833,12 @@ In analysis you decide *what* the system must do, not *how*, so internal objects
 - A **return** (the system's reply) is a dashed arrow back, labelled with the data returned: `description, total`. Returns are optional; show them when the reply matters.
 - A **loop frame** (a box labelled `loop` with a guard such as `[more items]`) encloses events that repeat.
 - An **external system** (a bank, an accounting system) gets its own lifeline when the system sends it requests.
+
+| Notation | Symbol | Notation | Symbol |
+|--------------------|------------------------------|--------------------|------------------------------|
+| Actor and system lifelines | ![Actor and system lifelines](notation/ssd_lifelines.png){width=1.55in} | System event | ![System event](notation/ssd_event.png){width=1.55in} |
+| Return | ![Return](notation/ssd_return.png){width=1.55in} | Loop frame | ![Loop frame](notation/sq_loop.png){width=1.55in} |
+| External system | ![External system](notation/ssd_external.png){width=1.55in} |   |   |
 
 UML diagrams in this course write operations in PascalCase, the same as the C# methods (`EnterItem`); Larman's book writes them in camelCase (`enterItem`).
 

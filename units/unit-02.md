@@ -207,6 +207,12 @@ flowchart TB
 
 **Annotational things** explain. The only one is the **note**: a rectangle with a folded corner, joined by a dashed line to the element it explains.
 
+| Notation | Symbol | Notation | Symbol |
+|--------------------|------------------------------|--------------------|------------------------------|
+| Interaction | ![Interaction](notation/sq_sync.png){width=1.55in} | State machine | ![State machine](notation/st_transition.png){width=1.55in} |
+| Activity | ![Activity](notation/act_flow.png){width=1.55in} | Package | ![Package](notation/pkg_package.png){width=1.55in} |
+| Note | ![Note](notation/cls_note.png){width=1.55in} |   |   |
+
 ### Relationships
 ::: definition
 UML has four basic kinds of relationship between things:
@@ -238,6 +244,12 @@ A class is a rectangle with three compartments: **name**, **attributes**, **oper
 - **Operation** syntax: `visibility name(parameter : Type) : ReturnType`, for example `+ MakeLineItem(desc : ProductDescription, quantity : Integer)`.
 - A **static** (class-level) member is underlined. An **abstract** class or operation is written in *italics*, or marked `{abstract}`.
 - An **object** is drawn as a rectangle with its name **underlined**, in the form `objectName : ClassName`, for example <u>sale1043 : Sale</u>, with attribute *values* instead of types.
+
+| Notation | Symbol | Notation | Symbol |
+|--------------------|------------------------------|--------------------|------------------------------|
+| Visibility | ![Visibility](notation/cls_visibility.png){width=1.55in} | Attribute | ![Attribute](notation/cls_attribute.png){width=1.55in} |
+| Operation | ![Operation](notation/cls_operation.png){width=1.55in} | Static member | ![Static member](notation/cls_static.png){width=1.55in} |
+| Abstract class | ![Abstract class](notation/cls_abstract.png){width=1.55in} | Object | ![Object](notation/obj_object.png){width=1.55in} |
 
 **Multiplicity** says how many objects can be at one end of an association:
 
@@ -624,6 +636,11 @@ At Sagarmatha Mart, every sale and every return needs the product looked up by b
 - **Generalization**: a relationship between a general element and a more specific one; the specific one inherits everything of the general one and may add or change. It applies to classes, actors and use cases. Drawn as a solid line with a hollow triangle at the general element.
 - **Specialization**: the same relationship seen from the other direction: creating a more specific element (subclass, child actor, child use case) from a general one by adding or changing features.
 :::
+
+| Notation | Symbol | Notation | Symbol |
+|--------------------|------------------------------|--------------------|------------------------------|
+| Include | ![Include](notation/uc_include.png){width=1.55in} | Extend | ![Extend](notation/uc_extend.png){width=1.55in} |
+| Extension point | ![Extension point](notation/uc_extpoint.png){width=1.55in} | Generalization (actors) | ![Generalization (actors)](notation/uc_gen.png){width=1.55in} |
 
 Plainly: **include** says "this always happens, and it is written once, over there"; **extend** says "sometimes, extra steps are plugged in here"; **generalization** says "these are kinds of that".
 

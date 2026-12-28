@@ -1223,15 +1223,15 @@ In plain words: the object is like a ticket at a bus counter. It is *Booked*, th
 
 ### Notation
 
-| Element | UML symbol | Meaning |
-|---|---|---|
-| Initial pseudostate | Small filled circle | Where the object's life starts |
-| State | Rounded rectangle with a name | A condition the object stays in for a while |
-| Final state | Filled circle inside a ring (bull's-eye) | The object's life (in this machine) is over |
-| Transition | Arrow labelled `event [guard] / action` | Move to the target state when the event occurs and the guard is true |
-| Self-transition | Arrow from a state back to itself | The event is handled, but the state stays the same |
-| Internal activities | `entry /`, `do /`, `exit /` lines inside the state box | Work done on entering, while in, or on leaving the state |
-| Composite state | A state box containing a smaller state machine | Substates that share outgoing transitions |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Initial pseudostate | ![Initial pseudostate](notation/st_initial.png){width=1.55in} | Small filled circle | Where the object's life starts |
+| State | ![State](notation/st_state.png){width=1.55in} | Rounded rectangle with a name | A condition the object stays in for a while |
+| Final state | ![Final state](notation/st_final.png){width=1.55in} | Filled circle inside a ring (bull's-eye) | The object's life (in this machine) is over |
+| Transition | ![Transition](notation/st_transition.png){width=1.55in} | Arrow labelled `event [guard] / action` | Move to the target state when the event occurs and the guard is true |
+| Self-transition | ![Self-transition](notation/st_self.png){width=1.55in} | Arrow from a state back to itself | The event is handled, but the state stays the same |
+| Internal activities | ![Internal activities](notation/st_internal.png){width=1.55in} | `entry /`, `do /`, `exit /` lines inside the state box | Work done on entering, while in, or on leaving the state |
+| Composite state | ![Composite state](notation/st_composite.png){width=1.55in} | A state box containing a smaller state machine | Substates that share outgoing transitions |
 
 All three parts of a transition label are optional. `MakePayment(amount) [amount >= total] / record payment` reads: "when `MakePayment` arrives, *if* the amount covers the total, record the payment and move".
 
@@ -1599,6 +1599,13 @@ Code and fragments match closely, so you can read one from the other (Unit 5 goe
 - A **condition** is written in brackets before the message: `1 [item found]: MakeLineItem(...)`. Two alternative branches are often numbered `1a` and `1b`.
 - **Iteration** is shown with an asterisk: `1.1 *[i = 1..n]: GetSubtotal()`.
 
+| Notation | Symbol | Notation | Symbol |
+|--------------------|------------------------------|--------------------|------------------------------|
+| Object | ![Object](notation/cm_object.png){width=1.55in} | Link | ![Link](notation/cm_link.png){width=1.55in} |
+| Message | ![Message](notation/cm_message.png){width=1.55in} | Nested number | ![Nested number](notation/cm_nested.png){width=1.55in} |
+| Condition | ![Condition](notation/cm_cond.png){width=1.55in} | Alternative branches | ![Alternative branches](notation/cm_alt.png){width=1.55in} |
+| Iteration | ![Iteration](notation/cm_iter.png){width=1.55in} |   |   |
+
 Mermaid cannot draw communication diagrams, so Figure 4.18 uses a flowchart: each box is an object and each arrow is a link with its numbered message. In real UML the message arrow is drawn *beside* a plain link line.
 
 ```mermaid
@@ -1680,6 +1687,12 @@ A **node** is a computational resource on which software runs: a **device** (phy
 ### Component diagrams
 In UML 2 a component is a rectangle with the keyword «component» (or a small component icon, a box with two tabs, in its corner). A **provided interface** is drawn as a **lollipop** (a line ending in a circle) and a **required interface** as a **socket** (a line ending in a half-circle). When one component's socket holds another's lollipop, they are joined by an **assembly connector**. A component may also have **ports**, small squares on its edge through which its interfaces pass.
 
+| Notation | Symbol | Notation | Symbol |
+|--------------------|------------------------------|--------------------|------------------------------|
+| Component | ![Component](notation/cmp_component.png){width=1.55in} | Provided interface | ![Provided interface](notation/cmp_provided.png){width=1.55in} |
+| Required interface | ![Required interface](notation/cmp_required.png){width=1.55in} | Assembly connector | ![Assembly connector](notation/cmp_assembly.png){width=1.55in} |
+| Port | ![Port](notation/cmp_port.png){width=1.55in} |   |   |
+
 ```mermaid
 %% caption: Figure 4.20 — Component diagram of the POS (approximation)
 flowchart LR
@@ -1694,6 +1707,12 @@ Mermaid has no lollipops or sockets, so Figure 4.20 draws each assembly as an ar
 
 ### Deployment diagrams
 In a deployment diagram a node is a 3-D box. A device is marked «device»; an execution environment, drawn inside the device that hosts it, is marked «executionEnvironment» (or a more specific keyword such as «database server»). Artifacts are rectangles with the keyword «artifact» placed inside the node they are deployed to. A **communication path** between nodes is a line, often labelled with its protocol, such as «HTTPS» or «TCP/IP».
+
+| Notation | Symbol | Notation | Symbol |
+|--------------------|------------------------------|--------------------|------------------------------|
+| Node | ![Node](notation/dep_node.png){width=1.55in} | Device | ![Device](notation/dep_device.png){width=1.55in} |
+| Execution environment | ![Execution environment](notation/dep_execenv.png){width=1.55in} | Artifact | ![Artifact](notation/dep_artifact.png){width=1.55in} |
+| Communication path | ![Communication path](notation/dep_path.png){width=1.55in} |   |   |
 
 ```mermaid
 %% caption: Figure 4.21 — Deployment diagram for one Sagarmatha Mart branch (approximation)

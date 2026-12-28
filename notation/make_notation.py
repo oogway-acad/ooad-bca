@@ -215,7 +215,7 @@ def two(left="A", right="B", y=22, w=46, h=24, W=160):
 
 # A.1 class
 S["cls_class"] = (160, 72, classbox(25, 4, 110, "Sale", ["- date : DateTime"], ["+ GetTotal() : Money"]))
-S["cls_abstract"] = (160, 56, classbox(30, 4, 100, "Payment", [], [], style="bi") + T(80, 50, "or  Payment {abstract}", 9))
+S["cls_abstract"] = (160, 56, classbox(4, 10, 70, "Payment", [], [], style="bi") + T(80, 30, "or", 9) + R(88, 10, 70, 36) + T(123, 25, "Payment", 10, style="b") + T(123, 38, "{abstract}", 9))
 S["cls_interface"] = (160, 64, classbox(10, 4, 140, "ITaxCalculator", [], ["+ GetTaxes(s : Sale)"], stereo="«interface»"))
 S["cls_attribute"] = (160, 44, R(15, 6, 130, 26) + T(80, 23, "- quantity : Integer", 11))
 S["cls_operation"] = (160, 44, R(10, 6, 140, 26) + T(80, 23, "+ GetTotal() : Money", 11))
@@ -240,12 +240,12 @@ S["obj_anon"] = (160, 44, R(45, 8, 70, 26) + U(80, 25, ": Sale", 11))
 S["obj_slot"] = (160, 56, R(25, 4, 110, 46) + U(80, 18, "li1 : LineItem", 10) + L(25, 24, 135, 24, w_=1) + T(33, 40, "quantity = 4", 10, "start"))
 S["obj_link"] = (160, 48, R(2, 12, 62, 24) + U(33, 28, "s1 : Sale", 9) + R(96, 12, 62, 24) + U(127, 28, "p1 : Pay", 9) + L(64, 24, 96, 24))
 S["obj_linkname"] = (160, 52, R(2, 18, 62, 24) + U(33, 34, "r1 : Reg", 9) + R(96, 18, 62, 24) + U(127, 34, "s1 : Sale", 9) + L(64, 30, 96, 30) + T(80, 14, "Captures", 9))
-S["obj_nomult"] = (160, 52, R(2, 14, 62, 24) + U(33, 30, "s1 : Sale", 9) + R(96, 14, 62, 24) + U(127, 30, "p1 : Pay", 9) + L(64, 26, 96, 26) + T(80, 50, "(no 1, *, 0..1)", 9))
+S["obj_nomult"] = (160, 44, R(2, 10, 62, 24) + U(33, 26, "s1 : Sale", 9) + R(96, 10, 62, 24) + U(127, 26, "p1 : Pay", 9) + L(64, 22, 96, 22))
 
 # A.3 package
 S["pkg_package"] = (160, 56, folder(40, 4, 80, 46, "Sales"))
 S["pkg_contents"] = (160, 72, folder(20, 4, 120, 64, None, tabname="Sales") + box(30, 30, 46, 22, "Sale", 9) + box(84, 30, 46, 22, "Payment", 9))
-S["pkg_nesting"] = (160, 60, folder(2, 10, 64, 40, "Domain") + L(66, 34, 82, 34) + C(88, 34, 6) + L(82, 34, 94, 34, w_=1) + L(88, 28, 88, 40, w_=1) + folder(94, 10, 64, 40, "Sales"))
+S["pkg_nesting"] = (160, 60, folder(2, 10, 64, 40, "Domain") + C(72, 34, 6) + L(66, 34, 78, 34, w_=1) + L(72, 28, 72, 40, w_=1) + L(78, 34, 94, 34) + folder(94, 10, 64, 40, "Sales"))
 S["pkg_qualified"] = (160, 44, box(30, 8, 100, 28, "Sales::Sale", 11))
 S["pkg_dep"] = (160, 56, folder(2, 8, 52, 40, "Sales") + folder(106, 8, 52, 40, "Catalog") + A(54, 32, 106, 32, "open", dash=True))
 S["pkg_import"] = (160, 56, folder(2, 8, 52, 40, "Sales") + folder(106, 8, 52, 40, "Catalog") + A(54, 32, 106, 32, "open", dash=True, label="«import»", ly=26, size=8))
@@ -256,9 +256,9 @@ S["pkg_vis"] = (160, 64, folder(30, 4, 100, 56, None, tabname="Sales") + T(42, 3
 S["cmp_component"] = (160, 52, component(25, 4, 110, 42, "Sales"))
 S["cmp_provided"] = (160, 52, component(4, 6, 90, 40, "Sales") + L(94, 26, 124, 26) + C(130, 26, 6) + T(130, 48, "ISale", 9))
 S["cmp_required"] = (160, 52, component(4, 6, 90, 40, "Sales") + L(94, 26, 124, 26) + PATH("M 132 18 A 8 8 0 0 0 132 34") + T(134, 48, "ITax", 9))
-S["cmp_assembly"] = (160, 52, R(2, 10, 58, 32) + T(31, 30, "Sales", 10, style="b") + comp_icon(44, 12) + L(60, 26, 76, 26) + C(82, 26, 6) + PATH("M 88 17 A 9 9 0 0 0 88 35") + L(84, 26, 100, 26) + R(100, 10, 58, 32) + T(129, 30, "Tax", 10, style="b") + comp_icon(142, 12))
+S["cmp_assembly"] = (160, 52, R(2, 10, 58, 32) + T(28, 30, "Sales", 10, style="b") + comp_icon(44, 12) + L(60, 26, 80, 26) + PATH("M 88 17 A 9 9 0 0 0 88 35") + C(89, 26, 5) + L(94, 26, 100, 26) + R(100, 10, 58, 32) + T(124, 30, "Tax", 10, style="b") + comp_icon(142, 12))
 S["cmp_port"] = (160, 52, component(35, 6, 100, 40, "Sales") + R(29, 20, 12, 12) + T(20, 22, "p", 9))
-S["cmp_deleg"] = (160, 70, R(20, 4, 130, 62) + T(85, 16, "Sales", 10, style="b") + R(14, 30, 12, 12) + box(80, 26, 60, 22, ": Sale", 9) + A(26, 36, 80, 36, "open"))
+S["cmp_deleg"] = (160, 70, R(20, 4, 130, 62) + T(78, 16, "«component» Sales", 9) + comp_icon(130, 6) + R(14, 30, 12, 12) + box(80, 26, 60, 22, ": Sale", 9) + A(26, 36, 80, 36, "open"))
 S["cmp_dep"] = (160, 52, R(2, 8, 62, 36) + T(28, 34, "Sales", 10, style="b") + comp_icon(46, 10) + R(96, 8, 62, 36) + T(120, 34, "Logging", 9, style="b") + comp_icon(140, 10) + A(64, 26, 96, 26, "open", dash=True))
 S["cmp_real"] = (160, 72, R(15, 4, 130, 64) + T(80, 18, "«component» Sales", 9) + comp_icon(125, 7) + box(24, 30, 52, 22, "Sale", 9) + box(84, 30, 52, 22, "Payment", 9))
 S["cmp_manifest"] = (160, 52, R(2, 8, 54, 36) + T(29, 24, "«artifact»", 8) + T(29, 37, "Sales.dll", 9) + R(104, 8, 54, 36) + T(123, 34, "Sales", 10, style="b") + comp_icon(140, 10) + A(56, 26, 104, 26, "open", dash=True, label="«manifest»", ly=20, size=8))
@@ -266,9 +266,9 @@ S["cmp_manifest"] = (160, 52, R(2, 8, 54, 36) + T(29, 24, "«artifact»", 8) + T
 # A.5 deployment
 S["dep_node"] = (160, 60, cube(40, 4, 80, 44, "Server"))
 S["dep_device"] = (160, 60, cube(30, 4, 100, 44, "Counter PC", "«device»"))
-S["dep_execenv"] = (160, 92, cube(10, 4, 130, 80, None) + T(75, 22, "«device» Server", 9) + R(22, 32, 106, 42) + T(75, 49, "«executionEnvironment»", 8) + T(75, 63, ".NET runtime", 9, style="b"))
+S["dep_execenv"] = (160, 96, cube(8, 4, 136, 84) + T(76, 22, "«device» Server", 9) + cube(22, 30, 104, 44, None, d=6) + T(74, 54, "«executionEnvironment»", 8) + T(74, 68, ".NET runtime", 9, style="b"))
 S["dep_artifact"] = (160, 52, artifact(30, 6, 100, 40, "Sales.dll"))
-S["dep_deploy"] = (160, 86, cube(10, 4, 130, 72, "Counter PC") + R(28, 30, 94, 36) + T(75, 45, "«artifact»", 8) + T(75, 58, "SagarmathaPos.exe", 8))
+S["dep_deploy"] = (160, 86, cube(10, 4, 130, 72) + T(75, 24, "Counter PC", 10, style="b") + R(28, 32, 94, 36) + T(75, 47, "«artifact»", 8) + T(75, 60, "SagarmathaPos.exe", 8))
 S["dep_manifest"] = S["cmp_manifest"]
 S["dep_path"] = (160, 62, cube(2, 10, 42, 36, "PC") + cube(108, 10, 42, 36, "DB") + L(44, 36, 108, 36) + T(80, 30, "«TCP/IP»", 9))
 S["dep_mult"] = (160, 62, cube(2, 10, 42, 36, "PC") + cube(96, 10, 54, 36, "Server") + L(44, 36, 96, 36) + T(58, 30, "5", 10) + T(88, 30, "1", 10))
@@ -281,7 +281,7 @@ S["cs_property"] = (160, 70, R(10, 4, 140, 62, sw=1) + T(80, 16, "Register", 9) 
 S["cs_port"] = (160, 56, R(20, 6, 110, 44) + T(75, 32, "Register", 11, style="b") + R(124, 22, 12, 12) + T(150, 20, "scan", 9))
 S["cs_connector"] = (160, 70, R(4, 4, 152, 62, sw=1) + T(80, 16, "Register", 9) + box(12, 28, 56, 26, "s : Sale", 9) + box(92, 28, 56, 26, "c : Cat", 9) + L(68, 41, 92, 41))
 S["cs_ifports"] = (160, 56, R(10, 6, 96, 44) + T(58, 32, "Register", 11, style="b") + R(100, 22, 12, 12) + L(112, 28, 134, 28) + C(140, 28, 6) + T(140, 48, "IScan", 9))
-S["cs_collab"] = (160, 64, E(80, 32, 74, 28, dash=True) + T(80, 22, "Process Sale", 10, style="b") + T(80, 42, "r : Register   s : Sale", 9))
+S["cs_collab"] = (160, 64, E(80, 32, 74, 28, dash=True) + T(80, 20, "Process Sale", 10, style="b") + L(16, 26, 144, 26, dash=True, w_=1) + box(28, 34, 50, 16, "r : Register", 8) + box(84, 34, 48, 16, "s : Sale", 8))
 
 # A.7 profile
 S["pr_profile"] = (160, 56, folder(30, 4, 100, 48, "POSProfile", stereo="«profile»"))
@@ -330,7 +330,7 @@ S["st_internal"] = (160, 74, R(25, 4, 110, 66, rx=10) + T(80, 18, "Paying", 10, 
 S["st_composite"] = (160, 72, R(4, 4, 152, 64, rx=10) + T(80, 17, "Active", 10, style="b") + L(4, 22, 156, 22, w_=1) + rrect(14, 34, 50, 22, "Scanning", 8) + A(64, 45, 96, 45) + rrect(96, 34, 50, 22, "Paying", 8))
 S["st_orthogonal"] = (160, 80, R(4, 4, 152, 72, rx=10) + T(80, 17, "Printing", 10, style="b") + L(4, 22, 156, 22, w_=1) + rrect(40, 26, 80, 18, "Receipt", 8) + L(4, 50, 156, 50, dash=True, w_=1.2) + rrect(40, 54, 80, 18, "Drawer open", 8))
 S["st_choice"] = (160, 64, A(10, 32, 64, 32) + P([(78, 18), (92, 32), (78, 46), (64, 32)]) + A(92, 32, 148, 18) + A(92, 32, 148, 50) + T(126, 14, "[cash]", 8) + T(126, 60, "[card]", 8))
-S["st_junction"] = (160, 56, A(10, 12, 74, 28, None) + A(10, 44, 74, 28, None) + C(78, 28, 5, fill="black", sw=0) + A(82, 28, 148, 28))
+S["st_junction"] = (160, 56, A(10, 12, 73, 27) + A(10, 44, 73, 29) + C(78, 28, 5, fill="black", sw=0) + A(83, 28, 148, 28))
 S["st_history"] = (160, 40, C(55, 20, 13) + T(55, 25, "H", 13, style="b") + C(105, 20, 13) + T(105, 25, "H*", 12, style="b"))
 S["st_terminate"] = (160, 40, L(66, 6, 94, 34, w_=2.5) + L(94, 6, 66, 34, w_=2.5))
 S["st_completion"] = (160, 40, rrect(2, 8, 66, 24, "Printing", 9) + A(68, 20, 98, 20) + rrect(98, 8, 58, 24, "Idle", 9))
@@ -370,7 +370,7 @@ S["cm_first"] = (160, 52, A(4, 37, 80, 37, "filled", label="EnterItem()", ly=28,
 S["cm_seq"] = (160, 52, cmsg("1: EndSale()   2: Pay()"))
 S["cm_nested"] = (160, 52, cmsg("1.1: GetSubtotal()"))
 S["cm_cond"] = (160, 52, cmsg("1 [found]: MakeLineItem()", 8))
-S["cm_alt"] = (160, 70, cobj(2, 24, ": Sale", 50) + L(52, 30, 98, 12) + L(52, 40, 98, 58) + cobj(98, 2, ": Cash", 58) + cobj(98, 46, ": Wallet", 58) + T(54, 14, "1a [cash]", 8, "start") + T(50, 66, "1b [wallet]", 8, "start"))
+S["cm_alt"] = (160, 76, cobj(2, 27, ": Sale", 50) + L(52, 33, 98, 13) + L(52, 43, 98, 63) + cobj(98, 2, ": Cash", 58) + cobj(98, 52, ": Wallet", 58) + A(64, 20, 80, 13, "filled") + A(64, 56, 80, 63, "filled") + T(4, 12, "1a [cash]: Pay()", 8, "start") + T(4, 74, "1b [wallet]: Pay()", 8, "start"))
 S["cm_iter"] = (160, 52, cmsg("1 *[i = 1..n]: GetSubtotal()", 8))
 S["cm_pariter"] = (160, 52, cmsg("1 *||: Print()"))
 S["cm_self"] = (160, 52, cobj(40, 26, ": Sale", 70) + PATH("M 60 26 C 55 4, 95 4, 90 26") + A(98, 18, 112, 18, "filled") + T(128, 12, "1: Recalc()", 9))
@@ -402,6 +402,12 @@ S["u2_collab"] = (160, 44, E(80, 22, 66, 18, dash=True) + T(80, 26, "Process Sal
 S["u2_interface"] = (160, 52, box(10, 8, 82, 36, "ITaxCalculator", 9, stereo="«interface»") + T(110, 30, "or", 9) + C(136, 18, 8) + L(136, 26, 136, 38) + T(136, 50, "ITax", 8))
 
 
+# SSD (Unit 3)
+S["ssd_lifelines"] = (160, 74, stick(30, 2, "Cashier", 0.8) + L(30, 50, 30, 72, dash=True, w_=1.2) + box(90, 10, 60, 22, ":System", 10) + L(120, 32, 120, 72, dash=True, w_=1.2))
+S["ssd_event"] = (160, 40, A(10, 26, 150, 26, "filled", label="EnterItem(id, qty)", ly=20))
+S["ssd_return"] = (160, 40, A(150, 26, 10, 26, "open", dash=True, label="description, total", ly=20))
+S["ssd_external"] = (160, 64, box(20, 4, 120, 22, ":AccountingSystem", 10) + L(80, 26, 80, 62, dash=True, w_=1.2))
+
 # ---------- tables: element name -> symbol id ----------
 APPENDIX = {
     "A.1": {"Class": "cls_class", "Abstract class": "cls_abstract", "Interface": "cls_interface", "Attribute": "cls_attribute", "Operation": "cls_operation", "Visibility": "cls_visibility", "Static member": "cls_static", "Derived attribute": "cls_derived", "Association": "cls_assoc", "Multiplicity": "cls_mult", "Role name": "cls_role", "Navigability": "cls_nav", "Aggregation": "cls_agg", "Composition": "cls_comp", "Generalization": "cls_gen", "Realization": "cls_real", "Dependency": "cls_dep", "Association class": "cls_assocclass", "Constraint / note": "cls_note"},
@@ -422,6 +428,45 @@ APPENDIX = {
 U2_THINGS = {"Class": "cls_class", "Interface": "u2_interface", "Use case": "uc_usecase", "Collaboration": "u2_collab", "Active class": "u2_activeclass", "Component": "cmp_component", "Artifact": "dep_artifact", "Node": "dep_node"}
 U2_RELS = {"Association": "cls_assoc", "Aggregation": "cls_agg", "Composition": "cls_comp", "Generalization": "cls_gen", "Realization": "cls_real", "Dependency": "cls_dep"}
 U4_SEQ = {"Lifeline box": "sq_head", "Lifeline": "sq_lifeline", "Activation bar (execution specification)": "sq_activation", "Synchronous message": "sq_sync", "Reply (return)": "sq_reply", "Asynchronous message": "sq_async", "Self message": "sq_self", "Create message": "sq_create", "Found message": "sq_found", "Frame (combined fragment)": "sq_alt"}
+
+U3_ACT = {"Initial node": "act_initial", "Action": "act_action", "Control flow": "act_flow", "Decision node": "act_decision", "Merge node": "act_merge", "Fork": "act_fork", "Join": "act_join", "Activity final": "act_final", "Flow final": "act_flowfinal", "Object node": "act_object", "Partition (swimlane)": "act_partition", "Time event": "act_time", "Call activity (rake)": "act_call"}
+U4_STATE = {"Initial pseudostate": "st_initial", "State": "st_state", "Final state": "st_final", "Transition": "st_transition", "Self-transition": "st_self", "Internal activities": "st_internal", "Composite state": "st_composite"}
+
+# notations written as prose or bullets: (file, start of the paragraph or list item, [(name, symbol)]); a symbol grid goes after that block
+STRIPS = [
+    ("unit-02.md", "**Annotational things** explain.", [("Interaction", "sq_sync"), ("State machine", "st_transition"), ("Activity", "act_flow"), ("Package", "pkg_package"), ("Note", "cls_note")]),
+    ("unit-02.md", "- An **object** is drawn as", [("Visibility", "cls_visibility"), ("Attribute", "cls_attribute"), ("Operation", "cls_operation"), ("Static member", "cls_static"), ("Abstract class", "cls_abstract"), ("Object", "obj_object")]),
+    ("unit-02.md", "- **Specialization**: the same relationship", [("Include", "uc_include"), ("Extend", "uc_extend"), ("Extension point", "uc_extpoint"), ("Generalization (actors)", "uc_gen")]),
+    ("unit-03.md", "In a domain model an association is **not**", [("Name and reading direction", "cls_assoc"), ("Multiplicity", "cls_mult"), ("Role name", "cls_role")]),
+    ("unit-03.md", "- An **external system** (a bank", [("Actor and system lifelines", "ssd_lifelines"), ("System event", "ssd_event"), ("Return", "ssd_return"), ("Loop frame", "sq_loop"), ("External system", "ssd_external")]),
+    ("unit-04.md", "- **Iteration** is shown with an asterisk", [("Object", "cm_object"), ("Link", "cm_link"), ("Message", "cm_message"), ("Nested number", "cm_nested"), ("Condition", "cm_cond"), ("Alternative branches", "cm_alt"), ("Iteration", "cm_iter")]),
+    ("unit-04.md", "In UML 2 a component is a rectangle", [("Component", "cmp_component"), ("Provided interface", "cmp_provided"), ("Required interface", "cmp_required"), ("Assembly connector", "cmp_assembly"), ("Port", "cmp_port")]),
+    ("unit-04.md", "In a deployment diagram a node is a 3-D box", [("Node", "dep_node"), ("Device", "dep_device"), ("Execution environment", "dep_execenv"), ("Artifact", "dep_artifact"), ("Communication path", "dep_path")]),
+]
+STRIP_HEAD = "| Notation | Symbol | Notation | Symbol |"
+
+
+def strip(md, anchor, rows):
+    """Add a two-pair symbol grid after the block (paragraph, list or ::: div) that holds `anchor`."""
+    lines = md.split("\n")
+    hits = [i for i, l in enumerate(lines) if l.startswith(anchor)]
+    if len(hits) != 1:
+        sys.exit(f"anchor found {len(hits)} times: {anchor!r}")
+    i = hits[0]
+    in_div = any(lines[j].startswith(":::") and lines[j].strip() != ":::" for j in range(max(0, i - 8), i)) and \
+        not any(lines[j].strip() == ":::" for j in range(max(0, i - 8), i))
+    while i + 1 < len(lines) and lines[i + 1].strip() and not (in_div and lines[i + 1].strip() == ":::"):
+        i += 1
+    if in_div:
+        i += 1  # past the closing :::
+    rest = [l for l in lines[i + 1:i + 4] if l.strip()]
+    if rest and rest[0] == STRIP_HEAD:
+        return md
+    cells = [c for name, sid in rows for c in (name, img(sid, name))]
+    cells += [" ", " "] * (len(rows) % 2)
+    table = ["", STRIP_HEAD, "|" + "|".join("-" * n for n in [20, 30, 20, 30]) + "|"]
+    table += ["| " + " | ".join(cells[k:k + 4]) + " |" for k in range(0, len(cells), 4)]
+    return "\n".join(lines[:i + 1] + table + lines[i + 1:])
 
 WIDTH_IN = 1.55  # printed width of every symbol
 
@@ -488,6 +533,16 @@ def main():
     if "| Element | Symbol | Drawn as | Meaning |" not in md:
         md, _ = patch(md, "| Element | Drawn as | Meaning |", U4_SEQ, 1, [19, 27, 27, 27])
         f.write_text(md)
+
+    for name, (mapping, seps) in {"unit-03.md": (U3_ACT, [19, 27, 27, 27]), "unit-04.md": (U4_STATE, [19, 27, 27, 27])}.items():
+        f = ROOT / "units" / name; md = f.read_text()
+        if "| Element | UML symbol | Meaning |" in md:
+            md = md.replace("| Element | UML symbol | Meaning |", "| Element | Drawn as | Meaning |")
+            md, _ = patch(md, "| Element | Drawn as | Meaning |", mapping, 1, seps)
+            f.write_text(md)
+    for name, anchor, rows in STRIPS:
+        f = ROOT / "units" / name
+        f.write_text(strip(f.read_text(), anchor, rows))
 
 
 if __name__ == "__main__":

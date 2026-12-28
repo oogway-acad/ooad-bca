@@ -473,7 +473,7 @@ Mermaid draws the extension in Figure A.9 with a **hollow** triangle (its genera
 | System boundary (subject) | ![System boundary (subject)](notation/uc_boundary.png){width=1.55in} | Rectangle around the use cases, system name at the top | What is inside our system |
 | Association | ![Association](notation/uc_assoc.png){width=1.55in} | Solid line between actor and use case | The actor takes part in the use case |
 | «include» | ![«include»](notation/uc_include.png){width=1.55in} | Dashed open arrow **from base to included** | The base always runs the included steps: Process Sale «include» Look Up Product |
-| «extend» | ![«extend»](notation/uc_extend.png){width=1.55in} | Dashed open arrow **from extension to base**, with a condition | Optional extra steps at an extension point |
+| «extend» | ![«extend»](notation/uc_extend.png){width=1.55in} | Dashed open arrow **from extension to base**; an optional condition goes in a note on the arrow | Optional extra steps at an extension point |
 | Extension point | ![Extension point](notation/uc_extpoint.png){width=1.55in} | Listed in a compartment of the base oval | Where an extension may plug in: *before payment* |
 | Generalization | ![Generalization](notation/uc_gen.png){width=1.55in} | Solid line, hollow triangle at the general actor or use case | "is a kind of": Supervisor → Cashier |
 
@@ -742,7 +742,7 @@ Mermaid limits: it draws create messages as solid arrows (real UML: dashed with 
 | Sequence number | ![Sequence number](notation/cm_seq.png){width=1.55in} | `1`, `2`, `3` at the top level | Order of messages |
 | Nested (decimal) number | ![Nested (decimal) number](notation/cm_nested.png){width=1.55in} | `1.1`, `1.2`, `1.1.1` | Messages sent while handling message 1, then 1.1 |
 | Condition | ![Condition](notation/cm_cond.png){width=1.55in} | `1 [found]: MakeLineItem(...)` | Sent only if the guard is true |
-| Alternative paths | ![Alternative paths](notation/cm_alt.png){width=1.55in} | `1a [cash]:`, `1b [wallet]:` | Mutually exclusive branches |
+| Alternative paths | ![Alternative paths](notation/cm_alt.png){width=1.55in} | `1a [cash]:`, `1b [wallet]:` | Mutually exclusive branches (Larman's convention; the guards make them exclusive, and in UML 2.5 a letter alone means concurrent threads) |
 | Iteration | ![Iteration](notation/cm_iter.png){width=1.55in} | `*` after the number: `1 *[i = 1..n]: GetSubtotal()` | Repeated message |
 | Parallel iteration | ![Parallel iteration](notation/cm_pariter.png){width=1.55in} | `*` followed by two vertical bars after the number | Repeats that run in parallel |
 | Self link | ![Self link](notation/cm_self.png){width=1.55in} | Loop line from an object to itself | Message to self |
