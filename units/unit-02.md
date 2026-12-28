@@ -186,16 +186,16 @@ flowchart TB
 ### Things
 **Structural things** are the nouns of a model: mostly static parts.
 
-| Thing | Meaning | Symbol | POS example |
-|---|---|---|---|
-| Class | A description of a set of objects with the same attributes, operations and relationships | Rectangle with compartments | `Sale` |
-| Interface | A named set of operations a class promises to provide | Rectangle marked «interface», or a small circle ("lollipop") | `ITaxCalculator` |
-| Use case | A set of actions the system performs that gives a useful result to an actor | Oval (ellipse) | Process Sale |
-| Collaboration | A group of elements working together to provide some behavior | Dashed oval | The objects that carry out Process Sale |
-| Active class | A class whose objects run their own thread of control | Class box with double side lines | A `ReceiptPrinter` job queue |
-| Component | A replaceable, modular part of a system with interfaces | Rectangle with a component icon | `Payments.dll` |
-| Artifact | A physical file used or produced by the system | Rectangle with «artifact» and a page icon | `pos-setup.exe` |
-| Node | A physical computer or device at run time | 3-D box (cube) | The counter PC, the database server |
+| Thing | Meaning | Symbol | Drawn as | POS example |
+|--------------|------------------------|--------------------------|------------------|------------------|
+| Class | A description of a set of objects with the same attributes, operations and relationships | ![Class](notation/cls_class.png){width=1.55in} | Rectangle with compartments | `Sale` |
+| Interface | A named set of operations a class promises to provide | ![Interface](notation/u2_interface.png){width=1.55in} | Rectangle marked «interface», or a small circle ("lollipop") | `ITaxCalculator` |
+| Use case | A set of actions the system performs that gives a useful result to an actor | ![Use case](notation/uc_usecase.png){width=1.55in} | Oval (ellipse) | Process Sale |
+| Collaboration | A group of elements working together to provide some behavior | ![Collaboration](notation/u2_collab.png){width=1.55in} | Dashed oval | The objects that carry out Process Sale |
+| Active class | A class whose objects run their own thread of control | ![Active class](notation/u2_activeclass.png){width=1.55in} | Class box with double side lines | A `ReceiptPrinter` job queue |
+| Component | A replaceable, modular part of a system with interfaces | ![Component](notation/cmp_component.png){width=1.55in} | Rectangle with a component icon | `Payments.dll` |
+| Artifact | A physical file used or produced by the system | ![Artifact](notation/dep_artifact.png){width=1.55in} | Rectangle with «artifact» and a page icon | `pos-setup.exe` |
+| Node | A physical computer or device at run time | ![Node](notation/dep_node.png){width=1.55in} | 3-D box (cube) | The counter PC, the database server |
 
 **Behavioral things** are the verbs: the dynamic parts, over time.
 
@@ -219,14 +219,14 @@ UML has four basic kinds of relationship between things:
 
 Counting aggregation and composition separately, you meet **six** relationships in class diagrams. Learn them as a set; the symbol at each end of the line carries the meaning.
 
-| Relationship | Meaning | Notation | POS example | Usual C# form |
-|---|---|---|---|---|
-| Association | "is connected to", "knows" | Solid line, optional open arrow for direction | `Register` — `ProductCatalog` | A field holding a reference |
-| Aggregation | Whole with *shared* parts; part can exist alone | Solid line, **hollow** diamond at the whole | `Promotion` ◇— `ProductDescription` | A list of objects made elsewhere |
-| Composition | Whole that *owns* its parts; parts die with it | Solid line, **filled** diamond at the whole | `Sale` ◆— `SalesLineItem` | A private list the whole creates itself |
-| Generalization | "is a kind of" | Solid line, **hollow triangle** at the parent | `CashPayment` → `Payment` | `class CashPayment : Payment` |
-| Realization | "implements" | **Dashed** line, hollow triangle at the interface | `VatCalculator` ⇢ `ITaxCalculator` | `class VatCalculator : ITaxCalculator` |
-| Dependency | "uses for a moment" | **Dashed** line, open arrow at the supplier | `Sale` ⇢ `ITaxCalculator` | A parameter or local variable |
+| Relationship | Meaning | Symbol | Notation | POS example | Usual C# form |
+|-----------------|--------------|--------------------|-----------------|-----------------|---------------|
+| Association | "is connected to", "knows" | ![Association](notation/cls_assoc.png){width=1.2in} | Solid line, optional open arrow for direction | `Register` — `ProductCatalog` | A field holding a reference |
+| Aggregation | Whole with *shared* parts; part can exist alone | ![Aggregation](notation/cls_agg.png){width=1.2in} | Solid line, **hollow** diamond at the whole | `Promotion` ◇— `ProductDescription` | A list of objects made elsewhere |
+| Composition | Whole that *owns* its parts; parts die with it | ![Composition](notation/cls_comp.png){width=1.2in} | Solid line, **filled** diamond at the whole | `Sale` ◆— `SalesLineItem` | A private list the whole creates itself |
+| Generalization | "is a kind of" | ![Generalization](notation/cls_gen.png){width=1.2in} | Solid line, **hollow triangle** at the parent | `CashPayment` → `Payment` | `class CashPayment : Payment` |
+| Realization | "implements" | ![Realization](notation/cls_real.png){width=1.2in} | **Dashed** line, hollow triangle at the interface | `VatCalculator` ⇢ `ITaxCalculator` | `class VatCalculator : ITaxCalculator` |
+| Dependency | "uses for a moment" | ![Dependency](notation/cls_dep.png){width=1.2in} | **Dashed** line, open arrow at the supplier | `Sale` ⇢ `ITaxCalculator` | A parameter or local variable |
 
 A **Promotion** here is a new class: a group of products on special offer, such as a "Dashain offer". Biscuits exist whether or not they are in the offer, and the same biscuits may be in two offers at once. That is why the diamond is hollow: the parts are *shared*, not owned.
 

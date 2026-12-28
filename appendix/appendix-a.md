@@ -54,27 +54,27 @@ Older UML 1.x books list nine diagrams. In UML 2 the *collaboration* diagram bec
 
 **Key notation**
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Class | Rectangle with three compartments: name, attributes, operations | A kind of object. Name in bold, centred |
-| Abstract class | Name in *italics*, or `{abstract}` | Cannot have direct instances (`Payment`) |
-| Interface | Class box with «interface» above the name | A contract with operations only (`ITaxCalculatorAdapter`) |
-| Attribute | `visibility name : Type [multiplicity] = default` | Data the object holds: `- quantity : Integer` |
-| Operation | `visibility Name(param : Type) : ReturnType` | A service: `+ GetTotal() : Money` |
-| Visibility | `+` public, `-` private, `#` protected, `~` package | Who may use the member |
-| Static member | Underlined | Belongs to the class, not to each object |
-| Derived attribute | `/` before the name | Computed from others: `/total` |
-| Association | Solid line, optional name with reading direction (▶) | A lasting link: Register *Captures* Sale |
-| Multiplicity | Numbers at a line end: `1`, `0..1`, `*`, `1..*` | How many objects at that end |
-| Role name | Word at a line end | The part an object plays: `currentSale` |
-| Navigability | Open arrowhead at one end (DCD only) | The class at the tail holds a reference to the class at the head |
-| Aggregation | Hollow diamond at the whole | Whole with **shared** parts that live on their own |
-| Composition | Filled diamond at the whole | Whole **owns** its parts; parts die with it: Sale ◆— SalesLineItem |
-| Generalization | Solid line, hollow triangle at the parent | "is a kind of": CashPayment → Payment |
-| Realization | Dashed line, hollow triangle at the interface | "implements": SajiloVatAdapter ⇢ ITaxCalculatorAdapter |
-| Dependency | Dashed line, open arrowhead at the supplier | "uses for a moment": a parameter or local variable |
-| Association class | Class box joined by a dashed line to an association | Data that belongs to the link itself |
-| Constraint / note | `{text}` in braces; note = box with a folded corner | A rule: `{quantity >= 1}` |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Class | ![Class](notation/cls_class.png){width=1.55in} | Rectangle with three compartments: name, attributes, operations | A kind of object. Name in bold, centred |
+| Abstract class | ![Abstract class](notation/cls_abstract.png){width=1.55in} | Name in *italics*, or `{abstract}` | Cannot have direct instances (`Payment`) |
+| Interface | ![Interface](notation/cls_interface.png){width=1.55in} | Class box with «interface» above the name | A contract with operations only (`ITaxCalculatorAdapter`) |
+| Attribute | ![Attribute](notation/cls_attribute.png){width=1.55in} | `visibility name : Type [multiplicity] = default` | Data the object holds: `- quantity : Integer` |
+| Operation | ![Operation](notation/cls_operation.png){width=1.55in} | `visibility Name(param : Type) : ReturnType` | A service: `+ GetTotal() : Money` |
+| Visibility | ![Visibility](notation/cls_visibility.png){width=1.55in} | `+` public, `-` private, `#` protected, `~` package | Who may use the member |
+| Static member | ![Static member](notation/cls_static.png){width=1.55in} | Underlined | Belongs to the class, not to each object |
+| Derived attribute | ![Derived attribute](notation/cls_derived.png){width=1.55in} | `/` before the name | Computed from others: `/total` |
+| Association | ![Association](notation/cls_assoc.png){width=1.55in} | Solid line, optional name with reading direction (▶) | A lasting link: Register *Captures* Sale |
+| Multiplicity | ![Multiplicity](notation/cls_mult.png){width=1.55in} | Numbers at a line end: `1`, `0..1`, `*`, `1..*` | How many objects at that end |
+| Role name | ![Role name](notation/cls_role.png){width=1.55in} | Word at a line end | The part an object plays: `currentSale` |
+| Navigability | ![Navigability](notation/cls_nav.png){width=1.55in} | Open arrowhead at one end (DCD only) | The class at the tail holds a reference to the class at the head |
+| Aggregation | ![Aggregation](notation/cls_agg.png){width=1.55in} | Hollow diamond at the whole | Whole with **shared** parts that live on their own |
+| Composition | ![Composition](notation/cls_comp.png){width=1.55in} | Filled diamond at the whole | Whole **owns** its parts; parts die with it: Sale ◆— SalesLineItem |
+| Generalization | ![Generalization](notation/cls_gen.png){width=1.55in} | Solid line, hollow triangle at the parent | "is a kind of": CashPayment → Payment |
+| Realization | ![Realization](notation/cls_real.png){width=1.55in} | Dashed line, hollow triangle at the interface | "implements": SajiloVatAdapter ⇢ ITaxCalculatorAdapter |
+| Dependency | ![Dependency](notation/cls_dep.png){width=1.55in} | Dashed line, open arrowhead at the supplier | "uses for a moment": a parameter or local variable |
+| Association class | ![Association class](notation/cls_assocclass.png){width=1.55in} | Class box joined by a dashed line to an association | Data that belongs to the link itself |
+| Constraint / note | ![Constraint / note](notation/cls_note.png){width=1.55in} | `{text}` in braces; note = box with a folded corner | A rule: `{quantity >= 1}` |
 
 **When to use.** Draw a domain model early in analysis, to learn the shop's vocabulary (Process Sale, first iteration). Draw a DCD during design, after the interaction diagrams, to collect the methods and references the code needs. **When not to:** do not draw a DCD before you know the messages (the methods come from them), and do not put database keys or programming-language types (`decimal`, `List<T>`) into a domain model; simple conceptual types such as `Money` or `Integer` are allowed (Figure 3.7).
 
@@ -169,14 +169,14 @@ classDiagram
 
 **Key notation**
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Object | Rectangle with the name **underlined**: <u>sale1043 : Sale</u> | One named object of class Sale |
-| Anonymous object | <u>: Sale</u> | An object whose name does not matter |
-| Slot (attribute value) | `name = value` in the lower compartment | The value at this moment: `quantity = 4` |
-| Link | Solid line between two objects | An instance of an association |
-| Link name / role | Text on or at the end of the link | Same names as on the class diagram |
-| Multiplicity | **Not shown** | Every count is known in a snapshot |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Object | ![Object](notation/obj_object.png){width=1.55in} | Rectangle with the name **underlined**: <u>sale1043 : Sale</u> | One named object of class Sale |
+| Anonymous object | ![Anonymous object](notation/obj_anon.png){width=1.55in} | <u>: Sale</u> | An object whose name does not matter |
+| Slot (attribute value) | ![Slot (attribute value)](notation/obj_slot.png){width=1.55in} | `name = value` in the lower compartment | The value at this moment: `quantity = 4` |
+| Link | ![Link](notation/obj_link.png){width=1.55in} | Solid line between two objects | An instance of an association |
+| Link name / role | ![Link name / role](notation/obj_linkname.png){width=1.55in} | Text on or at the end of the link | Same names as on the class diagram |
+| Multiplicity | ![Multiplicity](notation/obj_nomult.png){width=1.55in} | **Not shown** | Every count is known in a snapshot |
 
 **When to use.** To check a class diagram with real data ("Can one sale really have two line items for the same product?"), to explain a tricky structure to a new team member, or to show test data. **When not to:** it does not show behaviour or rules, and one snapshot never proves a class diagram correct for every case.
 
@@ -210,16 +210,16 @@ In real UML each object name in Figure A.4 is underlined (<u>sale1043 : Sale</u>
 
 **Key notation**
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Package | Rectangle with a small tab on top-left (a folder); name in the tab or in the body | A group of classes, use cases or other packages |
-| Contents | Elements drawn inside the folder, or listed | What belongs to the package |
-| Nesting | A package inside another, or a line with a circled ⊕ at the owner | `Domain` contains `Sales` |
-| Qualified name | `Sales::Sale` | Class Sale inside package Sales |
-| Dependency | Dashed arrow with open head, from the user to the used | `Sales` uses `Catalog` |
-| «import» | Dependency labelled «import» | The public names of the target can be used without qualification |
-| «access» | Dependency labelled «access» | Like import, but private to the importing package |
-| Element visibility | `+` public, `-` private before element names | Which elements other packages can see |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Package | ![Package](notation/pkg_package.png){width=1.55in} | Rectangle with a small tab on top-left (a folder); name in the tab or in the body | A group of classes, use cases or other packages |
+| Contents | ![Contents](notation/pkg_contents.png){width=1.55in} | Elements drawn inside the folder, or listed | What belongs to the package |
+| Nesting | ![Nesting](notation/pkg_nesting.png){width=1.55in} | A package inside another, or a line with a circled ⊕ at the owner | `Domain` contains `Sales` |
+| Qualified name | ![Qualified name](notation/pkg_qualified.png){width=1.55in} | `Sales::Sale` | Class Sale inside package Sales |
+| Dependency | ![Dependency](notation/pkg_dep.png){width=1.55in} | Dashed arrow with open head, from the user to the used | `Sales` uses `Catalog` |
+| «import» | ![«import»](notation/pkg_import.png){width=1.55in} | Dependency labelled «import» | The public names of the target can be used without qualification |
+| «access» | ![«access»](notation/pkg_access.png){width=1.55in} | Dependency labelled «access» | Like import, but private to the importing package |
+| Element visibility | ![Element visibility](notation/pkg_vis.png){width=1.55in} | `+` public, `-` private before element names | Which elements other packages can see |
 
 **When to use.** To plan layers and modules, to divide work between teams, and to check that dependencies do not form cycles (Sales → Catalog → Sales is a warning sign). It is also the first diagram to recover when you reverse-engineer a large program. **When not to:** for small models of a few classes, a package diagram adds nothing.
 
@@ -268,17 +268,17 @@ In real UML each package in Figure A.5 is a folder shape with a tab; Mermaid dra
 
 **Key notation**
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Component | Rectangle with «component», or a small icon (box with two tabs) in the corner | A replaceable software part: `Sales`, `TaxAdapters` |
-| Provided interface | **Lollipop**: a line ending in a full circle, labelled with the interface name | A service the component offers |
-| Required interface | **Socket**: a line ending in a half-circle | A service the component needs from another |
-| Assembly connector | Lollipop fitted into a socket (ball-and-socket) | The need of one component is met by the offer of another |
-| Port | Small square on the component's edge | A named opening through which interfaces pass |
-| Delegation connector | Arrow from a port to an inner part | Passes requests to the part that does the work |
-| Dependency | Dashed arrow | One component uses another without a named interface |
-| Realization | Classes drawn inside the component, or listed under «realizations» | Which classes carry out the component |
-| Artifact manifestation | Dashed arrow «manifest» from an artifact | The `.dll` file that builds the component |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Component | ![Component](notation/cmp_component.png){width=1.55in} | Rectangle with «component», or a small icon (box with two tabs) in the corner | A replaceable software part: `Sales`, `TaxAdapters` |
+| Provided interface | ![Provided interface](notation/cmp_provided.png){width=1.55in} | **Lollipop**: a line ending in a full circle, labelled with the interface name | A service the component offers |
+| Required interface | ![Required interface](notation/cmp_required.png){width=1.55in} | **Socket**: a line ending in a half-circle | A service the component needs from another |
+| Assembly connector | ![Assembly connector](notation/cmp_assembly.png){width=1.55in} | Lollipop fitted into a socket (ball-and-socket) | The need of one component is met by the offer of another |
+| Port | ![Port](notation/cmp_port.png){width=1.55in} | Small square on the component's edge | A named opening through which interfaces pass |
+| Delegation connector | ![Delegation connector](notation/cmp_deleg.png){width=1.55in} | Arrow from a port to an inner part | Passes requests to the part that does the work |
+| Dependency | ![Dependency](notation/cmp_dep.png){width=1.55in} | Dashed arrow | One component uses another without a named interface |
+| Realization | ![Realization](notation/cmp_real.png){width=1.55in} | Classes drawn inside the component, or listed under «realizations» | Which classes carry out the component |
+| Artifact manifestation | ![Artifact manifestation](notation/cmp_manifest.png){width=1.55in} | Dashed arrow «manifest» from an artifact | The `.dll` file that builds the component |
 
 **When to use.** To plan how the system is split into deliverable parts, to show which part can be swapped (another tax module, another wallet company) and to agree interfaces between teams. **When not to:** to show the classes inside one part (use a class diagram), or to show which machine runs what (use a deployment diagram).
 
@@ -311,17 +311,17 @@ Mermaid has no lollipops or sockets. In real UML, for the arrow labelled `ITaxCa
 
 **Key notation**
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Node | **3-D box** (cube) with a name | A computational resource |
-| Device | Node with «device» | Physical hardware: `Counter PC`, `Receipt printer` |
-| Execution environment | Node with «executionEnvironment», drawn **inside** its device | Software that hosts software: `.NET runtime`, `Database server` |
-| Artifact | Rectangle with «artifact» (and a small document icon) | A physical file: `SagarmathaPos.exe`, `Sales.dll` |
-| Deployment | Artifact drawn inside a node, or dashed arrow «deploy» to it | The file is installed there |
-| Manifestation | Dashed arrow «manifest» from artifact to component | This file builds that component |
-| Communication path | Solid line between nodes, often with a protocol: «TCP/IP», «HTTPS», «USB» | The nodes exchange messages |
-| Multiplicity | Number on a node or path end: `5` | How many such nodes (five counter PCs) |
-| Deployment specification | Rectangle «deployment spec» | Settings file for a deployment, such as `appsettings.json` |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Node | ![Node](notation/dep_node.png){width=1.55in} | **3-D box** (cube) with a name | A computational resource |
+| Device | ![Device](notation/dep_device.png){width=1.55in} | Node with «device» | Physical hardware: `Counter PC`, `Receipt printer` |
+| Execution environment | ![Execution environment](notation/dep_execenv.png){width=1.55in} | Node with «executionEnvironment», drawn **inside** its device | Software that hosts software: `.NET runtime`, `Database server` |
+| Artifact | ![Artifact](notation/dep_artifact.png){width=1.55in} | Rectangle with «artifact» (and a small document icon) | A physical file: `SagarmathaPos.exe`, `Sales.dll` |
+| Deployment | ![Deployment](notation/dep_deploy.png){width=1.55in} | Artifact drawn inside a node, or dashed arrow «deploy» to it | The file is installed there |
+| Manifestation | ![Manifestation](notation/dep_manifest.png){width=1.55in} | Dashed arrow «manifest» from artifact to component | This file builds that component |
+| Communication path | ![Communication path](notation/dep_path.png){width=1.55in} | Solid line between nodes, often with a protocol: «TCP/IP», «HTTPS», «USB» | The nodes exchange messages |
+| Multiplicity | ![Multiplicity](notation/dep_mult.png){width=1.55in} | Number on a node or path end: `5` | How many such nodes (five counter PCs) |
+| Deployment specification | ![Deployment specification](notation/dep_spec.png){width=1.55in} | Rectangle «deployment spec» | Settings file for a deployment, such as `appsettings.json` |
 
 **When to use.** When the system runs on more than one machine, to plan hardware, networks and installation; when you must answer questions such as "If the store server fails, can counters still take wallet payments?" **When not to:** for a single-PC program, or to show the logical design (use class and interaction diagrams).
 
@@ -372,15 +372,15 @@ In real UML each node in Figure A.7 is a 3-D box, with the execution environment
 
 **Key notation**
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Structured class | Large rectangle with the class name at the top | The whole whose inside is shown |
-| Part | Rectangle inside it: `role : Type [multiplicity]` | An object the whole owns (composition) |
-| Property (not owned) | Part drawn with a **dashed** border | An object the whole only refers to |
-| Port | Small square on the border, with a name | A connection point to the outside |
-| Connector | Solid line between parts or ports | A link through which the parts communicate |
-| Interfaces on ports | Lollipop and socket, as in A.4 | What the port provides and requires |
-| Collaboration | Dashed ellipse listing roles | A set of roles working together (used for use-case realizations) |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Structured class | ![Structured class](notation/cs_structured.png){width=1.55in} | Large rectangle with the class name at the top | The whole whose inside is shown |
+| Part | ![Part](notation/cs_part.png){width=1.55in} | Rectangle inside it: `role : Type [multiplicity]` | An object the whole owns (composition) |
+| Property (not owned) | ![Property (not owned)](notation/cs_property.png){width=1.55in} | Part drawn with a **dashed** border | An object the whole only refers to |
+| Port | ![Port](notation/cs_port.png){width=1.55in} | Small square on the border, with a name | A connection point to the outside |
+| Connector | ![Connector](notation/cs_connector.png){width=1.55in} | Solid line between parts or ports | A link through which the parts communicate |
+| Interfaces on ports | ![Interfaces on ports](notation/cs_ifports.png){width=1.55in} | Lollipop and socket, as in A.4 | What the port provides and requires |
+| Collaboration | ![Collaboration](notation/cs_collab.png){width=1.55in} | Dashed ellipse listing roles | A set of roles working together (used for use-case realizations) |
 
 **When to use.** To design a class built from several parts, such as a device driver or the hardware set-up of a register, or to show the roles in a collaboration. **When not to:** for ordinary business classes; a class diagram with composition is usually enough.
 
@@ -415,14 +415,14 @@ In real UML, ports in Figure A.8 are small squares sitting **on** the border of 
 
 **Key notation**
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Profile | Package (folder) with «profile» | A named set of extensions |
-| Metaclass | Class box with «metaclass»: `Class`, `Component`, `Node` | The standard UML element being extended |
-| Stereotype | Class box with «stereotype», may have attributes (tag definitions) | A new kind of element |
-| Extension | Solid line with a **filled** triangle arrowhead, from stereotype to metaclass | "This stereotype extends this metaclass" |
-| Tagged value | Attribute of the stereotype; used as `{name = value}` | Extra data on stereotyped elements |
-| Profile application | Dashed arrow «apply» from a model package to the profile | The model uses this profile |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Profile | ![Profile](notation/pr_profile.png){width=1.55in} | Package (folder) with «profile» | A named set of extensions |
+| Metaclass | ![Metaclass](notation/pr_metaclass.png){width=1.55in} | Class box with «metaclass»: `Class`, `Component`, `Node` | The standard UML element being extended |
+| Stereotype | ![Stereotype](notation/pr_stereotype.png){width=1.55in} | Class box with «stereotype», may have attributes (tag definitions) | A new kind of element |
+| Extension | ![Extension](notation/pr_extension.png){width=1.55in} | Solid line with a **filled** triangle arrowhead, from stereotype to metaclass | "This stereotype extends this metaclass" |
+| Tagged value | ![Tagged value](notation/pr_tagged.png){width=1.55in} | Attribute of the stereotype; used as `{name = value}` | Extra data on stereotyped elements |
+| Profile application | ![Profile application](notation/pr_apply.png){width=1.55in} | Dashed arrow «apply» from a model package to the profile | The model uses this profile |
 
 **When to use.** When a team or tool needs its own vocabulary on many diagrams, such as «posDevice» for every piece of counter hardware, or when a standard profile is used (for example a profile for database tables). **When not to:** for one-off labels; a plain stereotype written on a box is enough.
 
@@ -466,16 +466,16 @@ Mermaid draws the extension in Figure A.9 with a **hollow** triangle (its genera
 
 **Key notation**
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Actor | **Stick figure** with the name below (or a box with «actor» for a system) | A role outside the system: Cashier, Payment Authorization Service |
-| Use case | **Oval** with a verb–noun name inside | A goal: Process Sale |
-| System boundary (subject) | Rectangle around the use cases, system name at the top | What is inside our system |
-| Association | Solid line between actor and use case | The actor takes part in the use case |
-| «include» | Dashed open arrow **from base to included** | The base always runs the included steps: Process Sale «include» Look Up Product |
-| «extend» | Dashed open arrow **from extension to base**, with a condition | Optional extra steps at an extension point |
-| Extension point | Listed in a compartment of the base oval | Where an extension may plug in: *before payment* |
-| Generalization | Solid line, hollow triangle at the general actor or use case | "is a kind of": Supervisor → Cashier |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Actor | ![Actor](notation/uc_actor.png){width=1.55in} | **Stick figure** with the name below (or a box with «actor» for a system) | A role outside the system: Cashier, Payment Authorization Service |
+| Use case | ![Use case](notation/uc_usecase.png){width=1.55in} | **Oval** with a verb–noun name inside | A goal: Process Sale |
+| System boundary (subject) | ![System boundary (subject)](notation/uc_boundary.png){width=1.55in} | Rectangle around the use cases, system name at the top | What is inside our system |
+| Association | ![Association](notation/uc_assoc.png){width=1.55in} | Solid line between actor and use case | The actor takes part in the use case |
+| «include» | ![«include»](notation/uc_include.png){width=1.55in} | Dashed open arrow **from base to included** | The base always runs the included steps: Process Sale «include» Look Up Product |
+| «extend» | ![«extend»](notation/uc_extend.png){width=1.55in} | Dashed open arrow **from extension to base**, with a condition | Optional extra steps at an extension point |
+| Extension point | ![Extension point](notation/uc_extpoint.png){width=1.55in} | Listed in a compartment of the base oval | Where an extension may plug in: *before payment* |
+| Generalization | ![Generalization](notation/uc_gen.png){width=1.55in} | Solid line, hollow triangle at the general actor or use case | "is a kind of": Supervisor → Cashier |
 
 **When to use.** Early in inception and elaboration, to agree the scope with the shop owner, to list the use cases for each iteration and to show which outside systems are involved. **When not to:** to show steps, decisions or screens (use the use case text, an activity diagram or an SSD), or to break a system into functions like a data-flow diagram.
 
@@ -523,25 +523,25 @@ In real UML, Cashier, Supervisor and Store Manager in Figure A.10 are stick figu
 
 **Key notation**
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Initial node | Small filled black circle | The flow starts here |
-| Activity final | Filled circle inside a ring (bull's-eye) | The **whole** activity ends; all flows stop |
-| Flow final | Circle with an **X** inside | Only **this** flow ends; other flows go on |
-| Action | Rounded rectangle with a verb phrase | One step: "Enter item" |
-| Control flow | Arrow | "then" |
-| Decision | Diamond, one flow in, several out, each with a guard `[ ]` | Exactly one outgoing path is taken |
-| Merge | Diamond, several flows in, one out | Joins alternative paths; does **not** wait |
-| Fork | Thick black bar, one flow in, several out | All outgoing paths start **in parallel** |
-| Join | Thick black bar, several in, one out | **Waits for all** incoming flows |
-| Partition (swimlane) | Column or row with a name at the top | Who does the actions inside it |
-| Object node | Plain rectangle on a flow: `Receipt` | An object passed from one action to the next |
-| Send signal | **Convex pentagon** (box with a pointed right side) | Sends a signal: "Request approval" |
-| Accept event | **Concave pentagon** (box with a V cut into the left side) | Waits until a signal arrives: "Approval reply" |
-| Time event | **Hourglass** | Waits until a time or delay: "every night 10 pm", "30 s" |
-| Call activity | Action with a small rake (fork) icon | The step is a whole activity drawn elsewhere |
-| Interruptible region | Dashed rounded box, with a lightning-bolt edge leaving it | An event (such as Cancel) stops everything inside |
-| Exception handler | Lightning-bolt arrow from an action to a handler | What to do if the action throws |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Initial node | ![Initial node](notation/act_initial.png){width=1.55in} | Small filled black circle | The flow starts here |
+| Activity final | ![Activity final](notation/act_final.png){width=1.55in} | Filled circle inside a ring (bull's-eye) | The **whole** activity ends; all flows stop |
+| Flow final | ![Flow final](notation/act_flowfinal.png){width=1.55in} | Circle with an **X** inside | Only **this** flow ends; other flows go on |
+| Action | ![Action](notation/act_action.png){width=1.55in} | Rounded rectangle with a verb phrase | One step: "Enter item" |
+| Control flow | ![Control flow](notation/act_flow.png){width=1.55in} | Arrow | "then" |
+| Decision | ![Decision](notation/act_decision.png){width=1.55in} | Diamond, one flow in, several out, each with a guard `[ ]` | Exactly one outgoing path is taken |
+| Merge | ![Merge](notation/act_merge.png){width=1.55in} | Diamond, several flows in, one out | Joins alternative paths; does **not** wait |
+| Fork | ![Fork](notation/act_fork.png){width=1.55in} | Thick black bar, one flow in, several out | All outgoing paths start **in parallel** |
+| Join | ![Join](notation/act_join.png){width=1.55in} | Thick black bar, several in, one out | **Waits for all** incoming flows |
+| Partition (swimlane) | ![Partition (swimlane)](notation/act_partition.png){width=1.55in} | Column or row with a name at the top | Who does the actions inside it |
+| Object node | ![Object node](notation/act_object.png){width=1.55in} | Plain rectangle on a flow: `Receipt` | An object passed from one action to the next |
+| Send signal | ![Send signal](notation/act_send.png){width=1.55in} | **Convex pentagon** (box with a pointed right side) | Sends a signal: "Request approval" |
+| Accept event | ![Accept event](notation/act_accept.png){width=1.55in} | **Concave pentagon** (box with a V cut into the left side) | Waits until a signal arrives: "Approval reply" |
+| Time event | ![Time event](notation/act_time.png){width=1.55in} | **Hourglass** | Waits until a time or delay: "every night 10 pm", "30 s" |
+| Call activity | ![Call activity](notation/act_call.png){width=1.55in} | Action with a small rake (fork) icon | The step is a whole activity drawn elsewhere |
+| Interruptible region | ![Interruptible region](notation/act_interrupt.png){width=1.55in} | Dashed rounded box, with a lightning-bolt edge leaving it | An event (such as Cancel) stops everything inside |
+| Exception handler | ![Exception handler](notation/act_exception.png){width=1.55in} | Lightning-bolt arrow from an action to a handler | What to do if the action throws |
 
 **When to use.** For business processes and workflows with several people (Reorder Stock), for the flow of a complex use case, and for an algorithm with parallel parts. **When not to:** when the question is *which object sends which message* (use a sequence diagram) or *which states one object passes through* (use a state machine).
 
@@ -607,21 +607,21 @@ Mermaid limits: the send signal is a plain box labelled «send signal» (real UM
 
 **Key notation**
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Initial pseudostate | Small filled circle | Where the life starts |
-| Final state | Filled circle inside a ring (bull's-eye) | The life in this machine is over |
-| State | Rounded rectangle with a name (adjective or "-ing" phrase) | A condition that lasts: `AwaitingPayment` |
-| Transition | Arrow labelled `event [guard] / action` | Move when the event occurs and the guard is true; run the action |
-| Self-transition | Arrow from a state back to itself | The event is handled; the state stays the same |
-| Internal activities | `entry /`, `do /`, `exit /` lines inside the state box | Work on entering, while in, or on leaving |
-| Composite state | State box containing a smaller state machine | Substates that share outgoing transitions |
-| Orthogonal regions | Composite state split by dashed lines | Parts of the state that are active at the same time |
-| Choice | Diamond | Picks an outgoing path by guards, at run time |
-| Junction | Small filled dot | Joins or splits transition paths |
-| History | Circle with **H** (shallow) or **H\*** (deep) | Return to the substate the object was last in |
-| Terminate | Large **X** | The object is destroyed |
-| Completion transition | Arrow with no event | Fires as soon as the state's work is done |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Initial pseudostate | ![Initial pseudostate](notation/st_initial.png){width=1.55in} | Small filled circle | Where the life starts |
+| Final state | ![Final state](notation/st_final.png){width=1.55in} | Filled circle inside a ring (bull's-eye) | The life in this machine is over |
+| State | ![State](notation/st_state.png){width=1.55in} | Rounded rectangle with a name (adjective or "-ing" phrase) | A condition that lasts: `AwaitingPayment` |
+| Transition | ![Transition](notation/st_transition.png){width=1.55in} | Arrow labelled `event [guard] / action` | Move when the event occurs and the guard is true; run the action |
+| Self-transition | ![Self-transition](notation/st_self.png){width=1.55in} | Arrow from a state back to itself | The event is handled; the state stays the same |
+| Internal activities | ![Internal activities](notation/st_internal.png){width=1.55in} | `entry /`, `do /`, `exit /` lines inside the state box | Work on entering, while in, or on leaving |
+| Composite state | ![Composite state](notation/st_composite.png){width=1.55in} | State box containing a smaller state machine | Substates that share outgoing transitions |
+| Orthogonal regions | ![Orthogonal regions](notation/st_orthogonal.png){width=1.55in} | Composite state split by dashed lines | Parts of the state that are active at the same time |
+| Choice | ![Choice](notation/st_choice.png){width=1.55in} | Diamond | Picks an outgoing path by guards, at run time |
+| Junction | ![Junction](notation/st_junction.png){width=1.55in} | Small filled dot | Joins or splits transition paths |
+| History | ![History](notation/st_history.png){width=1.55in} | Circle with **H** (shallow) or **H\*** (deep) | Return to the substate the object was last in |
+| Terminate | ![Terminate](notation/st_terminate.png){width=1.55in} | Large **X** | The object is destroyed |
+| Completion transition | ![Completion transition](notation/st_completion.png){width=1.55in} | Arrow with no event | Fires as soon as the state's work is done |
 
 **When to use.** For objects with a clear life cycle (a `Sale`, a `CardPayment`, a return request), for devices (a register, a printer) and for a use case, to show the legal order of system operations. A state machine turns directly into an `enum`, a state field and checks in each method. **When not to:** for state-independent objects such as `ProductDescription`, or to show a workflow between several people (use an activity diagram).
 
@@ -661,29 +661,29 @@ Figure A.12 is Unit 4's Figure 4.14 with two `entry /` activities added to show 
 
 **Key notation**
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Frame `sd` | Rectangle around the diagram, `sd Name` in the corner pentagon | Names the interaction |
-| Lifeline head | Rectangle: `name : Class` or `: Class` (stick figure for an actor) | One participant |
-| Lifeline | Dashed vertical line below the head | The participant over time |
-| Activation (execution specification) | Thin rectangle on the lifeline | The participant is busy running an operation |
-| Synchronous message | Solid line, **filled** arrowhead: `Name(args)` | A call; the sender waits |
-| Asynchronous message | Solid line, **open** (stick) arrowhead | The sender does not wait |
-| Reply | **Dashed** line, usually an open arrowhead (a filled head is also allowed), optional value | Return of control or a value |
-| Self message | Arrow from a lifeline back to itself | An object calls its own operation |
-| Create message | **Dashed** arrow with open head ending at the **head box** of the new lifeline, which is drawn lower down; often labelled `create(...)` | A new object is made here |
-| Destroy | Large **X** at the bottom of a lifeline | The object is destroyed |
-| Found message | Arrow starting from a filled dot | Sender unknown or outside the diagram |
-| Lost message | Arrow ending at a filled dot | Receiver unknown |
-| Return value | `total = GetTotal()` on the message | Stores the result |
-| Collection element | Lifeline `lineItems[i] : SalesLineItem` | One element of a collection |
-| `alt` | Frame split by dashed lines, guard per operand | if–else: at most one operand runs |
-| `opt` | Frame with one guarded operand | if (no else) |
-| `loop` | Frame with guard or `loop(min, max)` | Repeat |
-| `break` | Frame with guard | Run this, then skip the rest of the enclosing fragment |
-| `par` | Frame split by dashed lines | Operands run in parallel |
-| `critical` | Frame | Messages inside are not interleaved with others |
-| `ref` | Frame with the name of another diagram | "Insert that interaction here" |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Frame `sd` | ![Frame sd](notation/sq_sd.png){width=1.55in} | Rectangle around the diagram, `sd Name` in the corner pentagon | Names the interaction |
+| Lifeline head | ![Lifeline head](notation/sq_head.png){width=1.55in} | Rectangle: `name : Class` or `: Class` (stick figure for an actor) | One participant |
+| Lifeline | ![Lifeline](notation/sq_lifeline.png){width=1.55in} | Dashed vertical line below the head | The participant over time |
+| Activation (execution specification) | ![Activation (execution specification)](notation/sq_activation.png){width=1.55in} | Thin rectangle on the lifeline | The participant is busy running an operation |
+| Synchronous message | ![Synchronous message](notation/sq_sync.png){width=1.55in} | Solid line, **filled** arrowhead: `Name(args)` | A call; the sender waits |
+| Asynchronous message | ![Asynchronous message](notation/sq_async.png){width=1.55in} | Solid line, **open** (stick) arrowhead | The sender does not wait |
+| Reply | ![Reply](notation/sq_reply.png){width=1.55in} | **Dashed** line, usually an open arrowhead (a filled head is also allowed), optional value | Return of control or a value |
+| Self message | ![Self message](notation/sq_self.png){width=1.55in} | Arrow from a lifeline back to itself | An object calls its own operation |
+| Create message | ![Create message](notation/sq_create.png){width=1.55in} | **Dashed** arrow with open head ending at the **head box** of the new lifeline, which is drawn lower down; often labelled `create(...)` | A new object is made here |
+| Destroy | ![Destroy](notation/sq_destroy.png){width=1.55in} | Large **X** at the bottom of a lifeline | The object is destroyed |
+| Found message | ![Found message](notation/sq_found.png){width=1.55in} | Arrow starting from a filled dot | Sender unknown or outside the diagram |
+| Lost message | ![Lost message](notation/sq_lost.png){width=1.55in} | Arrow ending at a filled dot | Receiver unknown |
+| Return value | ![Return value](notation/sq_retval.png){width=1.55in} | `total = GetTotal()` on the message | Stores the result |
+| Collection element | ![Collection element](notation/sq_collection.png){width=1.55in} | Lifeline `lineItems[i] : SalesLineItem` | One element of a collection |
+| `alt` | ![alt](notation/sq_alt.png){width=1.55in} | Frame split by dashed lines, guard per operand | if–else: at most one operand runs |
+| `opt` | ![opt](notation/sq_opt.png){width=1.55in} | Frame with one guarded operand | if (no else) |
+| `loop` | ![loop](notation/sq_loop.png){width=1.55in} | Frame with guard or `loop(min, max)` | Repeat |
+| `break` | ![break](notation/sq_break.png){width=1.55in} | Frame with guard | Run this, then skip the rest of the enclosing fragment |
+| `par` | ![par](notation/sq_par.png){width=1.55in} | Frame split by dashed lines | Operands run in parallel |
+| `critical` | ![critical](notation/sq_critical.png){width=1.55in} | Frame | Messages inside are not interleaved with others |
+| `ref` | ![ref](notation/sq_ref.png){width=1.55in} | Frame with the name of another diagram | "Insert that interaction here" |
 
 **When to use.** SSDs: in analysis, one per important scenario, to list the system operations. Design sequence diagrams: in design, one per system operation, to decide which object does what (GRASP). They are also used to document existing code (reverse engineering). **When not to:** to show a whole business process with many people and parallel work (activity diagram), or all possible lives of one object (state machine).
 
@@ -733,20 +733,20 @@ Mermaid limits: it draws create messages as solid arrows (real UML: dashed with 
 
 **Key notation**
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Object | Rectangle `name : Class` (name not underlined in UML 2) | A participant |
-| Link | Plain solid line between two objects | A path along which messages flow (needs visibility) |
-| Message | Small arrow **beside** the link, with number and name: `1: MakeLineItem(desc, qty)` | A message along that link |
-| First message | Often unnumbered, from an actor or the UI | Starts the interaction |
-| Sequence number | `1`, `2`, `3` at the top level | Order of messages |
-| Nested (decimal) number | `1.1`, `1.2`, `1.1.1` | Messages sent while handling message 1, then 1.1 |
-| Condition | `1 [found]: MakeLineItem(...)` | Sent only if the guard is true |
-| Alternative paths | `1a [cash]:`, `1b [wallet]:` | Mutually exclusive branches |
-| Iteration | `*` after the number: `1 *[i = 1..n]: GetSubtotal()` | Repeated message |
-| Parallel iteration | `*` followed by two vertical bars after the number | Repeats that run in parallel |
-| Self link | Loop line from an object to itself | Message to self |
-| Create | Message labelled `create(...)`, optionally new object marked {new} | A new object |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Object | ![Object](notation/cm_object.png){width=1.55in} | Rectangle `name : Class` (name not underlined in UML 2) | A participant |
+| Link | ![Link](notation/cm_link.png){width=1.55in} | Plain solid line between two objects | A path along which messages flow (needs visibility) |
+| Message | ![Message](notation/cm_message.png){width=1.55in} | Small arrow **beside** the link, with number and name: `1: MakeLineItem(desc, qty)` | A message along that link |
+| First message | ![First message](notation/cm_first.png){width=1.55in} | Often unnumbered, from an actor or the UI | Starts the interaction |
+| Sequence number | ![Sequence number](notation/cm_seq.png){width=1.55in} | `1`, `2`, `3` at the top level | Order of messages |
+| Nested (decimal) number | ![Nested (decimal) number](notation/cm_nested.png){width=1.55in} | `1.1`, `1.2`, `1.1.1` | Messages sent while handling message 1, then 1.1 |
+| Condition | ![Condition](notation/cm_cond.png){width=1.55in} | `1 [found]: MakeLineItem(...)` | Sent only if the guard is true |
+| Alternative paths | ![Alternative paths](notation/cm_alt.png){width=1.55in} | `1a [cash]:`, `1b [wallet]:` | Mutually exclusive branches |
+| Iteration | ![Iteration](notation/cm_iter.png){width=1.55in} | `*` after the number: `1 *[i = 1..n]: GetSubtotal()` | Repeated message |
+| Parallel iteration | ![Parallel iteration](notation/cm_pariter.png){width=1.55in} | `*` followed by two vertical bars after the number | Repeats that run in parallel |
+| Self link | ![Self link](notation/cm_self.png){width=1.55in} | Loop line from an object to itself | Message to self |
+| Create | ![Create](notation/cm_create.png){width=1.55in} | Message labelled `create(...)`, optionally new object marked {new} | A new object |
 
 **When to use.** For quick whiteboard design sessions, when space is tight, and when you want to see **who is linked to whom** (which tells you the visibility each object needs). **When not to:** when the time order must be read at a glance, or when you need frames (`alt`, `loop`, `par`); a sequence diagram is clearer for those.
 
@@ -777,13 +777,13 @@ Read Figure A.14 by numbers only. `EndSale()` arrives unnumbered. While handling
 
 **Key notation**
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Initial, final, decision, merge, fork, join | As in an activity diagram (A.9) | Control flow between interactions |
-| Interaction use | Frame with `ref` and the name of a sequence diagram | "Run that interaction here" |
-| Inline interaction | Frame with `sd Name` containing a small sequence diagram | An interaction drawn in place |
-| Control flow | Arrow between frames | Then |
-| Guards | `[ ]` on flows leaving a decision | Which interaction comes next |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Initial, final, decision, merge, fork, join | ![Initial, final, decision, merge, fork, join](notation/io_controls.png){width=1.55in} | As in an activity diagram (A.9) | Control flow between interactions |
+| Interaction use | ![Interaction use](notation/io_ref.png){width=1.55in} | Frame with `ref` and the name of a sequence diagram | "Run that interaction here" |
+| Inline interaction | ![Inline interaction](notation/io_inline.png){width=1.55in} | Frame with `sd Name` containing a small sequence diagram | An interaction drawn in place |
+| Control flow | ![Control flow](notation/io_flow.png){width=1.55in} | Arrow between frames | Then |
+| Guards | ![Guards](notation/io_guards.png){width=1.55in} | `[ ]` on flows leaving a decision | Which interaction comes next |
 
 **When to use.** To give an overview of a long use case made of several system operations, each already drawn as its own sequence diagram. **When not to:** for a single operation (draw the sequence diagram), or when the steps are not interactions (draw a plain activity diagram).
 
@@ -826,17 +826,17 @@ In real UML each box in Figure A.15 is a frame with `ref` (or `sd`) in a pentago
 
 **Key notation**
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Lifeline | Horizontal band with the object's name on the left | One object |
-| State or condition list | State names written on the left, one level each | The possible states |
-| State timeline | Line that steps up or down between levels as time passes | Which state the object is in at each moment |
-| Value lifeline (compact form) | Band with hexagon-like crossings, value written inside | Same, shorter |
-| Time axis | Scale along the bottom: `0 10 20 30 s` | Time |
-| Duration constraint | `{0..30 s}` with a bracket between two points | How long something may take |
-| Time observation | `t = now` | Names a moment |
-| Time constraint | `{t .. t + 30 s}` | An event must happen in this window |
-| Message | Arrow between lifelines | One object triggers a change in another |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Lifeline | ![Lifeline](notation/tm_lifeline.png){width=1.55in} | Horizontal band with the object's name on the left | One object |
+| State or condition list | ![State or condition list](notation/tm_states.png){width=1.55in} | State names written on the left, one level each | The possible states |
+| State timeline | ![State timeline](notation/tm_timeline.png){width=1.55in} | Line that steps up or down between levels as time passes | Which state the object is in at each moment |
+| Value lifeline (compact form) | ![Value lifeline (compact form)](notation/tm_value.png){width=1.55in} | Band with hexagon-like crossings, value written inside | Same, shorter |
+| Time axis | ![Time axis](notation/tm_axis.png){width=1.55in} | Scale along the bottom: `0 10 20 30 s` | Time |
+| Duration constraint | ![Duration constraint](notation/tm_duration.png){width=1.55in} | `{0..30 s}` with a bracket between two points | How long something may take |
+| Time observation | ![Time observation](notation/tm_observation.png){width=1.55in} | `t = now` | Names a moment |
+| Time constraint | ![Time constraint](notation/tm_constraint.png){width=1.55in} | `{t .. t + 30 s}` | An event must happen in this window |
+| Message | ![Message](notation/tm_message.png){width=1.55in} | Arrow between lifelines | One object triggers a change in another |
 
 **When to use.** When exact timing matters: a card terminal must get a reply within 30 seconds; a scanner must be ready within 2 seconds of switching on. **When not to:** for business logic where only the order matters (use a sequence or state machine diagram).
 

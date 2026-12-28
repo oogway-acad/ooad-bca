@@ -1467,18 +1467,18 @@ In plain words: a sequence diagram is like a cricket scorecard, read from top to
 
 ### Sequence diagram notation
 
-| Element | Drawn as | Meaning |
-|---|---|---|
-| Lifeline box | Rectangle at the top: `sale:Sale` or `:Sale` | One participant: an object (named or unnamed) of a class |
-| Lifeline | Dashed vertical line below the box | The object's life over time |
-| Activation bar (execution specification) | Thin rectangle on the lifeline | The object is busy running an operation |
-| Synchronous message | Solid line, filled arrowhead, labelled `Name(args)` | A call; the sender waits for it to finish |
-| Reply (return) | Dashed line, open arrowhead | Return of control, optionally with a value |
-| Asynchronous message | Solid line, open (stick) arrowhead | The sender does not wait |
-| Self message | Arrow from a lifeline back to itself | An object calls one of its own operations |
-| Create message | Message to a new box, often labelled `create` | A new object is made at this point |
-| Found message | Message from a filled dot (no sender shown) | The first message, from outside the diagram |
-| Frame (combined fragment) | Box around messages, with an operator in a corner tab | `alt`, `opt`, `loop`, `par`, … (and the `ref` frame for an interaction use); next subsection |
+| Element | Symbol | Drawn as | Meaning |
+|-------------------|---------------------------|---------------------------|---------------------------|
+| Lifeline box | ![Lifeline box](notation/sq_head.png){width=1.55in} | Rectangle at the top: `sale:Sale` or `:Sale` | One participant: an object (named or unnamed) of a class |
+| Lifeline | ![Lifeline](notation/sq_lifeline.png){width=1.55in} | Dashed vertical line below the box | The object's life over time |
+| Activation bar (execution specification) | ![Activation bar (execution specification)](notation/sq_activation.png){width=1.55in} | Thin rectangle on the lifeline | The object is busy running an operation |
+| Synchronous message | ![Synchronous message](notation/sq_sync.png){width=1.55in} | Solid line, filled arrowhead, labelled `Name(args)` | A call; the sender waits for it to finish |
+| Reply (return) | ![Reply (return)](notation/sq_reply.png){width=1.55in} | Dashed line, open arrowhead | Return of control, optionally with a value |
+| Asynchronous message | ![Asynchronous message](notation/sq_async.png){width=1.55in} | Solid line, open (stick) arrowhead | The sender does not wait |
+| Self message | ![Self message](notation/sq_self.png){width=1.55in} | Arrow from a lifeline back to itself | An object calls one of its own operations |
+| Create message | ![Create message](notation/sq_create.png){width=1.55in} | Message to a new box, often labelled `create` | A new object is made at this point |
+| Found message | ![Found message](notation/sq_found.png){width=1.55in} | Message from a filled dot (no sender shown) | The first message, from outside the diagram |
+| Frame (combined fragment) | ![Frame (combined fragment)](notation/sq_alt.png){width=1.55in} | Box around messages, with an operator in a corner tab | `alt`, `opt`, `loop`, `par`, … (and the `ref` frame for an interaction use); next subsection |
 
 A message can also be written `total = GetTotal()` to show that the return value is stored. A lifeline name `lineItems[i]:SalesLineItem` stands for one element of a collection, as in a loop.
 
