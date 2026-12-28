@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sale state machine</title>
+<meta name="description" content="Fire MakeNewSale, EnterItem, EndSale, MakePayment and Cancel at a Sagarmatha Mart Sale and watch its state, the guards and the state-transition table respond, exactly as Program 4.7 does.">
+<meta name="topic" content="4.5">
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dddbd5;
+  --accent: #2f6fdb; --accent-soft: #e3ecfb; --ok: #1f8a4c; --ok-soft: #e1f3e8;
+  --bad: #c8372d; --bad-soft: #fbe4e2; --warn: #96610f; --warn-soft: #fbf0dc;
+  --code-bg: #f1f0ec; --hl: #fff3b0; --on-accent: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416; --panel: #1e1e21; --ink: #ececee; --muted: #9a9aa2; --line: #333338;
+    --accent: #6ea0ff; --accent-soft: #1f2c45; --ok: #4cc584; --ok-soft: #18321f;
+    --bad: #ff6b60; --bad-soft: #3a1d1b; --warn: #e3a94a; --warn-soft: #3a2d15;
+    --code-bg: #18181b; --hl: #4a4220; --on-accent: #10131a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+header { padding: 20px 16px 4px; max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 2px; }
+header p { margin: 0; color: var(--muted); }
+main { max-width: 1180px; margin: 0 auto; padding: 12px 16px 32px;
+  display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { main { grid-template-columns: 300px minmax(0, 1fr) 360px; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+input[type=text], select {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--ink); font: inherit; }
+.row { display: flex; gap: 8px; margin-bottom: 10px; }
+.row > * { flex: 1; min-width: 0; }
+button { overflow-wrap: normal; font: inherit; font-weight: 600; padding: 9px 10px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.hint { font-size: 12px; color: var(--muted); margin: 6px 0 12px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+.msg { min-height: 48px; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; background: var(--accent-soft); font-size: 14px; }
+.msg.ok { background: var(--ok-soft); } .msg.bad { background: var(--bad-soft); } .msg.warn { background: var(--warn-soft); }
+/* state picture */
+.states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.st { border: 2px solid var(--line); border-radius: 18px; padding: 12px 8px; text-align: center; font: 600 14px ui-monospace, monospace; }
+.st small { display: block; font: 12px system-ui, sans-serif; color: var(--muted); margin-top: 2px; }
+.st.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); }
+.st.on::before { content: "● current  "; color: var(--accent); font-size: 12px; }
+.st.final small::after { content: " · final"; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+tr.on th { color: var(--ink); background: var(--accent-soft); }
+td.fired { background: var(--hl); font-weight: 600; }
+.tablewrap { overflow-x: auto; }
+.tablewrap table { min-width: 470px; }
+.tablewrap th, .tablewrap td { overflow-wrap: normal; }
+.state { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font: 13px ui-monospace, monospace; margin: 0; }
+.state dt { color: var(--muted); } .state dd { margin: 0; }
+pre { background: var(--code-bg); border-radius: 8px; padding: 8px 0; margin: 0; overflow-x: auto; font: 12.5px/1.6 ui-monospace, monospace; }
+pre div { padding: 0 12px; white-space: pre; }
+pre div.on { background: var(--hl); }
+.log { max-height: 260px; overflow-y: auto; font: 12.5px ui-monospace, monospace; margin: 0; padding: 0; list-style: none; }
+.log li { padding: 3px 0; border-bottom: 1px solid var(--line); white-space: pre-wrap; }
+.log .e { color: var(--bad); }
+.log .e::before { content: "✗ "; }
+@media (max-width: 899px) { .stage { order: -1; } }
+@media (max-width: 480px) { .payrow { flex-direction: column; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sale state machine</h1>
+  <p>Figure 4.14 and Program 4.7 in action. Fire events at a <code>Sale</code>; only the arrows of the current state are allowed, and guards are checked when the event arrives.</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="Events">
+    <h2>Fire one event</h2>
+    <button id="bNew" class="primary" style="width:100%;margin-bottom:10px">MakeNewSale()</button>
+    <div class="row">
+      <div><label for="item">Item</label>
+        <select id="item"></select></div>
+      <div style="flex:0 0 70px"><label for="qty">Qty</label>
+        <input id="qty" type="text" value="3" inputmode="numeric" autocomplete="off"></div>
+    </div>
+    <button id="bEnter" style="width:100%;margin-bottom:10px">EnterItem(itemID, quantity)</button>
+    <button id="bEnd" style="width:100%;margin-bottom:10px">EndSale()</button>
+    <label for="amt">Amount tendered (NPR)</label>
+    <div class="row payrow">
+      <input id="amt" type="text" value="200" inputmode="decimal" autocomplete="off">
+      <button id="bPay">MakePayment(amount)</button>
+    </div>
+    <button id="bCancel" style="width:100%">Cancel()</button>
+    <hr>
+    <h2>Run a sequence</h2>
+    <label for="seq">Events, separated by commas (starts with a new sale)</label>
+    <input id="seq" type="text" value="EnterItem(1003, 3), EndSale, MakePayment(100), EnterItem(1001, 1), MakePayment(200), Cancel">
+    <div class="row" style="margin-top:8px"><button id="bRun">Run sequence</button></div>
+    <p class="hint">Events: EnterItem(itemID, quantity), EndSale, MakePayment(amount), Cancel.</p>
+    <button id="bReset" style="width:100%">Reset (no sale)</button>
+  </section>
+
+  <section class="panel stage" aria-label="State diagram">
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    <div class="states" id="states">
+      <div class="st" data-s="EnteringItems">EnteringItems<small>after MakeNewSale</small></div>
+      <div class="st" data-s="AwaitingPayment">AwaitingPayment<small>after EndSale [items &gt; 0]</small></div>
+      <div class="st final" data-s="Paid">Paid<small>after MakePayment [amount ≥ total]</small></div>
+      <div class="st final" data-s="Cancelled">Cancelled<small>after Cancel</small></div>
+    </div>
+    <h2>State-transition table</h2>
+    <div class="tablewrap">
+    <table id="tbl" aria-label="State-transition table">
+      <thead><tr><th scope="col">State \ Event</th><th scope="col">EnterItem</th><th scope="col">EndSale</th><th scope="col">MakePayment(amount)</th><th scope="col">Cancel</th></tr></thead>
+      <tbody>
+        <tr data-s="EnteringItems"><th scope="row">EnteringItems</th><td data-e="EnterItem">EnteringItems (add line)</td><td data-e="EndSale">AwaitingPayment if items &gt; 0</td><td data-e="MakePayment">—</td><td data-e="Cancel">Cancelled</td></tr>
+        <tr data-s="AwaitingPayment"><th scope="row">AwaitingPayment</th><td data-e="EnterItem">—</td><td data-e="EndSale">—</td><td data-e="MakePayment">Paid if amount ≥ total</td><td data-e="Cancel">Cancelled</td></tr>
+        <tr data-s="Paid"><th scope="row">Paid</th><td data-e="EnterItem">—</td><td data-e="EndSale">—</td><td data-e="MakePayment">—</td><td data-e="Cancel">—</td></tr>
+        <tr data-s="Cancelled"><th scope="row">Cancelled</th><td data-e="EnterItem">—</td><td data-e="EndSale">—</td><td data-e="MakePayment">—</td><td data-e="Cancel">—</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Sale and code">
+    <h2>Sale object</h2>
+    <dl class="state">
+      <dt>State</dt><dd id="sState"></dd>
+      <dt>lineItems</dt><dd id="sLines"></dd>
+      <dt>Total</dt><dd id="sTotal"></dd>
+      <dt>rejected</dt><dd id="sRej"></dd>
+    </dl>
+    <hr>
+    <h2>Code that decided</h2>
+    <pre id="code" aria-label="C# code from Program 4.7"></pre>
+    <hr>
+    <h2>Output (as Program 4.7 prints it)</h2>
+    <ol class="log" id="log"></ol>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const CATALOG = { 1001: ['Instant noodles', 25], 1002: ['Bathing soap', 60], 1003: ['Biscuits', 45], 1004: ['Cooking oil 1 L', 290], 1005: ['Toothpaste', 150] };
+const CODE = {
+  EnterItem: ['public void EnterItem(ProductDescription product, int quantity)', '{', '    Require(SaleState.EnteringItems, "EnterItem");',
+    '    lineItems.Add(new SalesLineItem(product, quantity));   // self-transition', '}'],
+  EndSale: ['public void EndSale()', '{', '    Require(SaleState.EnteringItems, "EndSale");', '    if (lineItems.Count == 0)                      // guard [items > 0]',
+    '        throw new InvalidOperationException("guard [items > 0] is false.");', '    State = SaleState.AwaitingPayment;', '}'],
+  MakePayment: ['public void MakePayment(decimal amount)', '{', '    Require(SaleState.AwaitingPayment, "MakePayment");', '    if (amount < Total)                            // guard [amount >= total]',
+    '        throw new InvalidOperationException($"guard [amount >= total] is false (...)");', '    payment = new Payment(amount);                 // action: record payment', '    State = SaleState.Paid;', '}'],
+  Cancel: ['public void Cancel()', '{', '    if (State is SaleState.Paid or SaleState.Cancelled)', '        throw new InvalidOperationException($"no Cancel transition from {State}.");',
+    '    State = SaleState.Cancelled;', '}'],
+  New: ['var sale = new Sale();', '// State starts at the initial state:', 'public SaleState State { get; private set; } = SaleState.EnteringItems;'],
+};
+let sale = null, rejected = 0;
+
+// money in paisa (integers); C# Math.Round(decimal, 2) rounds half to even
+function roundHalfEven(num, den) { const q = Math.floor(num / den), r = num - q * den;
+  return 2 * r > den ? q + 1 : 2 * r < den ? q : (q % 2 ? q + 1 : q); }
+const subtotal = s => s.lines.reduce((a, l) => a + l.price * 100 * l.qty, 0);
+const total = s => { const sub = subtotal(s); return sub + roundHalfEven(sub * 13, 100); };
+const fmt = p => (p / 100).toFixed(2);
+
+function showCode(name, line) {
+  const pre = $('code'); pre.textContent = '';
+  CODE[name].forEach((l, i) => { const d = document.createElement('div'); d.textContent = l; if (i === line) d.className = 'on'; pre.appendChild(d); });
+}
+function setMsg(text, kind = '') { $('msg').className = 'msg ' + kind; $('msg').textContent = text; }
+function log(text, err) { const li = document.createElement('li'); li.textContent = text; if (err) li.className = 'e'; $('log').appendChild(li); $('log').scrollTop = 1e9; }
+
+function render(ev) {
+  document.querySelectorAll('.st').forEach(e => e.classList.toggle('on', !!sale && e.dataset.s === sale.state));
+  document.querySelectorAll('#tbl tbody tr').forEach(r => r.classList.toggle('on', !!sale && r.dataset.s === sale.state));
+  document.querySelectorAll('#tbl td').forEach(c => c.classList.remove('fired'));
+  if (ev) { const c = document.querySelector(`#tbl tr[data-s="${ev.from}"] td[data-e="${ev.name}"]`); if (c) c.classList.add('fired'); }
+  $('sState').textContent = sale ? sale.state : '(no sale yet)';
+  $('sLines').textContent = sale ? (sale.lines.map(l => `${l.desc} × ${l.qty}`).join(', ') || '(empty)') : '—';
+  $('sTotal').textContent = sale ? 'NPR ' + fmt(total(sale)) : '—';
+  $('sRej').textContent = rejected;
+}
+
+class Rejected extends Error {}
+const require_ = (expected, ev) => { if (sale.state !== expected) throw new Rejected(`no ${ev} transition from ${sale.state}.`); };
+
+// One event, same rules and messages as Program 4.7. Returns true if accepted.
+function fire(name, label, args) {
+  if (!sale) { setMsg('There is no Sale object yet: press MakeNewSale() first.', 'bad'); return false; }
+  const from = sale.state;
+  let line = 2;
+  try {
+    if (name === 'EnterItem') {
+      require_('EnteringItems', 'EnterItem'); line = 3;
+      const [desc, price] = CATALOG[args.id]; sale.lines.push({ desc, price, qty: args.qty });
+    } else if (name === 'EndSale') {
+      require_('EnteringItems', 'EndSale'); line = 3;
+      if (sale.lines.length === 0) { line = 4; throw new Rejected('guard [items > 0] is false.'); }
+      line = 5; sale.state = 'AwaitingPayment';
+    } else if (name === 'MakePayment') {
+      require_('AwaitingPayment', 'MakePayment'); line = 3;
+      if (args.amt < total(sale)) { line = 4; throw new Rejected(`guard [amount >= total] is false (${fmt(args.amt)} < ${fmt(total(sale))}).`); }
+      line = 5; sale.payment = args.amt; sale.state = 'Paid';
+    } else if (name === 'Cancel') {
+      line = 2;
+      if (sale.state === 'Paid' || sale.state === 'Cancelled') { line = 3; throw new Rejected(`no Cancel transition from ${sale.state}.`); }
+      line = 4; sale.state = 'Cancelled';
+    }
+    showCode(name, line); log(`${label.padEnd(18)} -> ${sale.state}`);
+    setMsg(from === sale.state ? `${label}: accepted, a self-transition; the sale stays in ${sale.state}.` : `${label}: ${from} → ${sale.state}.`, 'ok');
+    render({ from, name }); return true;
+  } catch (e) {
+    if (!(e instanceof Rejected)) throw e;
+    rejected++; showCode(name, line); log(`${label.padEnd(18)} -> rejected: ${e.message}`, true);
+    setMsg(`${label} rejected in ${from}: ${e.message} The state does not change.`, 'bad');
+    render({ from, name }); return false;
+  }
+}
+
+function MakeNewSale() {
+  sale = { state: 'EnteringItems', lines: [] }; rejected = 0; $('log').textContent = '';
+  showCode('New', 2); log(`${'MakeNewSale()'.padEnd(18)} -> EnteringItems`);
+  setMsg('A new Sale starts in its initial state, EnteringItems.', 'ok'); render();
+}
+function reset() { sale = null; rejected = 0; $('log').textContent = ''; $('code').textContent = '';
+  setMsg('No Sale object exists yet. Press MakeNewSale(), or run the sequence.'); render(); }
+
+// parsing user input: whole numbers and money; returns null when invalid
+const parseQty = s => /^\s*\d{1,3}\s*$/.test(s) && +s >= 1 && +s <= 999 ? +s : null;
+const parseAmt = s => /^\s*\d{1,7}(\.\d{1,2})?\s*$/.test(s) ? Math.round(parseFloat(s) * 100) : null;
+const clean = s => String(s).slice(0, 40);
+
+function doEnter(idText, qtyText) {
+  const id = +idText, qty = parseQty(qtyText);
+  if (!CATALOG[id]) { setMsg(`Unknown item "${clean(idText)}". Items are 1001 to 1005.`, 'bad'); return false; }
+  if (qty === null) { setMsg(`Quantity "${clean(qtyText)}" is not a whole number from 1 to 999. Nothing was sent to the Sale.`, 'bad'); return false; }
+  return fire('EnterItem', `EnterItem(${id}, ${qty})`, { id, qty });
+}
+function doPay(amtText) {
+  const amt = parseAmt(amtText);
+  if (amt === null) { setMsg(`Amount "${clean(amtText)}" is not a valid amount in rupees (e.g. 200 or 152.55). Nothing was sent.`, 'bad'); return false; }
+  const shown = Number.isInteger(amt / 100) ? String(amt / 100) : fmt(amt);
+  return fire('MakePayment', `MakePayment(${shown})`, { amt });
+}
+
+function runSequence(text) {
+  const parts = text.match(/[a-zA-Z]+\s*(\([^)]*\))?/g) || [];
+  if (!parts.length || text.replace(/[a-zA-Z]+\s*(\([^)]*\))?|[\s,]/g, '') !== '') {
+    setMsg('Could not read the sequence. Write events like: EnterItem(1003, 3), EndSale, MakePayment(200), Cancel', 'bad'); return false; }
+  MakeNewSale();
+  for (const p of parts) {
+    const m = p.match(/^([a-zA-Z]+)\s*(?:\(([^)]*)\))?$/), name = m[1].toLowerCase(), args = (m[2] || '').split(',').map(s => s.trim());
+    if (name === 'enteritem') { if (args.length !== 2) { setMsg('EnterItem needs two arguments: EnterItem(itemID, quantity).', 'bad'); return false; }
+      if (!CATALOG[+args[0]] || parseQty(args[1]) === null) { doEnter(args[0], args[1]); return false; } doEnter(args[0], args[1]); }
+    else if (name === 'endsale') fire('EndSale', 'EndSale()');
+    else if (name === 'makepayment') { if (parseAmt(args[0] || '') === null) { doPay(args[0] || ''); return false; } doPay(args[0]); }
+    else if (name === 'cancel') fire('Cancel', 'Cancel()');
+    else if (name === 'makenewsale') MakeNewSale();
+    else { setMsg(`Unknown event "${clean(m[1])}". Use EnterItem, EndSale, MakePayment or Cancel.`, 'bad'); return false; }
+  }
+  setMsg(`Sequence finished. Final state: ${sale.state}. Rejected events: ${rejected}.`, sale.state === 'Paid' ? 'ok' : 'warn');
+  return true;
+}
+
+Object.entries(CATALOG).forEach(([id, [d, p]]) => { const o = document.createElement('option'); o.value = id; o.textContent = `${id} ${d} (NPR ${p})`; $('item').appendChild(o); });
+$('item').value = '1003';
+$('bNew').onclick = MakeNewSale;
+$('bEnter').onclick = () => doEnter($('item').value, $('qty').value);
+$('qty').addEventListener('keydown', e => { if (e.key === 'Enter') $('bEnter').click(); });
+$('bEnd').onclick = () => fire('EndSale', 'EndSale()');
+$('bPay').onclick = () => doPay($('amt').value);
+$('amt').addEventListener('keydown', e => { if (e.key === 'Enter') $('bPay').click(); });
+$('bCancel').onclick = () => fire('Cancel', 'Cancel()');
+$('bRun').onclick = () => runSequence($('seq').value);
+$('seq').addEventListener('keydown', e => { if (e.key === 'Enter') $('bRun').click(); });
+$('bReset').onclick = reset;
+reset();
+
+window.selfTest = async () => {
+  const same = (got, want, what) => { if (got !== want) throw new Error(`${what}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`); };
+  const out = () => [...$('log').children].map(li => li.textContent).join('\n');
+  // 1. Program 4.7's exact run and output
+  runSequence('EnterItem(1003, 3), MakePayment(200), EndSale, EnterItem(1003, 1), MakePayment(100), MakePayment(200), Cancel');
+  same(out(), [
+    'MakeNewSale()      -> EnteringItems',
+    'EnterItem(1003, 3) -> EnteringItems',
+    'MakePayment(200)   -> rejected: no MakePayment transition from EnteringItems.',
+    'EndSale()          -> AwaitingPayment',
+    'EnterItem(1003, 1) -> rejected: no EnterItem transition from AwaitingPayment.',
+    'MakePayment(100)   -> rejected: guard [amount >= total] is false (100.00 < 152.55).',
+    'MakePayment(200)   -> Paid',
+    'Cancel()           -> rejected: no Cancel transition from Paid.'].join('\n'), 'Program 4.7 output');
+  // 2. the callout's sequence: Paid with 3 rejected events
+  runSequence('EnterItem(1003, 3), EndSale, MakePayment(100), EnterItem(1001, 1), MakePayment(200), Cancel');
+  same(sale.state, 'Paid', 'callout final state'); same(rejected, 3, 'callout rejected count');
+  same(document.querySelector('.st.on').dataset.s, 'Paid', 'highlighted state');
+  // 3. EndSale with no items: guard
+  MakeNewSale(); same(fire('EndSale', 'EndSale()'), false, 'empty EndSale');
+  same(sale.state, 'EnteringItems', 'state after empty EndSale');
+  if (!$('log').lastChild.textContent.includes('guard [items > 0] is false.')) throw new Error('empty EndSale message');
+  // 4. exact payment equal to total is accepted (guard is >=); cancel from AwaitingPayment
+  doEnter('1005', '2'); fire('EndSale', 'EndSale()'); same(total(sale), 33900, 'total 2 toothpastes');
+  same(doPay('339'), true, 'pay exactly the total'); same(sale.state, 'Paid', 'paid exactly');
+  MakeNewSale(); doEnter('1002', '1'); fire('EndSale', 'EndSale()'); fire('Cancel', 'Cancel()'); same(sale.state, 'Cancelled', 'cancel while awaiting');
+  same(fire('Cancel', 'Cancel()'), false, 'cancel twice');
+  // 4b. paying exactly a paisa total is accepted; one paisa less is not
+  MakeNewSale(); doEnter('1003', '3'); fire('EndSale', 'EndSale()'); same(doPay('152.55'), true, 'pay exactly 152.55'); same(sale.state, 'Paid', 'paid exactly with paisa');
+  same($('log').lastChild.textContent, 'MakePayment(152.55) -> Paid', 'log line with paisa');
+  same(runSequence('EnterItem(1003, 3), EndSale, MakePayment(152.54)'), true, 'seq with paisa'); same(sale.state, 'AwaitingPayment', '152.54 is too little');
+  if (!$('log').lastChild.textContent.includes('(152.54 < 152.55)')) throw new Error('guard message with paisa');
+  // 5. bad input never reaches the Sale; events before a sale
+  MakeNewSale();
+  same(doEnter('1003', 'abc'), false, 'bad qty'); same(doEnter('1003', '0'), false, 'qty 0'); same(sale.lines.length, 0, 'no line after bad qty');
+  same(doEnter('9999', '1'), false, 'unknown item');
+  doEnter('1003', '1'); fire('EndSale', 'EndSale()'); same(doPay('<b>1e3'), false, 'bad amount'); same(sale.state, 'AwaitingPayment', 'state after bad amount');
+  same(runSequence('EnterItem(1003, 3), explode'), false, 'unknown event');
+  same(runSequence('EnterItem(1003, x)'), false, 'bad qty in sequence');
+  reset(); same(fire('EndSale', 'EndSale()'), false, 'event with no sale');
+  same(roundHalfEven(5, 2), 2, 'half to even'); same(roundHalfEven(15, 2), 8, 'half to even (odd)');
+  reset();
+};
+}
+</script>
+</body>
+</html>

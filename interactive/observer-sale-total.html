@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observer: sale total and its displays</title>
+<meta name="description" content="Subscribe and unsubscribe a cashier screen, a customer pole display and a loyalty panel to a Sale, add items, and see which observers are notified of the new total, as in Program 4.5.">
+<meta name="topic" content="4.2">
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dddbd5;
+  --accent: #2f6fdb; --accent-soft: #e3ecfb; --ok: #1f8a4c; --ok-soft: #e1f3e8;
+  --bad: #c8372d; --bad-soft: #fbe4e2; --warn: #96610f; --warn-soft: #fbf0dc;
+  --code-bg: #f1f0ec; --hl: #fff3b0; --on-accent: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416; --panel: #1e1e21; --ink: #ececee; --muted: #9a9aa2; --line: #333338;
+    --accent: #6ea0ff; --accent-soft: #1f2c45; --ok: #4cc584; --ok-soft: #18321f;
+    --bad: #ff6b60; --bad-soft: #3a1d1b; --warn: #e3a94a; --warn-soft: #3a2d15;
+    --code-bg: #18181b; --hl: #4a4220; --on-accent: #10131a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+header { padding: 20px 16px 4px; max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 2px; }
+header p { margin: 0; color: var(--muted); }
+main { max-width: 1180px; margin: 0 auto; padding: 12px 16px 32px;
+  display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { main { grid-template-columns: 300px minmax(0, 1fr) 360px; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+input[type=text], select {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--ink); font: inherit; }
+.row { display: flex; gap: 8px; margin-bottom: 10px; }
+.row > * { flex: 1; min-width: 0; }
+button { font: inherit; font-weight: 600; padding: 9px 10px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.hint { font-size: 12px; color: var(--muted); margin: 6px 0 12px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+.msg { min-height: 48px; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; background: var(--accent-soft); font-size: 14px; }
+.msg.ok { background: var(--ok-soft); } .msg.bad { background: var(--bad-soft); } .msg.warn { background: var(--warn-soft); }
+/* state picture */
+.states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.st { border: 2px solid var(--line); border-radius: 18px; padding: 12px 8px; text-align: center; font: 600 14px ui-monospace, monospace; }
+.st small { display: block; font: 12px system-ui, sans-serif; color: var(--muted); margin-top: 2px; }
+.st.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); }
+.st.on::before { content: "● current  "; color: var(--accent); font-size: 12px; }
+.st.final small::after { content: " · final"; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+tr.on th { color: var(--ink); background: var(--accent-soft); }
+td.fired { background: var(--hl); font-weight: 600; }
+.tablewrap { overflow-x: auto; }
+.state { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font: 13px ui-monospace, monospace; margin: 0; }
+.state dt { color: var(--muted); } .state dd { margin: 0; }
+pre { background: var(--code-bg); border-radius: 8px; padding: 8px 0; margin: 0; overflow-x: auto; font: 12.5px/1.6 ui-monospace, monospace; }
+pre div { padding: 0 12px; white-space: pre; }
+pre div.on { background: var(--hl); }
+.log { max-height: 260px; overflow-y: auto; font: 12.5px ui-monospace, monospace; margin: 0; padding: 0; list-style: none; }
+.log li { padding: 3px 0; border-bottom: 1px solid var(--line); white-space: pre-wrap; }
+.log .e { color: var(--bad); }
+.log .e::before { content: "✗ "; }
+@media (max-width: 899px) { .stage { order: -1; } }
+.subbtn { width: 100%; margin-bottom: 8px; text-align: left; }
+.subbtn[aria-pressed=true] { background: var(--ok-soft); border-color: var(--ok); }
+.subbtn[aria-pressed=true]::before { content: "✓ "; }
+.displays { display: grid; gap: 12px; }
+.disp { border: 2px dashed var(--line); border-radius: 12px; padding: 12px; transition: background .4s; }
+.disp.subscribed { border-style: solid; border-color: var(--accent); }
+.disp.pinged { background: var(--hl); }
+.dname { font-size: 13px; color: var(--muted); font-weight: 600; }
+.val { font: 600 22px ui-monospace, monospace; margin: 4px 0; }
+.meta { font-size: 12px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Observer: who hears the sale total?</h1>
+  <p>Program 4.5 in action. The <code>Sale</code> (subject) keeps a list of <code>IPropertyListener</code>s and calls <code>OnPropertyEvent</code> on each one when its total changes. Subscribe and unsubscribe displays and watch who is told.</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="Controls">
+    <h2>Observers (subscribe / unsubscribe)</h2>
+    <div id="subs"></div>
+    <hr>
+    <h2>Change the subject</h2>
+    <div class="row">
+      <div><label for="item">Item</label><select id="item"></select></div>
+      <div style="flex:0 0 70px"><label for="qty">Qty</label>
+        <input id="qty" type="text" value="3" inputmode="numeric" autocomplete="off"></div>
+    </div>
+    <button id="bAdd" class="primary" style="width:100%;margin-bottom:10px">sale.MakeLineItem(item, qty)</button>
+    <button id="bReset" style="width:100%">New sale (reset everything)</button>
+    <p class="hint">Program 4.5: subscribe the cashier screen and pole display, add 1003 × 3 and 1005 × 2, unsubscribe the pole display, add 1004 × 1.</p>
+    <button id="bDemo" style="width:100%">Replay Program 4.5</button>
+  </section>
+
+  <section class="panel stage" aria-label="Displays">
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    <div class="displays" id="displays"></div>
+  </section>
+
+  <section class="panel" aria-label="Subject state and output">
+    <h2>Sale (subject)</h2>
+    <dl class="state">
+      <dt>lineItems</dt><dd id="sLines"></dd>
+      <dt>Total</dt><dd id="sTotal"></dd>
+      <dt>listeners</dt><dd id="sList"></dd>
+    </dl>
+    <hr>
+    <h2>Code running</h2>
+    <pre id="code" aria-label="C# code from Program 4.5"></pre>
+    <hr>
+    <h2>Console output</h2>
+    <ol class="log" id="log"></ol>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const CATALOG = { 1001: ['Instant noodles', 25], 1002: ['Bathing soap', 60], 1003: ['Biscuits', 45], 1004: ['Cooking oil 1 L', 290], 1005: ['Toothpaste', 150] };
+// the three concrete observers; each formats the value its own way (polymorphism)
+const OBSERVERS = [
+  { id: 'screen', cls: 'CashierScreen', name: 'Cashier screen', show: v => `Total: NPR ${fmt(v)}`, line: v => `[Cashier screen] Total: NPR ${fmt(v)}` },
+  { id: 'pole', cls: 'CustomerPoleDisplay', name: 'Pole display', show: v => `TOTAL ${fmt(v)}`, line: v => `[Pole display]   TOTAL ${fmt(v).padStart(10)}` },
+  { id: 'loyalty', cls: 'LoyaltyPanel', name: 'Loyalty panel', note: '1 point per NPR 100 of total',
+    show: v => `Points: ${Math.floor(v / 10000)}`, line: v => `[Loyalty panel]  Points: ${Math.floor(v / 10000)}` },
+];
+const CODE = [
+  'public void MakeLineItem(ProductDescription product, int quantity)', '{',
+  '    lineItems.Add(new SalesLineItem(product, quantity));',
+  '    PublishPropertyEvent("sale.total", Total);   // tell everyone', '}', ' ',
+  'private void PublishPropertyEvent(string name, decimal value)', '{',
+  '    foreach (IPropertyListener l in listeners)',
+  '        l.OnPropertyEvent(this, name, value);    // only the interface', '}'];
+let lines = [], listeners = [], last = {}, count = {};
+
+function roundHalfEven(num, den) { const q = Math.floor(num / den), r = num - q * den;
+  return 2 * r > den ? q + 1 : 2 * r < den ? q : (q % 2 ? q + 1 : q); }
+const subtotal = () => lines.reduce((a, l) => a + l.price * 100 * l.qty, 0);   // paisa
+const total = () => subtotal() + roundHalfEven(subtotal() * 13, 100);
+const fmt = p => (p / 100).toFixed(2);
+const clean = s => String(s).slice(0, 40);
+const byId = id => OBSERVERS.find(o => o.id === id);
+
+function showCode(on) { const pre = $('code'); pre.textContent = '';
+  CODE.forEach((l, i) => { const d = document.createElement('div'); d.textContent = l; if (on.includes(i)) d.className = 'on'; pre.appendChild(d); }); }
+function setMsg(text, kind = '') { $('msg').className = 'msg ' + kind; $('msg').textContent = text; }
+function log(text) { const li = document.createElement('li'); li.textContent = text; $('log').appendChild(li); $('log').scrollTop = 1e9; }
+
+function render(notified = []) {
+  $('sLines').textContent = lines.map(l => `${l.desc} × ${l.qty}`).join(', ') || '(empty)';
+  $('sTotal').textContent = 'NPR ' + fmt(total());
+  $('sList').textContent = '[' + listeners.map(id => byId(id).cls).join(', ') + ']';
+  OBSERVERS.forEach(o => {
+    const sub = listeners.includes(o.id), b = $('sub-' + o.id);
+    b.setAttribute('aria-pressed', sub); b.textContent = (sub ? 'Unsubscribe ' : 'Subscribe ') + o.name;
+    const card = $('disp-' + o.id);
+    card.classList.toggle('subscribed', sub); card.classList.toggle('pinged', notified.includes(o.id));
+    card.querySelector('.val').textContent = o.id in last ? o.show(last[o.id]) : '(nothing received)';
+    card.querySelector('.meta').textContent = `${sub ? 'subscribed' : 'not subscribed'} · notified ${count[o.id] || 0} time${count[o.id] === 1 ? '' : 's'}`;
+  });
+}
+
+function toggle(id) {
+  const o = byId(id);
+  if (listeners.includes(id)) { listeners = listeners.filter(x => x !== id); setMsg(`sale.RemovePropertyListener(${o.id}): ${o.name} will hear nothing more. Sale's code did not change.`, 'warn'); }
+  else { listeners.push(id); setMsg(`sale.AddPropertyListener(${o.id}): ${o.name} is now in the listeners list.`, 'ok'); }
+  render();
+}
+
+function makeLineItem(idText, qtyText) {
+  const id = +idText, qty = /^\s*\d{1,3}\s*$/.test(qtyText) ? +qtyText : 0;
+  if (!CATALOG[id]) { setMsg(`Unknown item "${clean(idText)}".`, 'bad'); return false; }
+  if (qty < 1) { setMsg(`Quantity "${clean(qtyText)}" is not a whole number from 1 to 999. The sale did not change, so nobody is notified.`, 'bad'); return false; }
+  const [desc, price] = CATALOG[id]; lines.push({ desc, price, qty });
+  const t = total(), told = [...listeners];
+  told.forEach(oid => { last[oid] = t; count[oid] = (count[oid] || 0) + 1; log(byId(oid).line(t)); });
+  showCode([2, 3, 8, 9]);
+  setMsg(told.length ? `${desc} × ${qty} added. Total is now NPR ${fmt(t)}. Sale looped over ${told.length} listener${told.length > 1 ? 's' : ''}: ${told.map(o => byId(o).name).join(', ')}.`
+    : `${desc} × ${qty} added. Total is now NPR ${fmt(t)}, but the listeners list is empty, so no display was told.`, told.length ? 'ok' : 'warn');
+  render(told); return true;
+}
+
+function reset() { lines = []; listeners = []; last = {}; count = {}; $('log').textContent = ''; showCode([]);
+  setMsg('A new Sale with no line items and no listeners. Subscribe some displays, then add items.'); render(); }
+
+// build the controls and display cards
+OBSERVERS.forEach(o => {
+  const b = document.createElement('button'); b.id = 'sub-' + o.id; b.className = 'subbtn'; b.onclick = () => toggle(o.id); $('subs').appendChild(b);
+  const c = document.createElement('div'); c.id = 'disp-' + o.id; c.className = 'disp';
+  const h = document.createElement('div'); h.className = 'dname'; h.textContent = `${o.name} (${o.cls})`;
+  const v = document.createElement('div'); v.className = 'val';
+  const m = document.createElement('div'); m.className = 'meta';
+  c.append(h, v, m);
+  if (o.note) { const n = document.createElement('div'); n.className = 'meta'; n.textContent = o.note; c.appendChild(n); }
+  $('displays').appendChild(c);
+});
+Object.entries(CATALOG).forEach(([id, [d, p]]) => { const o = document.createElement('option'); o.value = id; o.textContent = `${id} ${d} (NPR ${p})`; $('item').appendChild(o); });
+$('item').value = '1003';
+$('bAdd').onclick = () => makeLineItem($('item').value, $('qty').value);
+$('qty').addEventListener('keydown', e => { if (e.key === 'Enter') $('bAdd').click(); });
+$('bReset').onclick = reset;
+function demo() { reset(); toggle('screen'); toggle('pole'); makeLineItem('1003', '3'); makeLineItem('1005', '2'); toggle('pole'); makeLineItem('1004', '1');
+  setMsg('Replayed Program 4.5. Compare the console output with the notes.', 'ok'); }
+$('bDemo').onclick = demo;
+reset();
+
+window.selfTest = async () => {
+  const same = (got, want, what) => { if (got !== want) throw new Error(`${what}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`); };
+  const out = () => [...$('log').children].map(li => li.textContent).join('\n');
+  demo();   // Program 4.5's exact output
+  same(out(), ['[Cashier screen] Total: NPR 152.55', '[Pole display]   TOTAL     152.55', '[Cashier screen] Total: NPR 491.55',
+    '[Pole display]   TOTAL     491.55', '[Cashier screen] Total: NPR 819.25'].join('\n'), 'Program 4.5 output');
+  same(count.pole, 2, 'pole notified twice'); same($('disp-pole').querySelector('.val').textContent, 'TOTAL 491.55', 'pole keeps last value');
+  // the callout: loyalty subscribed before the oil -> 8 points
+  reset(); toggle('screen'); toggle('pole'); makeLineItem('1003', '3'); makeLineItem('1005', '2');
+  toggle('pole'); toggle('loyalty'); makeLineItem('1004', '1');
+  same($('disp-loyalty').querySelector('.val').textContent, 'Points: 8', 'loyalty points');
+  same($('disp-screen').querySelector('.val').textContent, 'Total: NPR 819.25', 'screen');
+  same($('sList').textContent, '[CashierScreen, LoyaltyPanel]', 'listener list order');
+  // no listeners: nobody told; bad input changes nothing
+  reset(); same(makeLineItem('1001', '2'), true, 'add with no listeners'); same(out(), '', 'no output with no listeners');
+  toggle('screen'); same(makeLineItem('1001', 'x'), false, 'bad qty'); same(makeLineItem('1001', '0'), false, 'qty 0');
+  same(makeLineItem('<i>7', '1'), false, 'bad item'); same(lines.length, 1, 'lines unchanged'); same(count.screen || 0, 0, 'nobody told on bad input');
+  reset();
+};
+}
+</script>
+</body>
+</html>

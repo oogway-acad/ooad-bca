@@ -1,0 +1,64 @@
+{
+  "unit": 3,
+  "verdict": "PASS",
+  "score": 8.5,
+  "criteria": {"accuracy": 8, "coverage": 9, "clarity": 8, "active_learning": 9, "examples_visuals": 9, "exam_readiness": 9},
+  "verify_script": "Round 2. python3 units/unit-03.verify.py: exit 0 (8 arithmetic statements, 15 noun phrases). I tested whether it catches errors in a copy at /tmp/claude-1000/ooad-check-u3r2 (units/ and interactive/ copied, script run with the copy's path). Each of these planted errors gave exit 1 with a named failure: running total '100.00 + 180.00 = 290.00'; EndSale try answer 'NPR 418.20 ... VAT 48.20'; returns reply 'refund 95.00'; Figure 3.13 'change due 82.90'; 'MakeRefund(110.70)'. A prose error (Answer 3.3 item 2 changed from `1` to `*`) passed with exit 0. That is expected: the qualitative answers rest on this review. The script does not check the sentence about Unit 1's operation name (see the major issue). I recomputed by hand: 4x25+3x60+2x45 = 370.00, VAT 48.10, total 418.10, change 81.90 (matches Unit 1 Program 1.6 output Total 418.10 / Change 81.90); returns 2x45 = 90.00, VAT 11.70, refund 101.70; SSD-builder callout 1003x2+1005x1 = 240.00, VAT 31.20, total 271.20, change 228.80, NPR 250 refused; selfTest case 1004x1 = 290 + 37.70 = 327.70, change 72.30 from 400. interactive.py check course.json 3: ok for noun-phrase-finder.html and ssd-builder.html. I looked at the desktop and phone screenshots and read both pages' scripts. The keys, catalog and VAT rounding agree with the notes, and both callouts can be followed as written. I rendered Figures 3.4, 3.6, 3.9, 3.10, 3.12, 3.16 and 3.17, the Handle Returns activity and SSD answers, and the Q14 answer with mmdc and looked at each one.",
+  "previous_issues_rechecked": [
+    "FIXED (critical): implicit join. Figure 3.9 has merge M before 'Enter item'. Figure 3.10 has M2 before 'Review list'. The Handle Returns answer has M1 before 'Enter returned item' and M2 before 'Give cash refund'. The token sentence, the note under Figure 3.10 and a new misconception box all state the UML 2 implicit-join rule correctly. I checked the rendered figures.",
+    "FIXED (major): 3.2 now defines use case text (brief, casual, fully dressed), scenario, main success scenario and alternative scenarios before it uses them. Check question 4 of 3.2 practises them.",
+    "FIXED (major): Handle Returns now follows the style note: the Cashier is the primary actor, a Supervisor approves refunds above NPR 5,000, and refunds are paid in cash only. The 3.2, 3.3, 3.4 and 3.5 try problems and their answers agree with each other, and the no-subclass argument for Refund is consistent with cash-only refunds.",
+    "FIXED (major): operations are PascalCase throughout the unit, including the UML and SSD figures (MakeNewSale, EnterItem, EndSale, MakePayment, MakeLineItem, GetTotal, GetSubtotal, GetProductDescription, BecomeComplete). Line 832 says once that Larman writes camelCase. grep found no camelCase operation names left. The only lower-case message is `create(...)`; see the minor issue.",
+    "FIXED (major): OMT functional model. The text says that in OMT it was drawn with data-flow diagrams, and the table row is now 'Functional model (in UML: use case model)'.",
+    "FIXED (minor): line 428 adds that Larman draws Sale–Payment 1–1, and the misconception box is softened to match.",
+    "FIXED (minor): the data-type sentence now allows a separate box.",
+    "FIXED (minor): 3.2 step 6 adds StockRecord and gives the reason; 3.3 step 5 gives its attributes and associations. A small leftover gap is logged below.",
+    "FIXED (minor): the unit uses 'Payment Authorization Service' in the Before-you-start answer, 3.2, 3.5 and Q13, as the style note requires.",
+    "FIXED (minor): the more-items decision in Figure 3.9 is now in the Cashier partition, and the text explains why.",
+    "NOT DONE (minor, optional): there is still no activity-token page. It is logged again below as minor.",
+    "FIXED (minor): Q13 SSD now uses SelectSeat(tripID, seatNumber) and adds a glossary note."
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "location": "3.5, paragraph after Figure 3.11 (line 866): 'In Unit 1, Program 1.6 handled only cash, so it called the last operation `MakeCashPayment`.'",
+      "problem": "This is false. Unit 1 Program 1.6 defines `public void MakePayment(decimal tendered)`, and `MakeCashPayment` appears nowhere in Units 1, 2, 4 or 5 or in any interactive page. A student who checks Unit 1 will find a different name from the one the notes promise, and the sentence makes the reader think the names differ when they do not. This is a wrong cross-reference, not a wrong fact about OOAD, so it is graded major. It still needs fixing before release.",
+      "fix": "Replace the sentence with: 'Unit 1, Program 1.6 already used these four names: its Register has MakeNewSale, EnterItem, EndSale and MakePayment.' Or delete it. Optionally add a check to unit-03.verify.py that each of the four Figure 3.11 event names occurs as a method in Unit 1 Program 1.6."
+    },
+    {
+      "severity": "minor",
+      "location": "3.4 Figure 3.10 (initial node -> 'Every night 10 pm' time event) and example step 2 ('use a time event (hourglass) ... after the initial node')",
+      "problem": "In UML 2, an accept-time-event action that has an incoming flow from the initial node is enabled once: the diagram then means 'wait until 10 pm once', not 'every night'. The usual notation for a recurring trigger is a time event with no incoming flow, which starts the flow each time it fires. Also, in the rendered figure the [none low] activity final falls outside the Inventory System partition. That is only cosmetic.",
+      "fix": "Remove the initial node from Figure 3.10 so that the flow starts at the time event, and change step 2 to: 'It starts at a time, so begin with a time event (hourglass) \"Every night 10 pm\" with no incoming flow; it starts the flow each night.' Add one sentence to the notation table's Time event row: 'with no incoming flow, it starts the flow every time the time comes.'"
+    },
+    {
+      "severity": "minor",
+      "location": "3.3 example 'Refining the Manage Inventory classes', opening sentence",
+      "problem": "The list of classes 'found in the 3.2 example' leaves out StockRecord, although 3.2 step 6 now finds it and step 5 of this example uses it.",
+      "fix": "Change the list to '(StoreManager, Supplier, PurchaseOrder, OrderLine, GoodsReceipt, StockRecord, ProductDescription, Store)'."
+    },
+    {
+      "severity": "minor",
+      "location": "3.6 Figure 3.16 last message `create(desc, quantity)`, and the sentence before it ('exactly as in Unit 1's Figure 1.7')",
+      "problem": "This is the only lower-case message in a unit that otherwise follows the PascalCase rule, and it is never explained. Unit 1 Figure 1.7 draws the same step as `new SalesLineItem(desc, 4)`, so 'exactly as' does not quite hold, and a student may think `create` is a method to put in the DCD.",
+      "fix": "Under Figure 3.16 add: '`create(...)` is UML's creation message (Larman writes it «create»). It is not an ordinary method: in C# it becomes `new SalesLineItem(desc, quantity)`, as in Unit 1's Figure 1.7.'"
+    },
+    {
+      "severity": "minor",
+      "location": "3.6 traceability matrix",
+      "problem": "Handle Returns introduces Return, ReturnLineItem, Refund and Supervisor (3.2/3.3 try answers), but the matrix lists only 'Return, Refund'. A student who copies the matrix will miss classes that the unit's own answers created.",
+      "fix": "Change the row to 'Return, ReturnLineItem, Refund' and add a sentence: 'Supervisor is a domain concept; in design it may be represented only through approval data.' Or note that the matrix is partial."
+    },
+    {
+      "severity": "minor",
+      "location": "3.4 (no interactive page)",
+      "problem": "Carried over from round 1. Token flow through decision, merge, fork, join and implicit join is the behaviour students find hardest, and Q5 and Q14 examine it. 3.2 and 3.5 each have a page; 3.4 has none.",
+      "fix": "Optional: add interactive/activity-tokens.html, which steps a token through Figure 3.9 and lets the student delete the merge node to watch the implicit join deadlock. Link it with a callout in 3.4."
+    }
+  ],
+  "strengths": [
+    "Every round-1 issue except the optional page is fixed, and fixed in the places the review named. The implicit-join correction now runs through the definition, the figures, the misconception box and the try answer.",
+    "The category list, description-class reasons, association list, the four subclass motivations, the composition rules and the SSD naming-by-intent material all match Larman 3rd ed closely. Sale–Payment and Sale–SalesLineItem multiplicities are now presented with Larman's alternative and the business rule behind each.",
+    "Model answers fit the word limits: short answers are 50–67 words, medium answers 146–263 and long answers 254–389. They use only what the unit teaches. All numbers agree with Unit 1 Program 1.6 and both interactive pages."
+  ]
+}

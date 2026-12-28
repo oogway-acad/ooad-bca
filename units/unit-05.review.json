@@ -1,0 +1,86 @@
+{
+  "unit": 5,
+  "verdict": "PASS",
+  "score": 8.4,
+  "criteria": {"accuracy": 8, "coverage": 9, "clarity": 8, "active_learning": 9, "examples_visuals": 9, "exam_readiness": 8},
+  "verify_script": "exit 0 (11 programs + 2 variants run, 7 sketches compiled, 3 fragments, order table, all numbers). Bites: a copy in /tmp/claude-1000/ooad-check-u5 with 'change from NPR 500 is NPR 82.90' failed with '5.1 change: notes say 82.90, computed 81.90'; a copy with output line 'Register 2: total with VAT NPR 327.07' failed with 'Program_5_2 output differs', exit 1. Independently rechecked 370 + 48.10 = 418.10, change 81.90; 290 + 37.70 = 327.70; 4 x 25 + 13 = 113, 200 - 113 = 87; 418.10 x 100 = 41810 paisa. Compiled and ran myself with dotnet 10: Program 5.9 (output identical; removing the #pragma gives warning CA2200 as claimed), the uncaught variant of Program 5.8 (output identical, 'display refreshed' printed after the Unhandled exception text, exit 134), and the log-and-rethrow Register with no outer catch (log, Unhandled exception, display refreshed: the same order the exception page shows). interactive.py check 5: both pages ok; screenshots read; page code read. The 5 [verify] markers were judged: tool list (plausible, keep), nullable-annotation tools (keep), finally not guaranteed for an uncaught exception (correct: the C# spec leaves thread termination implementation-defined and the docs say the finally depends on how the unwind is triggered; keep the marker or cite the docs), Hejlsberg's reason for no checked exceptions (fair summary of the versioning/scalability and empty-catch argument; keep), Larman's 'exceptions thrown' compartment (matches my recollection of Larman 3rd ed.; keep).",
+  "issues": [
+    {
+      "severity": "major",
+      "location": "5.4 Example 'Designing the errors for Make Payment' step 2, and Answers Q13 (c) last sentence",
+      "problem": "Domain rules are put in the UI. Step 2 says a cash amount below the total is checked by the UI 'before calling the domain', but Unit 4's Sale state machine (cited in this unit's 'Exceptions in UML' bullet) has the domain enforce it with the guard [amount >= total]. Q13 (c) says the UI checks the refund amount against NPR 5,000 'before calling ProcessReturn', but the refund amount is only known after ProcessReturn has built the Refund, and the rule is a business rule. Both go against the Model-View Separation principle that this unit (after Program 5.4) and Unit 4 ('the UI layer should not contain business logic') teach. A student copying the Q13 answer learns to put business rules in the screen.",
+      "fix": "In the example, say the UI may pre-check the cash amount for a friendly message, but Sale still enforces amount >= total (the Unit 4 guard: the sale stays in AwaitingPayment). In Q13 (c), make the domain enforce the approval: for example Refund/ReturnsDesk refuses to complete a refund over NPR 5,000 without a Supervisor approval (a SupervisorApprovalRequired state or an Approve(supervisorId) operation), and the UI only asks the Supervisor when the domain reports that approval is needed."
+    },
+    {
+      "severity": "minor",
+      "location": "5.2 Example 'Writing Sale.GetBalance from the design' (first sentence) and Figure 5.6",
+      "problem": "Says 'Unit 4 made Sale responsible for GetBalance()', but Unit 4 names it Balance (property Sale.Balance in Unit 4's program; message '1.2: Balance()' in Figure 4.18). Figure 5.6 also leaves out the balance and Amount messages that Figure 4.18 shows for MakePayment. Step 2 says the sale 'sends GetAmount()' while the code reads the property Amount.",
+      "fix": "Write 'Unit 4 made Sale responsible for the balance (Balance in Figure 4.18; in the DCD it is the operation GetBalance())', and in step 2 say 'reads its payment's Amount'. Optionally add a note under Figure 5.6 that Figure 4.18 also shows 1.2 Balance()."
+    },
+    {
+      "severity": "minor",
+      "location": "interactive/uml-to-csharp.html, PAIRS entry Store → Register",
+      "problem": "The page's 'design' for Store → Register is role 'registers', multiplicity 1..*, but Figure 5.4, which the reset button names ('Reset to the design (Figure 5.4)'), has Store --> \"1\" Register : register. Also, for multiplicity 1 the page writes a field without readonly (private SalesLineItem lineItems;), while Table 5.1 and Program 5.3 use private readonly.",
+      "fix": "Either change the pair to role 'register', mult '1', or change Figure 5.4 to 1..* registers. Emit 'readonly' for the multiplicity-1 field to match Table 5.1, and update the selfTest strings."
+    },
+    {
+      "severity": "minor",
+      "location": "5.2 Figure 5.4 ProductDescription box",
+      "problem": "Attributes are public here (+itemID, +description, +price) but private in Unit 3's Figure 3.17 (-itemID, -description, -price). Figure 3.17 also writes the types int/string, while Figure 5.4 uses Integer/Text. A student comparing the two units sees two different designs of the same class.",
+      "fix": "Add one sentence under Figure 5.4: 'Unit 3 drew these attributes as private; here they are public read-only, which C# writes as get-only properties.' Or change Figure 3.17 to match."
+    },
+    {
+      "severity": "minor",
+      "location": "5.4 'throw versus throw ex' paragraph after Program 5.9",
+      "problem": "'The C# compiler even warns about throw ex; (warning CA2200)': CA2200 is a .NET code-analysis (analyzer) rule that runs during dotnet build, not a C# compiler (CSxxxx) warning.",
+      "fix": "Write 'The .NET code analyzers that run with every dotnet build warn about throw ex; (rule CA2200)'."
+    },
+    {
+      "severity": "minor",
+      "location": "5.1 after Program 5.2 (new syntax paragraph); whole unit",
+      "problem": "The unit uses expression-bodied members (public decimal Subtotal => ...; public void BecomeComplete() => isComplete = true;) in almost every program, but no unit explains => in this position. Students who know Java will read it as a lambda. The paragraph also says records are 'just shorter ways to write constructors', which skips value equality.",
+      "fix": "Add one sentence to that paragraph: 'A member written with => is an expression-bodied member: a method or read-only property whose body is the single expression after =>.' Change 'Both are just shorter ways...' to say that a record also compares by value."
+    },
+    {
+      "severity": "minor",
+      "location": "5.3 Program 5.6",
+      "problem": "The reflection program (BindingFlags, MetadataToken, generic arguments, LINQ) is the hardest code in the unit and has no walk-through. A third-year BCA reader cannot follow it, so it works only as a black box.",
+      "fix": "Add a short numbered walk-through after the code: (1) find each type by name, (2) for each field decide attribute / single association / collection association, (3) print properties and public methods, (4) print the association lines. Say that students are not expected to write such code."
+    },
+    {
+      "severity": "minor",
+      "location": "5.4 'Exceptions in UML' (state diagrams bullet)",
+      "problem": "'a payment that fails or is too small leaves the sale in AwaitingPayment (the guard on the transition to Paid is false)'. Unit 4's guard is only [amount >= total], so it covers a payment that is too small but not a refused authorization.",
+      "fix": "Write 'a payment that is too small makes the guard [amount >= total] false; a refused card or wallet payment is never recorded, so in both cases the sale stays in AwaitingPayment'."
+    },
+    {
+      "severity": "minor",
+      "location": "5.2 Figure 5.5, last message",
+      "problem": "'lineItems.add(sl)' uses Java-style lower-case add and an undeclared name sl, in a unit that otherwise uses C# names (List<T>.Add).",
+      "fix": "Change it to 'lineItems.Add(sl)' and label the created participant 'sl : SalesLineItem'."
+    },
+    {
+      "severity": "minor",
+      "location": "5.4 Program 5.8 ProductCatalog.GetProductDescription",
+      "problem": "Returns string, while the design in Figure 5.4 and Program 5.4 return ProductDescription. It is not said that this is a simplification, so it looks like a change in the design.",
+      "fix": "Add a comment or one sentence: 'To keep the program short, the catalog here returns only the description text.'"
+    },
+    {
+      "severity": "minor",
+      "location": "Answers Q7 model answer",
+      "problem": "About 284 words including the table, which is over the 250-word medium-answer pattern.",
+      "fix": "Drop the second example sentence ('Similarly, members get 5% off...') or shorten the table to three rows."
+    },
+    {
+      "severity": "minor",
+      "location": "5.4 'Where to catch' / Further reading",
+      "problem": "Larman 3rd ed. names exception-handling patterns (Convert Exceptions, Name the Problem Not the Thrower, Centralized Error Logging, Error Dialog) that match what the unit teaches, but the unit does not name them. Students reading the reference book will not connect the two.",
+      "fix": "After the three guidelines, add one line naming Larman's patterns next to the guideline each one matches (exception translation = Convert Exceptions; ItemNotFoundException rather than CatalogException = Name the Problem Not the Thrower; the UI handler = Centralized Error Logging / Error Dialog) [verify]."
+    }
+  ],
+  "strengths": [
+    "Every program is run and checked by a verify script that catches planted errors; the uncaught-exception output and the finally-after-crash order are real and are explained honestly.",
+    "Forward and reverse engineering are shown on the same POS classes. Figure 5.10 is the actual output of Program 5.6, which makes 'what is lost' concrete.",
+    "The exception stepper page matches dotnet output in every combination I checked, including log-and-rethrow with no outer catch."
+  ]
+}

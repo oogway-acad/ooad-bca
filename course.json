@@ -1,0 +1,227 @@
+{
+  "course": {
+    "title": "Object Oriented Analysis and Design",
+    "code": "BCA371CO",
+    "slug": "ooad",
+    "objectives": [
+      "To learn basic OO analysis and design skills through an elaborate case study",
+      "To use the UML design diagrams",
+      "To apply the appropriate design patterns",
+      "To apply the principles of object-oriented based implementation"
+    ]
+  },
+  "class": {
+    "id": "bca-iii-sem5-purbanchal",
+    "institution": "Purbanchal University",
+    "programme": "BCA",
+    "year": "III",
+    "semester": "I (5th semester)",
+    "teacher": "",
+    "students": "Third-year BCA students: know programming in C, C++ and Java (classes, inheritance, polymorphism), data structures and DBMS/SQL; taking Software Engineering in the same semester. English is a second language for most.",
+    "session_minutes": 60,
+    "exam_pattern": [
+      {
+        "type": "Short answer",
+        "marks": 2,
+        "words": 60
+      },
+      {
+        "type": "Medium answer",
+        "marks": 5,
+        "words": 250
+      },
+      {
+        "type": "Long answer",
+        "marks": 10,
+        "words": 500
+      }
+    ],
+    "notes": "Weekly: 3 theory, 1 tutorial, no practical. Assessment: internal theory 20, final theory 80 (total 100)."
+  },
+  "options": {
+    "words_per_hour": 900,
+    "answer_key": "separate",
+    "teacher_guide": true,
+    "pdf": true,
+    "interactive_url": "",
+    "style_notes": [
+      "Running case study in every unit: a supermarket Point-of-Sale (POS) system in the spirit of Larman's NextGen POS, set in a Nepali supermarket (prices in NPR, VAT 13%). Core use case 'Process Sale'; later units may add 'Handle Returns', 'Manage Inventory' and payment by cash, card or a mobile wallet. Keep class and use-case names consistent across units (Register, Sale, SalesLineItem, ProductCatalog, ProductDescription, Payment, Store...).",
+      "Code language is C# (.NET). Every code example must compile, and every one that prints shows its exact output from actually running it with the installed dotnet SDK (10.x, console projects). Keep code short and idiomatic modern C# (properties, interfaces, List<T>, exceptions). Unit 1 uses small C# snippets to illustrate OO concepts; Units 4 and 5 map UML to C# and back.",
+      "Diagrams: draw UML in Mermaid (classDiagram, sequenceDiagram, stateDiagram, flowchart for activity diagrams). Where Mermaid cannot draw the correct UML notation (use case ovals, component/deployment nodes, include/extend), use a flowchart approximation and state in the caption what the real UML symbol looks like.",
+      "Students know C, C++ and Java OOP and take Software Engineering in the same semester: do not re-teach basic OOP syntax; tie concepts to analysis and design. Short plain sentences for second-language English readers; define every term before use; model answers use only what the unit teaches.",
+      "Further reading: cite only the syllabus reference books by title and edition, no chapter numbers. Mark with [verify] any historical date, version number or attribution not certain.",
+      "The teacher has said not to wait for the Unit 1 pilot review; continue straight to the other units once Unit 1 passes.",
+      "Course-wide naming (cross-unit consistency): system operations and methods are written in C# PascalCase everywhere, in UML diagrams too: MakeNewSale(), EnterItem(itemID, quantity), EndSale(), MakePayment(amount), MakeLineItem(desc, quantity), GetTotal(), GetSubtotal(), ProductCatalog.GetProductDescription(itemID). Say once per unit, briefly, that Larman's book writes them in camelCase (makeNewSale). Sale-SalesLineItem is composition. The external card/wallet actor is 'Payment Authorization Service'. Handle Returns: primary actor Cashier; a Supervisor must approve refunds above NPR 5,000; refunds are paid in cash only. The Sale state machine uses Unit 4's state names; any earlier Sale state figure must match them. Before writing a design figure, check whether an earlier unit already drew it and reuse its names."
+    ]
+  },
+  "reference_books": [
+    {
+      "authors": "Grady Booch, Robert A. Maksimchuk, Michael W. Engle et al.",
+      "title": "Object-Oriented Analysis and Design with Applications",
+      "edition": "3rd"
+    },
+    {
+      "authors": "Craig Larman",
+      "title": "Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development",
+      "edition": "3rd"
+    },
+    {
+      "authors": "Grady Booch, James Rumbaugh, Ivar Jacobson",
+      "title": "The Unified Modeling Language User Guide",
+      "edition": ""
+    },
+    {
+      "authors": "Perdita Stevens, Rob Pooley",
+      "title": "Using UML: Software Engineering with Objects and Components",
+      "edition": "2nd"
+    }
+  ],
+  "units": [
+    {
+      "id": 1,
+      "title": "Introduction",
+      "hours": 4,
+      "status": "passed",
+      "rounds": 1,
+      "review_score": 8.9,
+      "topics": [
+        {
+          "id": "1.1",
+          "title": "Introduction to OOAD (OOA, OOD and OOP)"
+        },
+        {
+          "id": "1.2",
+          "title": "Basic concepts of OOAD (Object, Class, Abstraction, Encapsulation, Polymorphism, Hierarchy, Modularity, Object Interaction, Interface, Implementation)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Unified Modeling Language (UML)",
+      "hours": 8,
+      "status": "passed",
+      "rounds": 1,
+      "review_score": 8.4,
+      "topics": [
+        {
+          "id": "2.1",
+          "title": "Introduction to UML and UML history"
+        },
+        {
+          "id": "2.2",
+          "title": "Notation and basic building blocks of UML"
+        },
+        {
+          "id": "2.3",
+          "title": "UML diagrams"
+        },
+        {
+          "id": "2.4",
+          "title": "Extend, generalization, specialization"
+        },
+        {
+          "id": "2.5",
+          "title": "Object-oriented development life cycle (Iterative and incremental life cycle – Unified Process (UP) phases)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Object Oriented Analysis",
+      "hours": 10,
+      "status": "passed",
+      "rounds": 1,
+      "review_score": 8.5,
+      "topics": [
+        {
+          "id": "3.1",
+          "title": "Introduction to model building (defining model, types of model, importance of model building)"
+        },
+        {
+          "id": "3.2",
+          "title": "Domain models (finding conceptual classes and description of classes, finding conceptual class)"
+        },
+        {
+          "id": "3.3",
+          "title": "Domain model refinement (finding associations, finding attributes, finding class relationships)"
+        },
+        {
+          "id": "3.4",
+          "title": "UML activity diagrams and modeling"
+        },
+        {
+          "id": "3.5",
+          "title": "System sequence diagrams"
+        },
+        {
+          "id": "3.6",
+          "title": "Realization of use case (relationship between sequence diagrams and use cases; relationship between class diagram and use cases)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Object Oriented Design",
+      "hours": 12,
+      "status": "passed",
+      "rounds": 2,
+      "review_score": 9.0,
+      "topics": [
+        {
+          "id": "4.1",
+          "title": "Introduction to Object Oriented Design (OOD)"
+        },
+        {
+          "id": "4.2",
+          "title": "Designing objects with patterns (GRASP: creator, information expert, low coupling, controller, high cohesion; GoF patterns: adapter, singleton, factory and observer)"
+        },
+        {
+          "id": "4.3",
+          "title": "Designing for visibility"
+        },
+        {
+          "id": "4.4",
+          "title": "Class responsibilities and collaborator (CRC) design"
+        },
+        {
+          "id": "4.5",
+          "title": "UML state diagrams and modeling"
+        },
+        {
+          "id": "4.6",
+          "title": "UML interaction diagrams and modeling"
+        },
+        {
+          "id": "4.7",
+          "title": "UML deployment and component diagrams"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Object Oriented Implementation",
+      "hours": 11,
+      "status": "passed",
+      "rounds": 0,
+      "review_score": 8.4,
+      "topics": [
+        {
+          "id": "5.1",
+          "title": "Introduction (object oriented implementation; structured vs object oriented based implementation)"
+        },
+        {
+          "id": "5.2",
+          "title": "Mapping design to code (Forward Engineering): class diagram to object oriented code, interaction diagram to object oriented code"
+        },
+        {
+          "id": "5.3",
+          "title": "Mapping code to design (Reverse Engineering)"
+        },
+        {
+          "id": "5.4",
+          "title": "Exception and error handling in object oriented based software development"
+        }
+      ]
+    }
+  ]
+}

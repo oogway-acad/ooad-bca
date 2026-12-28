@@ -1,0 +1,74 @@
+{
+  "unit": 4,
+  "verdict": "PASS",
+  "score": 8.3,
+  "criteria": {
+    "accuracy": 8,
+    "coverage": 9,
+    "clarity": 8,
+    "active_learning": 9,
+    "examples_visuals": 8,
+    "exam_readiness": 8
+  },
+  "verify_script": "Round 4, a review of the combined-fragments addition and the trims. units/unit-04.verify.py exits 0 ('ok: 7 programs, 1 fragment, 2 sketches, 2 variants and CS0122 checked; prose numbers match'). check_unit.py course.json 4 gives 0 errors and 0 warnings; the length is 17276 words against a target of 10800 (160%, exactly at the warning threshold). All three interactive pages are ok. I rendered Figures 4.17, 4.17a, 4.17b and the Q14 answer figure with mmdc and the course mermaid-config in /tmp/claude-1000/ooad-check-u4frag, and looked at each one. Mermaid adds the square brackets around every fragment label ([item found], [payment declined], [no line items]), so removing the brackets from the source was correct. All labels can be read. The code-to-fragment mapping matches the real code: Program 4.1 line 426 (TryGetValue ? p : throw), line 457 (payment?.Amount ?? 0m), Program 4.5 line 907 (foreach IPropertyListener ... OnPropertyEvent) and Program 4.7 line 1329 (if (amount < Total) throw, followed by the payment action and State = Paid). I checked each operator against UML 2.5. alt (at most one operand), opt, loop(min,max) with loop(1,3) meaning at least 1 and at most 3, break (replaces the rest of the enclosing fragment), par, critical, sd as the diagram frame, and the listing of neg/assert/strict/seq/ignore/consider are all correct. The one exception is ref (see issue 1). Check answers 4 and 5 of 4.6 are correct. Q14 model answer: 69 words of prose plus a 47-token figure. I compared the trims with /tmp/claude-1000/ooad-u4/unit-04.before-fragments.md and grepped units/, teacher/ and interactive/ for the removed text. One broken reference was found (see issue 4). The previous round's four minor issues are fixed: Figure 4.21 now has the USB printer and card terminal, 'Reserved' is gone, '[*] --> Created : / attempts = 0' is present, and the observer page no longer uses toLowerCase names.",
+  "issues": [
+    {
+      "severity": "major",
+      "location": "4.6, 'Combined fragments' operator table, row `ref`; the sequence-notation table row 'Frame (combined fragment)'; Figure 4.17b caption 'ref fragment'",
+      "problem": "In UML 2.5, `ref` is not a combined-fragment operator. InteractionOperatorKind is seq, alt, opt, break, par, strict, loop, critical, neg, assert, ignore and consider. A `ref` frame is an **interaction use**, which only borrows the same frame shape. The table lists it as an operator, and the 4.17b caption calls it a 'ref fragment', so a student will classify it wrongly. The `sd` row is already marked correctly as 'Not a fragment'.",
+      "fix": "In the ref row's Meaning cell, add: 'Strictly not a combined fragment but an *interaction use*: it is drawn with the same frame.' Change the 4.17b caption to 'ref frame (interaction use)', and in the notation-table row write '`alt`, `opt`, `loop`, `par`, … (and the `ref` frame for an interaction use)'."
+    },
+    {
+      "severity": "major",
+      "location": "4.6, worked example 'Reading code into fragments', steps 1, 2 and 4",
+      "problem": "The rules contradict each other. Step 4 says 'a throw that ends the operation becomes break'. Yet step 2 maps GetProductDescription's `? p : throw` (a throw that ends the operation) to `alt`, and Unit 5 Figure 5.14 draws that same exception as `break`. Step 1 calls `payment?.Amount ?? 0m` 'an if with no else' and maps it to `opt`, but `?? 0m` is an else branch, and step 2 says a conditional expression becomes `alt`. A student who applies the rules mechanically gets two answers for one statement.",
+      "fix": "Step 1: use a real if-without-else, or say 'only one branch sends a message (reading payment.Amount), so the diagram shows opt [payment != null]; the 0m fallback sends no message'. Step 2: either pick an example with an else branch that does real work, or say 'drawn as alt when the not-found branch is handled, as in Figure 4.17; as break when the exception ends the operation, as in Unit 5 Figure 5.14'."
+    },
+    {
+      "severity": "major",
+      "location": "teacher/unit-04.md, Session 10 (rows 35-55) and Session 11",
+      "problem": "The teacher guide has no time for the new material the teacher asked for: the operator table, Figures 4.17a and 4.17b, 'Reading code into fragments', checks 4-5 and Q14. Row 35-55 still covers only 'Figure 4.17 with its alt and loop frames'.",
+      "fix": "Split Session 10 row 35-55 into 35-45 for notation and Figure 4.17, and 45-55 for the fragment table plus Figure 4.17a ('which messages are skipped if declined?', check 4). Add a 10-minute slot in Session 11 for 'Reading code into fragments' and Figure 4.17b, and set Q14 as homework."
+    },
+    {
+      "severity": "minor",
+      "location": "teacher/unit-04.md line 73 (Session plan, Adapter row: 'Adapter: travel-plug analogy, Figure 4.9, Program 4.2')",
+      "problem": "The trim removed the travel-plug-adapter paragraph from 4.2 Adapter, but the teacher guide still points the teacher to it.",
+      "fix": "Restore one sentence in 4.2 Adapter ('Like a travel plug adapter: neither the laptop nor the wall socket changes.') or change the guide row to 'Adapter: Figure 4.9, Program 4.2'."
+    },
+    {
+      "severity": "minor",
+      "location": "Answers, Practice Q14 model answer (prose after the answer figure)",
+      "problem": "A 5-mark answer should be about 250 words. This one is 69 words of prose plus the figure, about half the length of the other 5-mark answers (Q7 188, Q8 234, Q9 217). 'Explain each fragment' gets one sentence per fragment, with no statement of the guard semantics or of where each guard sits.",
+      "fix": "Add about 100 words. Say that the break guard [no line items] is checked first and that break leaves the whole EndSale interaction, so neither GetTotal nor the discount runs. Say that the loop guard is written on its operand. Say that opt is used rather than alt because there is no else branch. Add one sentence linking the design to Program 4.7's EndSale guard."
+    },
+    {
+      "severity": "minor",
+      "location": "Answers, Q14 answer figure: order of `total = GetTotal()` and `opt loyalty member / ApplyMemberDiscount()`",
+      "problem": "The discount is applied after Register has already read the total, so the total that Register holds (and shows) does not include the discount. Also, the break reply goes only to Register; the cashier is never told.",
+      "fix": "Move the opt fragment above 'R->>S: total = GetTotal()' (the discount first, then the total). Inside the break, add 'R-->>Cashier: error \"sale is empty\"' after the Sale reply."
+    },
+    {
+      "severity": "minor",
+      "location": "4.6, Figure 4.17a",
+      "problem": "`result` returns only to :CardPayment, but the break operand is a message from :Register. No arrow shows how Register learns that the card was declined. Also, the break box covers only Cashier and Register, while UML 2.5 says a break should cover all lifelines of the enclosing fragment. The caption does not mention this Mermaid limitation.",
+      "fix": "After 'PAS-->>P: result', add 'P-->>S: approved' and 'S-->>R: approved'. Add to the paragraph below the figure: 'In UML the break frame spans all the lifelines; Mermaid draws it only across those its messages touch.'"
+    },
+    {
+      "severity": "minor",
+      "location": "Practice questions, heading '### Medium answer (combined fragments)' after the Long answer section",
+      "problem": "A 5-mark question is placed after the 10-mark questions under a second Medium heading, so the practice set no longer reads short → medium → long like the exam paper.",
+      "fix": "Move Q14 into the existing '### Medium answer' section, after Q10, and delete the extra heading. Keep the number Q14, or renumber Q11-Q14 and their answers together."
+    },
+    {
+      "severity": "minor",
+      "location": "The big picture, Figure 4.1",
+      "problem": "The trim removed the only sentence that referred to Figure 4.1 ('Figure 4.1 shows the shape of the unit… Topic 4.2 is the heart…'). The figure now appears with no text pointing to it or explaining it.",
+      "fix": "Add a short sentence before the figure: 'Figure 4.1 maps the unit; topic 4.2 (patterns) is its centre.'"
+    }
+  ],
+  "strengths": [
+    "The operator semantics are correct for alt, opt, loop(min,max), break, par and critical, and check answers 4 (nothing after break is sent) and 5 (loop(1, 3) [PIN wrong]) are correct.",
+    "The code-to-fragment examples use real lines from Programs 4.1, 4.5 and 4.7, and Mermaid adds the square brackets around every guard, so the rendered figures show correct guard notation."
+  ]
+}

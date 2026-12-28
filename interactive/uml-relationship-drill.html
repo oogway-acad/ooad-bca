@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UML relationship drill</title>
+<meta name="description" content="Read twelve sentences about the Sagarmatha Mart POS and choose the UML relationship each one describes: association, aggregation, composition, generalization, realization, dependency, include or extend. Each answer draws the correct notation; you can also draw your own.">
+<meta name="topic" content="2.2">
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dddbd5;
+  --accent: #2f6fdb; --accent-soft: #e3ecfb; --ok: #1f8a4c; --ok-soft: #e1f3e8;
+  --bad: #c8372d; --bad-soft: #fbe4e2; --warn: #96610f; --warn-soft: #fbf0dc;
+  --code-bg: #f1f0ec; --on-accent: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416; --panel: #1e1e21; --ink: #ececee; --muted: #9a9aa2; --line: #333338;
+    --accent: #6ea0ff; --accent-soft: #1f2c45; --ok: #4cc584; --ok-soft: #18321f;
+    --bad: #ff6b60; --bad-soft: #3a1d1b; --warn: #e3a94a; --warn-soft: #3a2d15;
+    --code-bg: #18181b; --on-accent: #10131a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+header { padding: 20px 16px 4px; max-width: 1100px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 2px; }
+header p { margin: 0; color: var(--muted); }
+main { max-width: 1100px; margin: 0 auto; padding: 12px 16px 32px;
+  display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { main { grid-template-columns: minmax(0, 1fr) 340px; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+.sentence { font-size: 18px; margin: 6px 0 14px; }
+.choices { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-bottom: 12px; }
+button { font: inherit; font-weight: 600; padding: 9px 10px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+button.right { background: var(--ok-soft); border-color: var(--ok); opacity: 1; }
+button.wrong { background: var(--bad-soft); border-color: var(--bad); opacity: 1; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.nav button { flex: 1; min-width: 100px; }
+.msg { min-height: 48px; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; background: var(--accent-soft); }
+.msg.ok { background: var(--ok-soft); } .msg.bad { background: var(--bad-soft); } .msg.warn { background: var(--warn-soft); }
+svg { width: 100%; height: auto; display: block; background: var(--code-bg); border-radius: 8px; }
+svg .box { fill: var(--panel); stroke: var(--ink); stroke-width: 1.5; }
+svg .ln { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+svg .hollow { fill: var(--panel); stroke: var(--ink); stroke-width: 1.5; }
+svg .filled { fill: var(--ink); stroke: var(--ink); stroke-width: 1.5; }
+svg text { fill: var(--ink); font: 13px system-ui, sans-serif; }
+svg text.st { font-size: 11px; fill: var(--muted); }
+.notation { font-size: 14px; margin: 8px 0 0; }
+label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+input[type=text], select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--ink); font: inherit; margin-bottom: 8px; }
+.score { font-size: 15px; margin: 0 0 10px; }
+.dots { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+.dots button { width: 34px; padding: 4px 0; font-size: 12px; }
+.hint { font-size: 12px; color: var(--muted); }
+details summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sheet { display: grid; gap: 8px; }
+.sheet figure { margin: 0; } .sheet figcaption { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>UML relationship drill</h1>
+  <p>Each sentence describes one link in the Sagarmatha Mart POS. Choose the UML relationship. The page then draws the notation, with the symbol at the correct end.</p>
+</header>
+<main>
+  <section class="panel" aria-label="Drill">
+    <h2 id="counter">Item 1 of 12</h2>
+    <p class="sentence" id="sentence"></p>
+    <div class="choices" id="choices" role="group" aria-label="Relationship kinds"></div>
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    <svg id="drawing" viewBox="0 0 420 110" role="img" aria-label="Notation"></svg>
+    <p class="notation" id="notation"></p>
+    <div class="nav" style="margin-top:12px">
+      <button id="bPrev">← Previous</button>
+      <button id="bNext" class="primary">Next →</button>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Score and tools">
+    <h2>Score</h2>
+    <p class="score" id="score"></p>
+    <div class="dots" id="dots" aria-label="Jump to item"></div>
+    <button id="bReset" style="width:100%">Start again</button>
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    <h2>Draw your own</h2>
+    <label for="ownL">Left element</label><input id="ownL" type="text" maxlength="24" value="Order">
+    <label for="ownK">Relationship</label><select id="ownK"></select>
+    <label for="ownR">Right element</label><input id="ownR" type="text" maxlength="24" value="OrderLine">
+    <button id="bDraw" style="width:100%">Draw it</button>
+    <p class="hint">Whole–part diamonds are drawn at the left element; triangles and arrowheads at the right one.</p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    <details id="sheetBox"><summary>Notation sheet (try without it first)</summary><div class="sheet" id="sheet"></div></details>
+  </aside>
+</main>
+
+<script>
+{ // block scope: keeps names out of window
+const KINDS = {
+  association:    { name: 'Association',    dashed: false, end: 'none',     label: '',
+    how: 'Solid line, no diamond or triangle. Optional open arrowhead for navigability.', say: 'is linked to' },
+  aggregation:    { name: 'Aggregation',    dashed: false, end: 'diamond-hollow', label: '',
+    how: 'Solid line with a hollow diamond at the whole (left).', say: 'has, as shared parts,' },
+  composition:    { name: 'Composition',    dashed: false, end: 'diamond-filled', label: '',
+    how: 'Solid line with a filled diamond at the whole (left).', say: 'owns, as parts that die with it,' },
+  generalization: { name: 'Generalization', dashed: false, end: 'triangle', label: '',
+    how: 'Solid line with a hollow triangle at the general element (right).', say: 'is a kind of' },
+  realization:    { name: 'Realization',    dashed: true,  end: 'triangle', label: '',
+    how: 'Dashed line with a hollow triangle at the interface (right).', say: 'implements' },
+  dependency:     { name: 'Dependency',     dashed: true,  end: 'arrow',    label: '',
+    how: 'Dashed line with an open arrowhead at the element that is used (right).', say: 'uses for a moment' },
+  include:        { name: '«include»',      dashed: true,  end: 'arrow',    label: '«include»',
+    how: 'Dashed open arrow from the base use case (left) to the included one (right), labelled «include».', say: 'always includes' },
+  extend:         { name: '«extend»',       dashed: true,  end: 'arrow',    label: '«extend»',
+    how: 'Dashed open arrow from the extending use case (left) to the base (right), labelled «extend».', say: 'optionally extends' },
+};
+// shape: c = class, i = interface, u = use case, a = actor
+const ITEMS = [
+  { t: 'A Sale is made of SalesLineItems. The sale creates each line itself, and a line is deleted with its sale.',
+    k: 'composition', L: ['Sale', 'c'], R: ['SalesLineItem', 'c'], why: 'The sale creates and owns its lines; a line belongs to one sale only and dies with it.' },
+  { t: 'The Dashain offer (a Promotion) groups several ProductDescriptions. A product exists without the offer and can be in two offers at once.',
+    k: 'aggregation', L: ['Promotion', 'c'], R: ['ProductDescription', 'c'], why: 'Whole and parts, but the parts are shared and live on their own: hollow diamond at Promotion.' },
+  { t: 'A Register keeps a reference to the ProductCatalog it looks prices up in, for as long as it runs.',
+    k: 'association', L: ['Register', 'c'], R: ['ProductCatalog', 'c'], why: 'A lasting link (a field), but the catalog is not part of the register and not a kind of it.' },
+  { t: 'CashPayment is a kind of Payment.',
+    k: 'generalization', L: ['CashPayment', 'c'], R: ['Payment', 'c'], why: '"Is a kind of" between classes: the triangle sits at the parent, Payment.' },
+  { t: 'VatCalculator implements the interface ITaxCalculator.',
+    k: 'realization', L: ['VatCalculator', 'c'], R: ['ITaxCalculator', 'i'], why: 'A class keeps the promise an interface makes: dashed line, hollow triangle at the interface.' },
+  { t: 'Sale.GetTotal(ITaxCalculator tax) uses the calculator passed in as a parameter, and keeps no field for it.',
+    k: 'dependency', L: ['Sale', 'c'], R: ['ITaxCalculator', 'i'], why: 'Only a parameter, used during one call: a dependency, not an association.' },
+  { t: 'Every time Process Sale runs, it uses Look Up Product, which Handle Returns also uses.',
+    k: 'include', L: ['Process Sale', 'u'], R: ['Look Up Product', 'u'], why: 'Always performed and shared: «include», arrow from the base (Process Sale).' },
+  { t: 'Apply Loyalty Discount adds steps to Process Sale, but only when the customer shows a membership card.',
+    k: 'extend', L: ['Apply Loyalty Discount', 'u'], R: ['Process Sale', 'u'], why: 'Optional, under a condition, and Process Sale is complete without it: «extend», arrow to the base.' },
+  { t: 'A Supervisor can do everything a Cashier can, and also approve refunds above NPR 5,000.',
+    k: 'generalization', L: ['Supervisor', 'a'], R: ['Cashier', 'a'], why: 'Actor generalization: a supervisor is a kind of cashier. Triangle at Cashier.' },
+  { t: 'ReceiptPrinter.Print(Sale sale) prints the sale it is given; the printer keeps no reference to it.',
+    k: 'dependency', L: ['ReceiptPrinter', 'c'], R: ['Sale', 'c'], why: 'The printer only uses the sale during Print: dashed arrow to Sale.' },
+  { t: 'Pay by Wallet is a special kind of the use case Make Payment.',
+    k: 'generalization', L: ['Pay by Wallet', 'u'], R: ['Make Payment', 'u'], why: 'Use case generalization: "is a kind of", so a triangle, not «extend».' },
+  { t: 'A Store has Registers. Each register is installed in exactly one store and is scrapped with it.',
+    k: 'composition', L: ['Store', 'c'], R: ['Register', 'c'], why: 'In this shop the register belongs to one store and dies with it: filled diamond at Store.' },
+];
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+let cur = 0, picks = [];   // picks[i] = list of kinds chosen for item i, in order
+
+function svgEl(tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+const widthFor = s => Math.min(180, Math.max(90, s.length * 7.2 + 22));
+
+// Draw kind between left [name, shape] and right [name, shape] into svg; returns a summary for tests.
+function draw(svg, kind, L, R) {
+  svg.textContent = '';
+  const K = KINDS[kind];
+  const wL = widthFor(L[0]), wR = widthFor(R[0]), y = 62;
+  const box = (x, w, [name, shape]) => {
+    if (shape === 'u') svg.append(svgEl('ellipse', { cx: x + w / 2, cy: y, rx: w / 2, ry: 24, class: 'box' }));
+    else svg.append(svgEl('rect', { x, y: y - 26, width: w, height: 52, rx: shape === 'a' ? 10 : 2, class: 'box' }));
+    const st = shape === 'i' ? '«interface»' : shape === 'a' ? '«actor»' : '';
+    if (st) svg.append(svgEl('text', { x: x + w / 2, y: y - 8, 'text-anchor': 'middle', class: 'st' }, st));
+    svg.append(svgEl('text', { x: x + w / 2, y: st ? y + 10 : y + 5, 'text-anchor': 'middle' }, name));
+  };
+  box(10, wL, L); box(410 - wR, wR, R);
+  let xa = 10 + wL, xb = 410 - wR;
+  const parts = [];
+  if (K.end.startsWith('diamond')) {
+    const filled = K.end === 'diamond-filled';
+    svg.append(svgEl('polygon', { points: `${xa},${y} ${xa + 12},${y - 6} ${xa + 24},${y} ${xa + 12},${y + 6}`,
+      class: filled ? 'filled' : 'hollow', 'data-mark': K.end }));
+    parts.push(K.end); xa += 24;
+  }
+  if (K.end === 'triangle') {
+    svg.append(svgEl('polygon', { points: `${xb},${y} ${xb - 14},${y - 8} ${xb - 14},${y + 8}`, class: 'hollow', 'data-mark': 'triangle' }));
+    parts.push('triangle'); xb -= 14;
+  }
+  if (K.end === 'arrow') {
+    svg.append(svgEl('polyline', { points: `${xb - 12},${y - 7} ${xb},${y} ${xb - 12},${y + 7}`, class: 'ln', 'data-mark': 'arrow' }));
+    parts.push('arrow');
+  }
+  const line = svgEl('line', { x1: xa, y1: y, x2: xb, y2: y, class: 'ln' });
+  if (K.dashed) line.setAttribute('stroke-dasharray', '6 4');
+  svg.append(line);
+  if (K.label) svg.append(svgEl('text', { x: (xa + xb) / 2, y: y - 10, 'text-anchor': 'middle', class: 'st' }, K.label));
+  svg.setAttribute('aria-label', `${L[0]} ${K.say} ${R[0]}: ${K.how}`);
+  return { dashed: K.dashed, marks: parts, label: K.label };
+}
+
+function setMsg(text, kind = '') { $('msg').className = 'msg ' + kind; $('msg').textContent = text; }
+const firstTryRight = i => picks[i].length > 0 && picks[i][0] === ITEMS[i].k;
+const solved = i => picks[i].includes(ITEMS[i].k);
+
+function render() {
+  const it = ITEMS[cur];
+  $('counter').textContent = `Item ${cur + 1} of ${ITEMS.length}`;
+  $('sentence').textContent = it.t;
+  const done = solved(cur);
+  $('choices').querySelectorAll('button').forEach(b => {
+    const k = b.dataset.kind;
+    b.className = picks[cur].includes(k) ? (k === it.k ? 'right' : 'wrong') : '';
+    b.disabled = done || picks[cur].includes(k);
+    b.setAttribute('aria-pressed', picks[cur].includes(k) ? 'true' : 'false');
+  });
+  if (done) {
+    draw($('drawing'), it.k, it.L, it.R);
+    $('notation').textContent = KINDS[it.k].how;
+  } else { $('drawing').textContent = ''; $('drawing').setAttribute('aria-label', 'Not answered yet'); $('notation').textContent = ''; }
+  const ok = ITEMS.filter((_, i) => firstTryRight(i)).length, answered = ITEMS.filter((_, i) => solved(i)).length;
+  $('score').textContent = `Right first time: ${ok} of ${answered} answered (${ITEMS.length} items)`;
+  $('dots').querySelectorAll('button').forEach((b, i) => {
+    b.className = solved(i) ? (firstTryRight(i) ? 'right' : 'wrong') : '';
+    b.setAttribute('aria-current', i === cur ? 'step' : 'false');
+    b.style.outline = i === cur ? '2px solid var(--accent)' : '';
+  });
+  $('bPrev').disabled = cur === 0; $('bNext').disabled = cur === ITEMS.length - 1;
+}
+
+function choose(kind) {
+  const it = ITEMS[cur];
+  if (solved(cur) || picks[cur].includes(kind)) return null;
+  picks[cur].push(kind);
+  const right = kind === it.k;
+  if (right) setMsg(`Right: ${KINDS[kind].name}. ${it.why}`, 'ok');
+  else setMsg(`Not ${KINDS[kind].name}. ${hintFor(kind, it.k)} Try again.`, 'bad');
+  render();
+  return right;
+}
+function hintFor(chosen, want) {
+  if (['aggregation', 'composition'].includes(chosen) && ['aggregation', 'composition'].includes(want))
+    return 'It is whole–part, but ask: are the parts owned and deleted with the whole, or shared?';
+  if (['include', 'extend'].includes(chosen) && ['include', 'extend'].includes(want))
+    return 'Ask: does it happen every time, or only under a condition?';
+  if (chosen === 'extend' && want === 'generalization') return '«extend» is optional extra behavior, not "is a kind of".';
+  if (chosen === 'association' && want === 'dependency') return 'Is there a lasting reference (a field), or only a parameter?';
+  if (chosen === 'dependency' && want === 'association') return 'The sentence describes a lasting reference, not a one-time use.';
+  if (chosen === 'generalization' && want === 'realization') return 'The right-hand element is an interface: it promises, it does not pass on code.';
+  return 'Say the sentence as "is a kind of", "is part of", "implements" or "uses" and see which is true.';
+}
+
+function go(i) { cur = Math.max(0, Math.min(ITEMS.length - 1, i)); setMsg('Choose the relationship this sentence describes.'); render(); }
+function reset() { picks = ITEMS.map(() => []); go(0); }
+
+function drawOwn() {
+  const l = $('ownL').value.trim(), r = $('ownR').value.trim(), k = $('ownK').value;
+  if (!l || !r) { setMsg('Type a name for both elements first.', 'warn'); return false; }
+  const shape = ['include', 'extend'].includes(k) ? 'u' : 'c';
+  const res = draw($('drawing'), k, [l, shape], [r, k === 'realization' ? 'i' : shape]);
+  $('notation').textContent = `${l} ${KINDS[k].say} ${r}. ${KINDS[k].how}`;
+  setMsg('Your own drawing is shown. Press Next or Previous to return to the drill.', 'warn');
+  return res;
+}
+
+// build controls
+for (const [k, K] of Object.entries(KINDS)) {
+  const b = document.createElement('button'); b.textContent = K.name; b.dataset.kind = k; b.onclick = () => choose(k);
+  $('choices').append(b);
+  const o = document.createElement('option'); o.value = k; o.textContent = K.name; $('ownK').append(o);
+  const f = document.createElement('figure'); const s = svgEl('svg', { viewBox: '0 0 420 110', role: 'img' });
+  draw(s, k, ['A', ['include', 'extend'].includes(k) ? 'u' : 'c'], ['B', k === 'realization' ? 'i' : ['include', 'extend'].includes(k) ? 'u' : 'c']);
+  const fc = document.createElement('figcaption'); fc.textContent = `${K.name}: ${K.how}`;
+  f.append(s, fc); $('sheet').append(f);
+}
+ITEMS.forEach((_, i) => { const b = document.createElement('button'); b.textContent = i + 1; b.setAttribute('aria-label', `Item ${i + 1}`); b.onclick = () => go(i); $('dots').append(b); });
+$('bPrev').onclick = () => go(cur - 1);
+$('bNext').onclick = () => go(cur + 1);
+$('bReset').onclick = reset;
+$('bDraw').onclick = drawOwn;
+reset();
+
+// Run by the skill's interactive.py check: drives the real page code and throws on a wrong result.
+window.selfTest = async () => {
+  const same = (got, want, what) => { if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${what}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`); };
+  const expectMarks = { association: [], aggregation: ['diamond-hollow'], composition: ['diamond-filled'], generalization: ['triangle'],
+    realization: ['triangle'], dependency: ['arrow'], include: ['arrow'], extend: ['arrow'] };
+  const expectDash = { association: false, aggregation: false, composition: false, generalization: false,
+    realization: true, dependency: true, include: true, extend: true };
+  reset();
+  // the callout's task: item 2 is the Dashain offer, a hollow diamond at Promotion
+  go(1);
+  same(ITEMS[1].k, 'aggregation', 'item 2 kind');
+  same(choose('composition'), false, 'item 2 wrong pick');
+  same($('msg').textContent.includes('shared'), true, 'whole-part hint');
+  same($('drawing').childElementCount, 0, 'nothing drawn before solving');
+  same(choose('composition'), null, 'same wrong pick ignored');
+  same(choose('aggregation'), true, 'item 2 right pick');
+  const m = $('drawing').querySelector('[data-mark]');
+  same(m.getAttribute('data-mark'), 'diamond-hollow', 'hollow diamond drawn');
+  same(+m.getAttribute('points').split(/[ ,]/)[0], 10 + widthFor('Promotion'), 'diamond at the Promotion end');
+  same(choose('association'), null, 'no picks after solved');
+  // every item, right first time, draws the right notation
+  ITEMS.forEach((it, i) => {
+    if (i === 1) return;
+    go(i); same(choose(it.k), true, `item ${i + 1}`);
+    const marks = [...$('drawing').querySelectorAll('[data-mark]')].map(e => e.getAttribute('data-mark'));
+    same(marks, expectMarks[it.k], `item ${i + 1} marks`);
+    same($('drawing').querySelector('line').hasAttribute('stroke-dasharray'), expectDash[it.k], `item ${i + 1} dashed`);
+  });
+  same($('score').textContent, 'Right first time: 11 of 12 answered (12 items)', 'score');
+  // generalization triangle must sit at the parent (right) box
+  go(3); const tri = $('drawing').querySelector('[data-mark="triangle"]');
+  same(+tri.getAttribute('points').split(/[ ,]/)[0], 410 - widthFor('Payment'), 'triangle touches Payment');
+  // include/extend labels
+  go(6); same([...$('drawing').querySelectorAll('text')].some(t => t.textContent === '«include»'), true, 'include label');
+  go(7); same([...$('drawing').querySelectorAll('text')].some(t => t.textContent === '«extend»'), true, 'extend label');
+  // own drawing: empty input fails, markup is shown as text
+  $('ownL').value = '  '; same(drawOwn(), false, 'empty name refused');
+  $('ownL').value = '<b>Order</b>'; $('ownK').value = 'composition'; $('ownR').value = 'OrderLine';
+  const r = drawOwn(); same(r.marks, ['diamond-filled'], 'own composition');
+  same($('drawing').querySelector('b'), null, 'no markup injected');
+  same([...$('drawing').querySelectorAll('text')].some(t => t.textContent === '<b>Order</b>'), true, 'name shown literally');
+  $('ownL').value = 'Order'; reset();
+};
+}
+</script>
+</body>
+</html>

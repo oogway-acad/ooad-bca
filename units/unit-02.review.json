@@ -1,0 +1,50 @@
+{
+  "unit": 2,
+  "verdict": "PASS",
+  "score": 8.4,
+  "criteria": {"accuracy": 8, "coverage": 9, "clarity": 8, "active_learning": 9, "examples_visuals": 9, "exam_readiness": 8},
+  "verify_script": "Round 2. python3 units/unit-02.verify.py: exit 0 ('2 programs ran with the quoted output; all numbers match'). Proved it bites on copies in /tmp/claude-1000/ooad-check-u2r2, with the copy's path as the argument: 'Construction ends at 7 + 3 × 3 = week 17' -> exit 1 (AssertionError IOC week: notes say 17, computed 16); Program 2.2 output line 'Milk 1 L  NPR  89.00' -> exit 1 (Program 2.2 output differs). Independently built and ran Program 2.1 (with ProductDescription and SalesLineItem pasted from Program 1.1) and Program 2.2 in fresh 'dotnet new console' projects (SDK 10.0.105, net10.0, TreatWarningsAsErrors): output identical to the notes. Recomputed by hand: 4×25+2×45=190, VAT 24.70, total 214.70, change 285.30; milk 110×0.80=88.00; 3-week plan milestones 1/7/16/19, first working sale week 4; 2-week plan LCA week 5, release week 13, 6 weeks shorter. Rendered Figures 2.3, 2.9, 2.11 and both Q13 answer diagrams with mmdc and inspected them: Figure 2.9 now matches Unit 4 Figure 4.14 (EnteringItems, AwaitingPayment, Paid, Cancelled; MakeNewSale, EnterItem, EndSale, MakePayment, Cancel) with no way back from AwaitingPayment; Q13 class diagram shows 0..1 at Booking, filled diamond at Trip, triangles at Payment. interactive.py check course.json 2: ok for uml-relationship-drill.html and up-iterations.html; screenshots correct; the drill's 12 items and the UP page's self-tests (7/16/19; 2-week LCA 5, release 13; waterfall week 13 vs E1 week 3) agree with the notes. Model-answer word counts: Q8 254, Q9 201, Q10 223, Q11 150 plus table, Q12 413, Q13 431 plus diagrams; short answers 12-62 words. All ten round-1 issues checked: nine fully fixed; issue 8 (Sale state names) is fixed in Figure 2.9 but one stale use remains in the Q9 model answer (logged below).",
+  "issues": [
+    {
+      "severity": "major",
+      "location": "Answers, Practice questions, Q9 model answer, bullet 'State machine diagram': 'Example: a sale goes from Open to Complete to Paid.'",
+      "problem": "Left over from round 1. Figure 2.9, the 2.3 diagram table and Unit 4 Figure 4.14 now use EnteringItems, AwaitingPayment, Paid (and Cancelled); the style note requires every Sale state mention to use Unit 4's names. A student who learns the model answer writes state names that appear nowhere else in the course.",
+      "fix": "Replace with: 'Example: a sale goes from EnteringItems to AwaitingPayment (on EndSale) to Paid (on MakePayment), and can be Cancelled before it is paid.'"
+    },
+    {
+      "severity": "minor",
+      "location": "Answers, 'Before you start' item 1: '\"part-of\" hierarchy (aggregation: the sale is made of line items)'",
+      "problem": "Topic 2.2, Q3 and Q7 of this unit teach that Sale–SalesLineItem is composition (filled diamond), and the style note says so. Calling it plain 'aggregation' here, without the qualifier, contradicts the unit a few pages later. Unit 1 uses 'aggregation' in Booch's general sense, so the word is fine if qualified.",
+      "fix": "Write: '\"part-of\" hierarchy (aggregation in Unit 1's general sense; in UML it is composition, the filled diamond of Figure 1.6, because the sale owns its lines).'"
+    },
+    {
+      "severity": "minor",
+      "location": "2.3, paragraph after Figure 2.8: 'Notice it shows the exact moment of Program 2.1 after both items were entered.'",
+      "problem": "Figure 2.8 shows 'isComplete = false' on sale1043, but Program 2.1's Sale has no isComplete member (it is Program 1.3's), so the figure is not exactly Program 2.1's objects. A careful student will look for the field and not find it.",
+      "fix": "Write: 'Notice it shows the same sale as Program 2.1 after both items were entered (isComplete is the flag of Program 1.3, which Program 2.1 leaves out).'"
+    },
+    {
+      "severity": "minor",
+      "location": "Answers, Practice questions, Q4: '«include» on a use case dependency'",
+      "problem": "In UML 2 (the version this unit teaches), include is its own directed relationship between use cases, not a stereotyped dependency; that was UML 1.1 wording.",
+      "fix": "Write: '«include» on the relationship between two use cases'."
+    },
+    {
+      "severity": "minor",
+      "location": "2.2 Relationships definition, Dependency bullet: 'A change in one thing (the supplier) may affect the other (the client), but not the reverse.'",
+      "problem": "Too strong: the User Guide says 'not necessarily the reverse'. As written it suggests a change to the client can never affect the supplier.",
+      "fix": "Change 'but not the reverse' to 'but not necessarily the reverse'."
+    },
+    {
+      "severity": "minor",
+      "location": "2.4 Figure 2.12 class CashPayment ('+amountTendered : Money') vs Program 2.1 CashPayment (constructor passes 'tendered' to base, so Amount is the tendered cash)",
+      "problem": "In the figure a cash payment has both an inherited amount and a separate amountTendered; in Program 2.1 the inherited Amount is the tendered cash and change is Amount − total. Students comparing figure and code see two different designs of the same class within one unit.",
+      "fix": "Either drop '+amountTendered : Money' from CashPayment in Figure 2.12 (and in the Q10 answer diagram) and give it '+ChangeFor(total) Money' instead, or add one sentence after Program 2.1: 'Here Amount holds the cash tendered; Figure 2.12 keeps the sale amount and the tendered cash apart.'"
+    }
+  ],
+  "strengths": [
+    "All round-1 fixes landed cleanly: Figure 2.9 matches Unit 4 exactly, Q13 has Search Buses and 0..1 at Booking with a stated reason, the UML 2.0 count adds up to 13, Program 2.1 uses GetProductDescription and a void MakeNewSale as in Unit 1.",
+    "History dates are correct and [verify] sits on the genuinely uncertain ones (method count, 0.8/0.9 dates, UML 1.x revisions, ISO 19501, 2.0 adoption/release, 2.2 profile diagram, 2.5.1 currency, UP book, RUP).",
+    "Verify script genuinely bites on both a prose number and a quoted output line, and both C# programs reproduce their printed output under net10.0 with warnings as errors."
+  ]
+}

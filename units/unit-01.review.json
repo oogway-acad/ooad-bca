@@ -1,0 +1,58 @@
+{
+  "unit": 1,
+  "verdict": "PASS",
+  "score": 8.9,
+  "criteria": {"accuracy": 9, "coverage": 9, "clarity": 9, "active_learning": 8, "examples_visuals": 9, "exam_readiness": 9},
+  "verify_script": "Round 2. `python3 units/unit-01.verify.py` exits 0: it builds and runs 6 programs, Q7, both Your turn answers (with their usage lines) and the page's direct-access statement, compiles the 3 sketches, and checks every number. I also tested that it catches errors, on copies in /tmp/claude-1000/ooad-check-u1/units, passing each copy's path as the argument: 'VAT = 13% of 370 = NPR 48.20' -> AssertionError '1.6 VAT: notes say 48.20, computed 48.10', exit 1; Program 1.6 output line 'Change ... 81.80' -> 'P1_6 output differs', exit 1; Q7 answer line '50' changed to '45' -> exit 1. I built and ran these myself (`dotnet new console` + `dotnet run`, dotnet 10): Programs 1.2, 1.4 and 1.6 and Question 7 print exactly the quoted output. Hand-checked 390/50.70/440.70/59.30, 370/48.10/418.10/81.90, 300/39/339, and the page result after setting quantity to -4: (-100+180+90)=170, VAT 22.10, total 192.10. `interactive.py check course.json 1`: 'ok pos-sale-objects.html'. Screenshots (desktop, phone) look fine. I read the page code and walked through the callout as worded: it works, and the direct-access C# shown on the page now matches the read-only Quantity.",
+  "previous_issues": [
+    "FIXED critical: page direct access is now `sale.lineItems[n - 1] = new SalesLineItem(product, q)` (button, CODE.direct, selfTest), and verify.py compiles it against Program 1.3 with a public list.",
+    "FIXED major: the callout now says Reset, untick, run the sale again up to EndSale(), then use the direct-access button; it names the `payment.Authorize()` button.",
+    "FIXED major: Q7 ('What does this print?', identity) and Q12 (Evaluate encapsulation and cohesion, with marking points) added.",
+    "FIXED minor: Larman caveat on use cases (1.1 OOA paragraph; answer to check Q2(a)).",
+    "FIXED minor: Booch's major/minor elements of the object model.",
+    "FIXED minor: composition sentence after Figure 1.6; Q11 mentions it too.",
+    "FIXED minor: C# 8 default interface methods caveat.",
+    "FIXED minor: 'Programs 1.2, 1.3, 1.5 and 1.6 reuse ...'.",
+    "FIXED minor: 'after the Total line'.",
+    "FIXED minor: Q8 no longer uses the untaught 'Reuse' criterion.",
+    "FIXED minor: model answers now near targets (2-mark 37-58 words; 5-mark 216-290; Q13 487, Q14 444 + code).",
+    "FIXED minor: verify.py takes an optional notes path and runs the Your turn fragments, checking the printed lines."
+  ],
+  "issues": [
+    {
+      "severity": "minor",
+      "location": "Practice questions, Q7 (under '### Medium answer', marked '[2 marks · Apply]')",
+      "problem": "A 2-mark question sits under the Medium answer heading. The exam pattern has 2-mark items as Short answer and 5-mark items as Medium, so the heading misleads students about the question type.",
+      "fix": "Move Q7 to the end of '### Short answer' (it becomes Q7 there, so no renumbering is needed), or keep its place and change the heading structure so Medium holds only 5-mark items."
+    },
+    {
+      "severity": "minor",
+      "location": "1.1 check Q2(c): 'a diagram showing that `Register` sends `EnterItem` to `Sale`'",
+      "problem": "In the notes' own design (Figure 1.7, Program 1.6), the Cashier sends EnterItem to Register, and Register sends MakeLineItem to Sale. The question names a message that the design never sends, so an attentive student is confused.",
+      "fix": "Change it to 'a diagram showing that `Register` sends `MakeLineItem` to `Sale`'."
+    },
+    {
+      "severity": "minor",
+      "location": "Answers Q11 model answer, last sentence: 'where each part belongs to exactly one whole and lives only as long as it'",
+      "problem": "The unit body (after Figure 1.6) teaches only 'each part belongs to one whole'. The lifetime rule is not taught in this unit, against the rule that model answers use only what the unit teaches. (UML 2.5 also allows a part to be removed before its whole is deleted, so 'only as long as' is stronger than the spec.)",
+      "fix": "Shorten to 'UML draws a strong part-of, where each part belongs to one whole, as composition with a filled diamond; a sale and its line items are an example.' Leave the lifetime rule to Unit 2."
+    },
+    {
+      "severity": "minor",
+      "location": "Figure 1.6 and the note after it ('read the hollow triangle as ... and the filled diamond as ...')",
+      "problem": "The figure also draws `SalesLineItem --> ProductDescription` (a plain association arrow). The note does not explain it, and it is neither is-a nor part-of, so a student may read it as a third kind of hierarchy.",
+      "fix": "Add: 'The plain arrow from SalesLineItem to ProductDescription is not a hierarchy; it only says a line item refers to a product (an association, Unit 2).' Or remove that line from the figure."
+    },
+    {
+      "severity": "minor",
+      "location": "Learning objective 6 vs practice (Q7)",
+      "problem": "Objective 6 is about predicting the output of programs that use encapsulation, polymorphism and interfaces. The only predict-output item (Q7) tests object identity. The interactive callout asks for a prediction of the total, but no item asks what a polymorphic or interface-based program prints.",
+      "fix": "Add one check question in 1.2, for example: 'In Program 1.4, swap the cash payment to `new CashPayment(400m, 418.10m)`. What is the first line printed, and which class's Authorize() produced it?' Answer: 'Cash: NPR 400.00 is less than NPR 418.10, refused', CashPayment's override. Or reword objective 6 to match the practice that exists."
+    }
+  ],
+  "strengths": [
+    "All C# compiles and prints exactly what is quoted (my own dotnet 10 runs agree), and the verify script fails when I change a number, an output line or an answer line.",
+    "Definitions match the standard texts: Larman for OOA/OOD and 'do the right thing / do the thing right'; Booch for state/behavior/identity, hierarchy as a ranking of abstractions, cohesive and loosely coupled modules, outside/inside view, and the major/minor elements. Each is tied to the POS case.",
+    "The interactive page and the callout now agree: the walkthrough can be followed as written and gives NPR 418.10 / 81.90 change, then 192.10 with two broken rules."
+  ]
+}

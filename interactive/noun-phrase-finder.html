@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noun-phrase finder: conceptual classes</title>
+<meta name="description" content="Mark each noun phrase in the Process Sale use case as a conceptual class, an attribute or out of scope, then check your decisions against Larman-style reasons. Or paste your own use-case text and list its candidate noun phrases.">
+<meta name="topic" content="3.2">
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dddbd5;
+  --accent: #2f6fdb; --accent-soft: #e3ecfb; --ok: #1f8a4c; --ok-soft: #e1f3e8;
+  --bad: #c8372d; --bad-soft: #fbe4e2; --warn: #96610f; --warn-soft: #fbf0dc;
+  --code-bg: #f1f0ec; --hl: #fff3b0; --on-accent: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416; --panel: #1e1e21; --ink: #ececee; --muted: #9a9aa2; --line: #333338;
+    --accent: #6ea0ff; --accent-soft: #1f2c45; --ok: #4cc584; --ok-soft: #18321f;
+    --bad: #ff6b60; --bad-soft: #3a1d1b; --warn: #e3a94a; --warn-soft: #3a2d15;
+    --code-bg: #18181b; --hl: #4a4220; --on-accent: #10131a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+header { padding: 20px 16px 4px; max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 2px; }
+header p { margin: 0; color: var(--muted); }
+main { max-width: 1180px; margin: 0 auto; padding: 12px 16px 32px;
+  display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { main { grid-template-columns: minmax(0, 1fr) 380px; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+button { font: inherit; font-weight: 600; padding: 9px 10px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 10px; }
+.tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.tabs button[aria-selected=true] { background: var(--accent-soft); border-color: var(--accent); }
+ol.uc { padding-left: 22px; margin: 0; }
+ol.uc li { margin-bottom: 6px; }
+.np { font: inherit; font-weight: 600; padding: 1px 6px; border-radius: 6px; border: 1px dashed var(--muted);
+  background: var(--bg); color: var(--ink); cursor: pointer; }
+.np .tag { font-size: 11px; font-weight: 700; margin-left: 4px; padding: 0 4px; border-radius: 4px; }
+.np.class { border: 1px solid var(--accent); background: var(--accent-soft); }
+.np.attribute { border: 1px solid var(--warn); background: var(--warn-soft); }
+.np.out { border: 1px solid var(--muted); background: var(--code-bg); text-decoration: line-through; }
+.np.right { box-shadow: 0 0 0 2px var(--ok); }
+.np.wrong { box-shadow: 0 0 0 2px var(--bad); }
+.legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.msg { padding: 10px 12px; border-radius: 8px; background: var(--accent-soft); font-size: 14px; margin-bottom: 10px; }
+.msg.ok { background: var(--ok-soft); } .msg.bad { background: var(--bad-soft); }
+ul.res { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+ul.res li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+ul.res .mark { font-weight: 700; margin-right: 4px; }
+ul.res .r { color: var(--ok); } ul.res .w { color: var(--bad); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 2px 8px; border-radius: 12px; background: var(--accent-soft); font: 13px ui-monospace, monospace; }
+textarea { width: 100%; min-height: 110px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--ink); font: inherit; }
+.word { font: inherit; padding: 0 2px; margin: 1px 0; border: 0; border-radius: 4px; background: none; color: var(--ink); cursor: pointer; font-weight: 400; }
+.word.on { background: var(--hl); outline: 1px solid var(--warn); font-weight: 700; }
+#ownWords { line-height: 2; }
+select { padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; }
+table.cand { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.cand td { padding: 4px 2px; border-bottom: 1px solid var(--line); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Noun-phrase finder</h1>
+  <p>Find the conceptual classes of Sagarmatha Mart's Process Sale use case, the way Unit 3.2 does it: every noun phrase is a candidate, then you decide.</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="Use case text">
+    <div class="tabs" role="tablist">
+      <button id="tabPos" role="tab" aria-selected="true">Process Sale</button>
+      <button id="tabOwn" role="tab" aria-selected="false">Your own text</button>
+    </div>
+
+    <div id="posPane">
+      <h2>Main success scenario</h2>
+      <p class="hint">Click (or press Enter on) a highlighted noun phrase to cycle its mark: <b>Class</b> → <b>Attribute</b> → <b>Out</b> (leave out) → unmarked.</p>
+      <div class="legend" aria-hidden="true"><span>[C] conceptual class</span><span>[A] attribute</span><span>[X] leave out</span></div>
+      <ol class="uc" id="uc"></ol>
+      <div class="row">
+        <button id="bCheck" class="primary">Check</button>
+        <button id="bReset">Reset marks</button>
+      </div>
+    </div>
+
+    <div id="ownPane" hidden>
+      <h2>Paste a use case</h2>
+      <label class="hint" for="ownText">Any scenario text. Then click words to mark candidate noun phrases; neighboring marked words join into one phrase.</label>
+      <textarea id="ownText">A member borrows a book copy from the library. The librarian records the loan with a due date. Each book has a title, an author and an ISBN.</textarea>
+      <div class="row"><button id="bWords" class="primary">Make words clickable</button><button id="bClearOwn">Clear marks</button></div>
+      <div id="ownWords" aria-label="Clickable words"></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Results">
+    <div id="posSide">
+      <h2>Feedback</h2>
+      <div id="msg" class="msg" role="status" aria-live="polite">Mark all 15 noun phrases, then press Check.</div>
+      <h2>Your conceptual classes</h2>
+      <div class="chips" id="classes"></div>
+      <p class="hint" id="unnamed" hidden>Not in the text, but found with the category list: <b>Store</b> (place of transaction) and <b>ProductCatalog</b> (catalog of descriptions).</p>
+      <h2 style="margin-top:14px">Decisions</h2>
+      <ul class="res" id="res"></ul>
+    </div>
+    <div id="ownSide" hidden>
+      <h2>Candidate noun phrases</h2>
+      <p class="hint">There is no answer key for your own text. Decide each one with the guidelines: is it a number or text in the real world (attribute)? Is it a synonym? Is it the system itself?</p>
+      <table class="cand"><tbody id="cand"></tbody></table>
+      <p class="hint" id="candCount">0 candidates.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+// The scenario and the key are the ones in Unit 3, topic 3.2 (verify.py compares this key with the notes' table).
+const STEPS = [
+  ['{Customer} arrives at the {POS checkout} with {goods} to purchase.'],
+  ['{Cashier} starts a new {sale}.'],
+  ['Cashier enters the {item identifier}.'],
+  ['System records the {sale line item} and presents the {item description}, {price} and running {total}. Cashier repeats steps 3–4 until all items are entered.'],
+  ['System presents the total with {taxes} calculated.'],
+  ['Cashier tells Customer the total, and asks for {payment}.'],
+  ['Customer pays and System handles the payment.'],
+  ['System logs the completed sale and sends sale and payment information to the external {accounting system} and {inventory system}.'],
+  ['System presents the {receipt}.'],
+  ['Customer leaves with the receipt and goods.'],
+];
+const KEY = {
+  'Customer': ['class', 'Customer', 'A role of a person in the transaction.'],
+  'POS checkout': ['class', 'Register', 'Synonym: the shop calls the checkout counter the register. Choose one name.'],
+  'goods': ['class', 'Item', 'Physical objects being bought; "goods" and "item" mean the same here.'],
+  'Cashier': ['class', 'Cashier', 'A role (also an actor).'],
+  'sale': ['class', 'Sale', 'A business transaction and a noteworthy event.'],
+  'item identifier': ['attribute', 'itemID', 'A simple code: a number or text in the real world.'],
+  'sale line item': ['class', 'SalesLineItem', 'A transaction line item, such as "Biscuits × 2".'],
+  'item description': ['class', 'ProductDescription', 'The information about a kind of product: a description class (and "description" is also its attribute).'],
+  'price': ['attribute', 'price', 'A money amount, an attribute of ProductDescription.'],
+  'total': ['attribute', '/total', 'Derived: it can be calculated from the line items. An attribute of Sale.'],
+  'taxes': ['out', '', 'VAT is 13% of the subtotal; nothing to remember separately in iteration 1.'],
+  'payment': ['class', 'Payment', 'A business transaction.'],
+  'accounting system': ['class', 'AccountingSystem', 'Another collaborating (external) system.'],
+  'inventory system': ['class', 'InventorySystem', 'Another collaborating (external) system.'],
+  'receipt': ['out', '', 'A report of information already in Sale and Payment; add it later if Handle Returns needs it as proof.'],
+};
+const CYCLE = ['', 'class', 'attribute', 'out'];
+const TAG = { '': '', class: 'C', attribute: 'A', out: 'X' };
+const WORD = { '': 'unmarked', class: 'conceptual class', attribute: 'attribute', out: 'leave out' };
+const $ = id => document.getElementById(id);
+let marks = {};
+
+function buildText() {
+  const ol = $('uc'); ol.textContent = '';
+  for (const [s] of STEPS) {
+    const li = document.createElement('li');
+    for (const part of s.split(/(\{[^}]+\})/)) {
+      if (!part) continue;
+      if (part.startsWith('{')) {
+        const p = part.slice(1, -1);
+        const b = document.createElement('button');
+        b.className = 'np'; b.dataset.phrase = p;
+        b.addEventListener('click', () => cycle(p));
+        li.appendChild(b);
+      } else li.appendChild(document.createTextNode(part));
+    }
+    ol.appendChild(li);
+  }
+}
+
+function render(checked = false) {
+  document.querySelectorAll('.np').forEach(b => {
+    const p = b.dataset.phrase, m = marks[p] || '';
+    b.className = 'np' + (m ? ' ' + m : '');
+    if (checked && m) b.classList.add(m === KEY[p][0] ? 'right' : 'wrong');
+    b.textContent = p;
+    if (m) { const t = document.createElement('span'); t.className = 'tag'; t.textContent = '[' + TAG[m] + ']'; b.appendChild(t); }
+    b.setAttribute('aria-label', `${p}: ${WORD[m]}`);
+  });
+  const cls = Object.keys(KEY).filter(p => marks[p] === 'class');
+  $('classes').textContent = '';
+  for (const p of cls) {
+    const c = document.createElement('span'); c.className = 'chip';
+    c.textContent = KEY[p][0] === 'class' ? KEY[p][1] : p;
+    $('classes').appendChild(c);
+  }
+  if (!cls.length) $('classes').textContent = '(none yet)';
+}
+
+function cycle(p) {
+  const m = marks[p] || '';
+  marks[p] = CYCLE[(CYCLE.indexOf(m) + 1) % CYCLE.length];
+  $('res').textContent = ''; $('unnamed').hidden = true;
+  const done = Object.keys(KEY).filter(k => marks[k]).length;
+  setMsg(`${done} of ${Object.keys(KEY).length} noun phrases marked.`);
+  render();
+}
+
+function setMsg(t, kind = '') { $('msg').className = 'msg ' + kind; $('msg').textContent = t; }
+
+function check() {
+  const keys = Object.keys(KEY);
+  const unmarked = keys.filter(k => !marks[k]);
+  $('res').textContent = '';
+  let right = 0;
+  for (const k of keys) {
+    const [want, name, why] = KEY[k], got = marks[k] || '';
+    const ok = got === want; if (ok) right++;
+    const li = document.createElement('li');
+    const mk = document.createElement('span'); mk.className = 'mark ' + (ok ? 'r' : 'w'); mk.textContent = ok ? '✓' : '✗';
+    li.appendChild(mk);
+    const b = document.createElement('b'); b.textContent = k; li.appendChild(b);
+    li.appendChild(document.createTextNode(
+      `: key says ${WORD[want]}${name ? ' (' + name + ')' : ''}` +
+      (ok ? '. ' : `; you said ${WORD[got]}. `) + why));
+    $('res').appendChild(li);
+  }
+  $('unnamed').hidden = false;
+  render(true);
+  const msg = `${right} of ${keys.length} match the key.` + (unmarked.length ? ` ${unmarked.length} not marked yet.` : '') +
+    (right === keys.length ? ' Now look below: two classes were never named in the text.' : ' Read the reasons for the ✗ ones.');
+  setMsg(msg, right === keys.length ? 'ok' : 'bad');
+  return right;
+}
+
+function resetMarks() { marks = {}; $('res').textContent = ''; $('unnamed').hidden = true; setMsg('Mark all 15 noun phrases, then press Check.'); render(); }
+
+// ---- own text mode ----
+let words = [], on = [];
+function makeWords() {
+  const raw = $('ownText').value.slice(0, 3000).replace(/<[^>]*>/g, ' ');   // typed markup is dropped, words go in as text
+  words = raw.split(/\s+/).filter(Boolean);
+  on = words.map(() => false);
+  const box = $('ownWords'); box.textContent = '';
+  words.forEach((w, i) => {
+    const b = document.createElement('button'); b.className = 'word'; b.textContent = w;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => toggleWord(i));
+    box.appendChild(b); box.appendChild(document.createTextNode(' '));
+  });
+  if (!words.length) box.textContent = 'The text is empty. Type or paste a scenario first.';
+  renderCand();
+}
+const clean = w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+function toggleWord(i) {
+  on[i] = !on[i];
+  const b = $('ownWords').querySelectorAll('.word')[i];
+  b.classList.toggle('on', on[i]); b.setAttribute('aria-pressed', String(on[i]));
+  renderCand();
+}
+function candidates() {
+  const out = []; let cur = [];
+  words.forEach((w, i) => {
+    if (on[i]) cur.push(clean(w));
+    if (!on[i] || /[.,;:!?]$/.test(w) || i === words.length - 1) { if (cur.length) out.push(cur.join(' ')); cur = []; }
+  });
+  const seen = new Set();
+  return out.filter(p => p && !seen.has(p.toLowerCase()) && seen.add(p.toLowerCase()));
+}
+function renderCand() {
+  const c = candidates(), tb = $('cand'); tb.textContent = '';
+  for (const p of c) {
+    const tr = document.createElement('tr');
+    const td1 = document.createElement('td'); td1.textContent = p;
+    const td2 = document.createElement('td');
+    const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Decision for ' + p);
+    for (const o of ['Undecided', 'Conceptual class', 'Attribute', 'Synonym of another', 'Leave out']) {
+      const op = document.createElement('option'); op.textContent = o; sel.appendChild(op);
+    }
+    td2.appendChild(sel); tr.append(td1, td2); tb.appendChild(tr);
+  }
+  $('candCount').textContent = `${c.length} candidate${c.length === 1 ? '' : 's'}.`;
+}
+
+function tab(own) {
+  $('tabPos').setAttribute('aria-selected', String(!own)); $('tabOwn').setAttribute('aria-selected', String(own));
+  $('posPane').hidden = own; $('posSide').hidden = own; $('ownPane').hidden = !own; $('ownSide').hidden = !own;
+}
+
+$('tabPos').onclick = () => tab(false);
+$('tabOwn').onclick = () => { tab(true); if (!words.length) makeWords(); };
+$('bCheck').onclick = check;
+$('bReset').onclick = resetMarks;
+$('bWords').onclick = makeWords;
+$('bClearOwn').onclick = () => { on = words.map(() => false); $('ownWords').querySelectorAll('.word').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }); renderCand(); };
+buildText(); render();
+
+window.selfTest = async () => {
+  const same = (got, want, what) => { if (got !== want) throw new Error(`${what}: got ${got}, want ${want}`); };
+  const btn = p => [...document.querySelectorAll('.np')].find(b => b.dataset.phrase === p);
+  same(document.querySelectorAll('.np').length, 15, 'clickable phrases');
+  resetMarks();
+  for (const [p, [want]] of Object.entries(KEY)) {           // click the real buttons until each shows the key's mark
+    let guard = 0; while ((marks[p] || '') !== want && guard++ < 4) btn(p).click();
+  }
+  same(check(), 15, 'all correct');
+  same($('classes').textContent.includes('ProductDescription'), true, 'class chips');
+  same($('unnamed').hidden, false, 'unnamed classes shown');
+  // the callout's three phrases: attribute, attribute(-ish), out
+  same(KEY['item identifier'][0], 'attribute', 'item identifier');
+  same(KEY['price'][0], 'attribute', 'price');
+  same(KEY['receipt'][0], 'out', 'receipt');
+  btn('item identifier').click();                            // attribute -> out: now wrong
+  same(check(), 14, 'one wrong');
+  same(btn('item identifier').classList.contains('wrong'), true, 'wrong marked');
+  resetMarks(); same(check(), 0, 'nothing marked');
+  // own text, with markup that must stay text
+  tab(true); $('ownText').value = '<b>A member</b> borrows a book copy.'; makeWords();
+  same($('ownWords').querySelector('b'), null, 'markup not inserted');
+  const ws = $('ownWords').querySelectorAll('.word');
+  ws[1].click(); ws[4].click(); ws[5].click();               // member</b> , book copy.
+  same(candidates().join('|'), 'member|book copy', 'own candidates');
+  $('ownText').value = '   '; makeWords(); same(candidates().length, 0, 'empty text');
+  $('ownText').value = 'A member borrows a book copy from the library. The librarian records the loan with a due date. Each book has a title, an author and an ISBN.';
+  words = []; tab(false); resetMarks();
+};
+}
+</script>
+</body>
+</html>

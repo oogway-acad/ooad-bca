@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exception propagation stepper</title>
+<meta name="description" content="Step through Program 5.8 line by line while an ItemNotFoundException travels up the call stack. Move the catch block, turn finally on or off, re-throw with throw;, and see the call stack, the running line and the exact console output change.">
+<meta name="topic" content="5.4">
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dddbd5;
+  --accent: #2f6fdb; --accent-soft: #e3ecfb; --ok: #1f8a4c; --ok-soft: #e1f3e8;
+  --bad: #c8372d; --bad-soft: #fbe4e2; --warn: #96610f; --warn-soft: #fbf0dc;
+  --code-bg: #f1f0ec; --hl: #fff3b0; --on-accent: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416; --panel: #1e1e21; --ink: #ececee; --muted: #9a9aa2; --line: #333338;
+    --accent: #6ea0ff; --accent-soft: #1f2c45; --ok: #4cc584; --ok-soft: #18321f;
+    --bad: #ff6b60; --bad-soft: #3a1d1b; --warn: #e3a94a; --warn-soft: #3a2d15;
+    --code-bg: #18181b; --hl: #4a4220; --on-accent: #10131a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+header { padding: 20px 16px 4px; max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 2px; }
+header p { margin: 0; color: var(--muted); }
+main { max-width: 1180px; margin: 0 auto; padding: 12px 16px 32px;
+  display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { main { grid-template-columns: 290px minmax(0, 1fr) 420px; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+input[type=text], select {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--ink); font: inherit; margin-bottom: 10px; }
+button { font: inherit; font-weight: 600; padding: 9px 10px; border-radius: 8px; cursor: pointer; width: 100%;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); margin-bottom: 8px; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; min-width: 0; }
+.hint { font-size: 12px; color: var(--muted); margin: -4px 0 10px; }
+.toggle { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink); margin-bottom: 10px; }
+.toggle input { width: 18px; height: 18px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+code { font-family: ui-monospace, monospace; font-size: 13px; }
+
+.msg { min-height: 48px; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; background: var(--accent-soft); font-size: 14px; }
+.msg.ok { background: var(--ok-soft); }
+.msg.bad { background: var(--bad-soft); }
+.msg.warn { background: var(--warn-soft); }
+
+/* call stack */
+.stack { display: flex; flex-direction: column-reverse; gap: 6px; min-height: 150px; justify-content: flex-start; margin-bottom: 14px; }
+.frame { border: 2px solid var(--line); border-radius: 8px; padding: 6px 10px; background: var(--bg);
+  font: 13px ui-monospace, monospace; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.frame.top { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.frame .note { font: 600 11px system-ui, sans-serif; color: var(--muted); }
+.frame.hasexc { border-color: var(--bad); }
+.exc { display: inline-block; font: 600 12px system-ui, sans-serif; padding: 2px 8px; border-radius: 10px;
+  background: var(--bad); color: var(--on-accent); }
+.stacklabel { font-size: 12px; color: var(--muted); margin: -8px 0 12px; }
+.console { background: var(--code-bg); border-radius: 8px; padding: 8px 12px; min-height: 60px;
+  font: 12.5px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+.console .err { color: var(--bad); }
+.console .new { background: var(--hl); }
+pre { background: var(--code-bg); border-radius: 8px; padding: 8px 0; margin: 0; overflow: auto; max-height: 560px;
+  font: 12.5px/1.55 ui-monospace, monospace; }
+pre div { padding: 0 14px; white-space: pre; position: relative; }
+pre div.on { background: var(--hl); }
+pre div.on::before { content: "▶"; position: absolute; left: 2px; font-size: 10px; }
+.cx { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.count { font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Exception propagation stepper</h1>
+  <p>Program 5.8 from Unit 5: the top-level code calls <code>Register.EnterItem</code>, which calls <code>ProductCatalog.GetProductDescription</code>. An unknown item ID throws <code>ItemNotFoundException</code>. Decide where it is caught and step through.</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="Settings">
+    <h2>Scenario</h2>
+    <label for="ids">Item IDs scanned, separated by commas</label>
+    <input id="ids" type="text" value="1001, 9999, 1003" autocomplete="off" maxlength="60">
+    <p class="hint">In the catalog: 1001 noodles, 1002 soap, 1003 biscuits. Anything else throws.</p>
+
+    <label for="reg">Register.EnterItem has</label>
+    <select id="reg">
+      <option value="none" selected>no catch</option>
+      <option value="handle">catch and handle</option>
+      <option value="rethrow">catch, log and throw;</option>
+    </select>
+    <label class="toggle"><input id="fin" type="checkbox" checked> <span><code>finally</code> in EnterItem</span></label>
+    <label class="toggle"><input id="mainCatch" type="checkbox" checked> <span><code>try</code>/<code>catch</code> in Main (top-level code)</span></label>
+    <button id="bApply">Apply and reset</button>
+
+    <hr>
+    <h2>Run</h2>
+    <button id="bStep" class="primary">Step</button>
+    <button id="bRun">Run to end</button>
+    <button id="bBack">Step back</button>
+    <p class="count" id="count" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" aria-label="Call stack and output">
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    <h2>Call stack</h2>
+    <div class="stack" id="stack"></div>
+    <p class="stacklabel">The newest call is on top. A method leaves the stack when it returns or when an exception passes through it.</p>
+    <h2>Console output</h2>
+    <div class="console" id="console" aria-label="Console output"></div>
+  </section>
+
+  <section class="panel" aria-label="Code">
+    <h2>Code running</h2>
+    <pre id="code" aria-label="C# code"></pre>
+    <p class="cx">Generated from your settings. Copy it into <code>Program.cs</code> and <code>dotnet run</code> it: the console output matches this page.</p>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const CATALOG = { 1001: 'Instant noodles', 1002: 'Bathing soap', 1003: 'Biscuits' };
+
+// ---- the program, as lines tagged so a step can point at one ----
+function program(cfg) {
+  const L = [], add = (text, tag = '') => L.push({ text, tag });
+  add('var register = new Register(new ProductCatalog());');
+  add('register.MakeNewSale();');
+  add(`foreach (int itemId in new[] { ${cfg.ids.join(', ')} })`);
+  add('{');
+  if (cfg.mainCatch) {
+    add('    try');
+    add('    {');
+    add('        register.EnterItem(itemId, 1);', 'm.call');
+    add('        Console.WriteLine($"Main: item {itemId} added");', 'm.added');
+    add('    }');
+    add('    catch (ItemNotFoundException ex)', 'm.catchhead');
+    add('    {');
+    add('        Console.WriteLine($"Main: {ex.Message} Please scan again.");', 'm.catch');
+    add('    }');
+  } else {
+    add('    register.EnterItem(itemId, 1);', 'm.call');
+    add('    Console.WriteLine($"Main: item {itemId} added");', 'm.added');
+  }
+  add('}');
+  add('Console.WriteLine($"Main: {register.LineCount} line(s) in the sale");', 'm.count');
+  add('');
+  add('public class PosException : Exception');
+  add('{');
+  add('    public PosException(string message) : base(message) { }');
+  add('    public PosException(string message, Exception inner) : base(message, inner) { }');
+  add('}');
+  add('');
+  add('public class ItemNotFoundException : PosException');
+  add('{');
+  add('    public int ItemId { get; }');
+  add('    public ItemNotFoundException(int itemId)');
+  add('        : base($"Item {itemId} is not in the catalog.") => ItemId = itemId;');
+  add('}');
+  add('');
+  add('public class ProductCatalog');
+  add('{');
+  add('    private readonly Dictionary<int, string> descriptions = new()');
+  add('    {');
+  add('        [1001] = "Instant noodles", [1002] = "Bathing soap", [1003] = "Biscuits",');
+  add('    };');
+  add('');
+  add('    public string GetProductDescription(int itemId)');
+  add('    {');
+  add('        if (!descriptions.TryGetValue(itemId, out string? description))', 'c.check');
+  add('            throw new ItemNotFoundException(itemId);', 'c.throw');
+  add('        return description;', 'c.return');
+  add('    }');
+  add('}');
+  add('');
+  add('public class Register');
+  add('{');
+  add('    private readonly ProductCatalog catalog;');
+  add('    private List<string> lines = new();');
+  add('    public Register(ProductCatalog catalog) => this.catalog = catalog;');
+  add('');
+  add('    public int LineCount => lines.Count;');
+  add('    public void MakeNewSale() => lines = new List<string>();');
+  add('');
+  add('    public void EnterItem(int itemId, int quantity)');
+  add('    {');
+  add('        Console.WriteLine($"Register: looking up {itemId}");', 'r.look');
+  const guarded = cfg.reg !== 'none' || cfg.fin, ind = guarded ? '            ' : '        ';
+  if (guarded) { add('        try'); add('        {'); }
+  add(ind + 'string description = catalog.GetProductDescription(itemId);', 'r.get');
+  add(ind + 'lines.Add($"{description} x {quantity}");', 'r.add');
+  if (guarded) add('        }');
+  if (cfg.reg === 'handle') {
+    add('        catch (ItemNotFoundException ex)', 'r.catchhead');
+    add('        {');
+    add('            Console.WriteLine($"Register: {ex.Message} (shown on screen)");', 'r.catch');
+    add('        }');
+  } else if (cfg.reg === 'rethrow') {
+    add('        catch (ItemNotFoundException ex)', 'r.catchhead');
+    add('        {');
+    add('            Console.WriteLine($"Register: logged \\"{ex.Message}\\"");', 'r.catch');
+    add('            throw;', 'r.throw');
+    add('        }');
+  }
+  if (cfg.fin) {
+    add('        finally');
+    add('        {');
+    add('            Console.WriteLine("Register: display refreshed");', 'r.fin');
+    add('        }');
+  }
+  add('    }');
+  add('}');
+  return L;
+}
+
+// ---- what the program does: a list of steps, each with the stack, the line and any output ----
+function simulate(cfg) {
+  const steps = [], out = [];
+  const M = 'Main (top-level code)', E = 'Register.EnterItem', G = 'ProductCatalog.GetProductDescription';
+  const step = (tag, stack, msg, kind = '', line = null, exc = null) => {
+    if (line !== null) out.push(line);
+    steps.push({ tag, stack: [...stack], msg, kind, out: out.length, exc });
+  };
+  let lines = 0;
+  steps.push({ tag: '', stack: [M], msg: 'Press <b>Step</b>. The register has started an empty sale.', kind: '', out: 0, exc: null });
+  const unhandled = (stack, id, exc) => {
+    step('crash', stack, '<b>No catch anywhere on the stack.</b> The .NET runtime prints the error and its stack trace to the console.', 'bad',
+      `!Unhandled exception. ItemNotFoundException: Item ${id} is not in the catalog.`, exc);
+    if (cfg.fin) step('r.fin', [M, E], 'In our test with .NET 10 the <code>finally</code> block still ran <i>after</i> the error message, just before the program stopped. C# does not promise this for an uncaught exception, so never rely on it.', 'warn', 'Register: display refreshed', exc);
+    step('end', [], `<b>Program stopped.</b> The remaining items were never scanned and the line count was never printed.`, 'bad');
+  };
+  for (const id of cfg.ids) {
+    const found = Object.hasOwn(CATALOG, id), exc = `ItemNotFoundException: Item ${id} is not in the catalog.`;
+    step('m.call', [M], `Main calls <code>register.EnterItem(${id}, 1)</code>. A new frame goes on the stack.`);
+    step('r.look', [M, E], `EnterItem starts and prints a line.`, '', `Register: looking up ${id}`);
+    step('r.get', [M, E], 'EnterItem calls <code>catalog.GetProductDescription(itemId)</code>.');
+    step('c.check', [M, E, G], `Is ${id} in the catalog? <b>${found ? 'Yes' : 'No'}</b>.`);
+    if (found) {
+      step('c.return', [M, E, G], `Returns "${CATALOG[id]}" normally.`, 'ok');
+      lines++;
+      step('r.add', [M, E], `Back in EnterItem: the line is added. The sale now has ${lines} line(s).`, 'ok');
+      if (cfg.fin) step('r.fin', [M, E], '<code>finally</code> runs on the normal path too.', '', 'Register: display refreshed');
+      step('m.added', [M], 'EnterItem returned normally, so Main prints its next line.', 'ok', `Main: item ${id} added`);
+      continue;
+    }
+    step('c.throw', [M, E, G], `<b>throw</b>: an <code>ItemNotFoundException</code> object is created. The rest of this method is skipped.`, 'bad', null, exc);
+    const handler = cfg.reg !== 'none' ? 'Register' : cfg.mainCatch ? 'Main' : null;
+    if (!handler) { unhandled([M, E, G], id, exc); return { steps, out, crashed: true }; }
+    step('r.add', [M, E], 'GetProductDescription ends at once. The exception arrives in EnterItem; <code>lines.Add</code> is skipped.', 'bad', null, exc);
+    if (cfg.reg === 'handle') {
+      step('r.catch', [M, E], 'EnterItem\'s <code>catch</code> matches and <b>handles</b> the exception. It is gone now.', 'warn', `Register: Item ${id} is not in the catalog. (shown on screen)`);
+      if (cfg.fin) step('r.fin', [M, E], '<code>finally</code> runs after the catch.', '', 'Register: display refreshed');
+      step('m.added', [M], `<b>Bug!</b> EnterItem returned normally, so Main believes the item was added and prints a false line. Swallowing the exception hid the failure from the caller.`, 'bad', `Main: item ${id} added`);
+      continue;
+    }
+    if (cfg.reg === 'rethrow') {
+      step('r.catch', [M, E], 'EnterItem\'s <code>catch</code> matches. It logs the message ...', 'warn', `Register: logged "Item ${id} is not in the catalog."`, exc);
+      step('r.throw', [M, E], '... and <code>throw;</code> sends the <i>same</i> exception on, with its original stack trace.', 'bad', null, exc);
+      if (!cfg.mainCatch) { unhandled([M, E], id, exc); return { steps, out, crashed: true }; }
+    }
+    if (cfg.fin) step('r.fin', [M, E], 'The exception is leaving EnterItem, so its <code>finally</code> runs on the way out.', 'warn', 'Register: display refreshed', exc);
+    step('m.catchhead', [M], 'EnterItem has ended. The exception reaches Main, whose <code>catch</code> matches. <code>Main: item … added</code> is skipped.', 'warn', null, exc);
+    step('m.catch', [M], 'Main handles it and the loop carries on with the next item.', 'ok', `Main: Item ${id} is not in the catalog. Please scan again.`);
+  }
+  step('m.count', [M], `All items done. The sale has ${lines} line(s).`, 'ok', `Main: ${lines} line(s) in the sale`);
+  step('end', [], 'Program finished normally.', 'ok');
+  return { steps, out, crashed: false };
+}
+
+// ---- page state ----
+let cfg, code, sim, at = 0;
+
+function parseIds(text) {
+  const parts = String(text).split(',').map(s => s.trim()).filter(Boolean);
+  if (!parts.length) return 'Type at least one item ID, for example 1001, 9999.';
+  if (parts.length > 8) return 'Use at most 8 item IDs.';
+  for (const p of parts) if (!/^\d{1,6}$/.test(p)) return `"${p.slice(0, 12)}" is not a whole number from 0 to 999999.`;
+  return parts.map(Number);
+}
+
+function readCfg() {
+  const ids = parseIds($('ids').value);
+  if (typeof ids === 'string') return ids;
+  return { ids, reg: $('reg').value, fin: $('fin').checked, mainCatch: $('mainCatch').checked };
+}
+
+function apply() {
+  const c = readCfg();
+  if (typeof c === 'string') { setMsg(`<b>Not applied:</b> ${esc(c)} The previous scenario is unchanged.`, 'bad'); return false; }
+  cfg = c; code = program(cfg); sim = simulate(cfg); at = 0; render(); return true;
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+function setMsg(html, kind = '') { $('msg').className = 'msg ' + kind; $('msg').innerHTML = html; }
+
+function render() {
+  const s = sim.steps[at];
+  setMsg(s.msg, s.kind);
+  // stack
+  $('stack').innerHTML = '';
+  s.stack.forEach((f, i) => {
+    const d = document.createElement('div');
+    d.className = 'frame' + (i === s.stack.length - 1 ? ' top' : '') + (s.exc && i === s.stack.length - 1 ? ' hasexc' : '');
+    const name = document.createElement('span'); name.textContent = f; d.append(name);
+    if (s.exc && i === s.stack.length - 1) { const b = document.createElement('span'); b.className = 'exc'; b.textContent = '⚡ exception in flight'; d.append(b); }
+    else if (i === s.stack.length - 1) { const n = document.createElement('span'); n.className = 'note'; n.textContent = 'running'; d.append(n); }
+    $('stack').append(d);
+  });
+  if (!s.stack.length) { const d = document.createElement('div'); d.className = 'frame'; d.textContent = '(empty: the program has ended)'; $('stack').append(d); }
+  // console
+  $('console').innerHTML = '';
+  sim.out.slice(0, s.out).forEach((line, i) => {
+    const d = document.createElement('div');
+    const err = line.startsWith('!');
+    d.textContent = err ? line.slice(1) : line;
+    d.className = (err ? 'err ' : '') + (i === s.out - 1 && at > 0 && sim.steps[at - 1].out < s.out ? 'new' : '');
+    $('console').append(d);
+  });
+  if (!s.out) $('console').textContent = '(nothing printed yet)';
+  // code
+  const pre = $('code'); pre.innerHTML = '';
+  let onEl = null;
+  code.forEach(l => {
+    const d = document.createElement('div'); d.textContent = l.text || ' ';
+    if (l.tag && l.tag === s.tag) { d.className = 'on'; onEl = d; }
+    pre.append(d);
+  });
+  pre.scrollTop = onEl ? Math.max(0, onEl.offsetTop - pre.offsetTop - pre.clientHeight / 3) : 0;
+  $('count').textContent = `Step ${at} of ${sim.steps.length - 1}`;
+  $('bStep').disabled = $('bRun').disabled = at >= sim.steps.length - 1;
+  $('bBack').disabled = at === 0;
+}
+
+$('bApply').onclick = apply;
+$('ids').addEventListener('keydown', e => { if (e.key === 'Enter') apply(); });
+['reg', 'fin', 'mainCatch'].forEach(id => $(id).addEventListener('change', apply));
+$('bStep').onclick = () => { if (at < sim.steps.length - 1) { at++; render(); } };
+$('bBack').onclick = () => { if (at > 0) { at--; render(); } };
+$('bRun').onclick = () => { at = sim.steps.length - 1; render(); };
+apply();
+
+// console text exactly as `dotnet run` prints it (stack-trace lines of a crash not shown)
+const consoleText = s => s.out.map(l => l.replace(/^!/, '')).join('\n');
+window.exceptionPage = { program: c => program(c).map(l => l.text).join('\n'), output: c => consoleText(simulate(c)), simulate };
+
+// Run by the skill's interactive.py check. Expected text below is real `dotnet run` output (.NET 10).
+window.selfTest = async () => {
+  const same = (got, want, what) => { if (got !== want) throw new Error(`${what}:\n${got}\n--- want ---\n${want}`); };
+  const saved = { ids: $('ids').value, reg: $('reg').value, fin: $('fin').checked, mainCatch: $('mainCatch').checked };
+  const set = (ids, reg, fin, mainCatch) => { $('ids').value = ids; $('reg').value = reg; $('fin').checked = fin; $('mainCatch').checked = mainCatch; return apply(); };
+  const shown = () => [...$('console').children].map(d => d.textContent).join('\n');
+
+  // the callout's first task: Program 5.8 exactly
+  set('1001, 9999, 1003', 'none', true, true);
+  $('bRun').click();
+  same(shown(), ['Register: looking up 1001', 'Register: display refreshed', 'Main: item 1001 added',
+    'Register: looking up 9999', 'Register: display refreshed', 'Main: Item 9999 is not in the catalog. Please scan again.',
+    'Register: looking up 1003', 'Register: display refreshed', 'Main: item 1003 added', 'Main: 2 line(s) in the sale'].join('\n'), 'Program 5.8');
+  // the callout's second task: Register swallows the exception
+  set('1001, 9999, 1003', 'handle', true, true);
+  $('bRun').click();
+  same(shown().split('\n').slice(3, 7).join('\n'), ['Register: looking up 9999', 'Register: Item 9999 is not in the catalog. (shown on screen)',
+    'Register: display refreshed', 'Main: item 9999 added'].join('\n'), 'handle in Register');
+  same(shown().split('\n').pop(), 'Main: 2 line(s) in the sale', 'line count after swallowing');
+  // uncaught: the error is printed, then finally, then the program stops
+  set('1001, 9999, 1003', 'none', true, false);
+  $('bRun').click();
+  same(shown(), ['Register: looking up 1001', 'Register: display refreshed', 'Main: item 1001 added', 'Register: looking up 9999',
+    'Unhandled exception. ItemNotFoundException: Item 9999 is not in the catalog.', 'Register: display refreshed'].join('\n'), 'unhandled');
+  // log and rethrow, caught in Main, no finally
+  set('9999', 'rethrow', false, true);
+  $('bRun').click();
+  same(shown(), ['Register: looking up 9999', 'Register: logged "Item 9999 is not in the catalog."',
+    'Main: Item 9999 is not in the catalog. Please scan again.', 'Main: 0 line(s) in the sale'].join('\n'), 'rethrow');
+  // stepping forwards and back lands on the same state
+  set('1002', 'none', false, true);
+  $('bStep').click(); $('bStep').click(); $('bBack').click();
+  same($('count').textContent, `Step 1 of ${sim.steps.length - 1}`, 'step back');
+  same($('stack').children.length, 1, 'stack depth after one step');
+  $('bStep').click(); same($('stack').children.length, 2, 'stack depth inside EnterItem');
+  // bad input is refused and the old scenario stays
+  const before = sim;
+  same(set('1001, <b>x', 'none', true, true), false, 'bad input refused');
+  same(sim, before, 'old scenario kept after bad input');
+  same($('msg').textContent.includes('"<b>x" is not a whole number'), true, 'bad input message shown as text');
+  same(set('', 'none', true, true), false, 'empty input refused');
+  set(saved.ids, saved.reg, saved.fin, saved.mainCatch);
+};
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UP iterations of the Sagarmatha Mart POS</title>
+<meta name="description" content="Step through the seven timeboxed iterations of the Sagarmatha Mart POS plan in the four UP phases. Change the iteration length and see the milestone weeks move, what works after each iteration, which risks are gone, and how the mix of disciplines shifts. Compare with a waterfall plan.">
+<meta name="topic" content="2.5">
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dddbd5;
+  --accent: #2f6fdb; --accent-soft: #e3ecfb; --ok: #1f8a4c; --ok-soft: #e1f3e8;
+  --bad: #c8372d; --bad-soft: #fbe4e2; --warn: #96610f; --warn-soft: #fbf0dc;
+  --code-bg: #f1f0ec; --on-accent: #fff;
+  --p0: #d9e6fb; --p1: #dcf0e2; --p2: #fbecd2; --p3: #eadcf5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416; --panel: #1e1e21; --ink: #ececee; --muted: #9a9aa2; --line: #333338;
+    --accent: #6ea0ff; --accent-soft: #1f2c45; --ok: #4cc584; --ok-soft: #18321f;
+    --bad: #ff6b60; --bad-soft: #3a1d1b; --warn: #e3a94a; --warn-soft: #3a2d15;
+    --code-bg: #18181b; --on-accent: #10131a;
+    --p0: #1f2c45; --p1: #18321f; --p2: #3a2d15; --p3: #2e2140;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+header { padding: 20px 16px 4px; max-width: 1100px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 2px; }
+header p { margin: 0; color: var(--muted); }
+main { max-width: 1100px; margin: 0 auto; padding: 12px 16px 32px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { main { grid-template-columns: 280px minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+input[type=number] { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+button { font: inherit; font-weight: 600; padding: 9px 10px; border-radius: 8px; cursor: pointer; width: 100%;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); margin-bottom: 8px; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.row { display: flex; gap: 8px; } .row > * { flex: 1; min-width: 0; }
+.toggle { display: flex; gap: 8px; align-items: center; font-size: 14px; margin: 6px 0 10px; }
+.toggle input { width: 18px; height: 18px; }
+.hint { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+.msg { min-height: 44px; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; background: var(--accent-soft); }
+.msg.ok { background: var(--ok-soft); } .msg.bad { background: var(--bad-soft); } .msg.warn { background: var(--warn-soft); }
+.bar { display: flex; width: 100%; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 4px; }
+.bar button { margin: 0; border: 0; border-right: 1px solid var(--line); border-radius: 0; padding: 8px 0; font-size: 12px; min-width: 0; width: auto; }
+.bar button:last-child { border-right: 0; }
+.bar button.cur { outline: 3px solid var(--accent); outline-offset: -3px; }
+.ph0 { background: var(--p0) !important; } .ph1 { background: var(--p1) !important; } .ph2 { background: var(--p2) !important; } .ph3 { background: var(--p3) !important; }
+.wf { display: flex; width: 100%; border: 1px dashed var(--line); border-radius: 8px; overflow: hidden; font-size: 12px; }
+.wf div { padding: 8px 0; text-align: center; border-right: 1px dashed var(--line); min-width: 0; }
+.wf div:last-child { border-right: 0; }
+.scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+.grid2 { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .grid2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg); min-width: 0; }
+.card h3 { margin: 0 0 6px; font-size: 14px; }
+.card ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.big { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+.mile { display: inline-block; padding: 2px 8px; border-radius: 10px; background: var(--ok-soft); color: var(--ok); font-weight: 600; font-size: 13px; }
+.disc { display: grid; grid-template-columns: 150px minmax(0, 1fr) 70px; gap: 4px 8px; align-items: center; font-size: 13px; }
+.meter { height: 10px; border-radius: 5px; background: var(--code-bg); overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--accent); }
+.done { color: var(--muted); text-decoration: line-through; }
+@media (max-width: 420px) { .disc { grid-template-columns: 110px minmax(0, 1fr) 62px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>UP iterations of the Sagarmatha Mart POS</h1>
+  <p>The plan from the worked example in topic 2.5: one week of inception, then six timeboxed iterations. Step through them and watch the system grow.</p>
+</header>
+<main>
+  <section class="panel" aria-label="Controls">
+    <h2>Plan</h2>
+    <label for="len">Iteration length (weeks)</label>
+    <input id="len" type="number" min="2" max="6" step="1" value="3">
+    <button id="bApply" style="margin-top:8px">Apply length</button>
+    <p class="hint">Inception stays 1 week. Elaboration 2, construction 3, transition 1 iteration.</p>
+    <div class="row"><button id="bPrev">← Previous</button><button id="bNext" class="primary">Next →</button></div>
+    <button id="bReset">Reset</button>
+    <label class="toggle"><input id="wf" type="checkbox"> Compare with waterfall</label>
+    <h2 style="margin-top:12px">Milestones</h2>
+    <ul id="miles" style="margin:0;padding-left:18px;font-size:14px"></ul>
+  </section>
+
+  <section class="panel" aria-label="Iteration">
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    <div class="bar" id="bar" role="group" aria-label="Iterations: choose one"></div>
+    <div class="scale"><span>week 1</span><span id="lastWeek"></span></div>
+    <div id="wfBox" hidden>
+      <div class="wf" id="wfBar" aria-label="Waterfall plan of the same length"></div>
+      <p class="hint" id="wfNote" style="margin-top:4px"></p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <p class="big" id="itName"></p>
+        <p style="margin:0 0 6px" id="itWeeks"></p>
+        <p style="margin:0 0 6px" id="itGoal"></p>
+        <p style="margin:0" id="itMile"></p>
+      </div>
+      <div class="card"><h3>Working after this iteration</h3><ul id="working"></ul></div>
+      <div class="card"><h3>Risk list</h3><ul id="risks"></ul></div>
+      <div class="card"><h3>Mix of disciplines in this phase</h3><div class="disc" id="disc"></div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+{ // block scope: keeps names out of window
+const PHASES = ['Inception', 'Elaboration', 'Construction', 'Transition'];
+const MILESTONE = ['Lifecycle Objectives', 'Lifecycle Architecture', 'Initial Operational Capability', 'Product Release'];
+const ITS = [
+  { id: 'I1', ph: 0, goal: 'Vision, use case names, top risks, rough estimate. Decide: go or stop.', adds: [] , retires: [] },
+  { id: 'E1', ph: 1, goal: 'Process Sale, cash only, end to end with database and receipt printer.', adds: ['Process Sale (cash)'], retires: ['R1', 'R3'] },
+  { id: 'E2', ph: 1, goal: 'Card and wallet payment against the real test API.', adds: ['Card payment', 'Wallet payment'], retires: ['R2'] },
+  { id: 'C1', ph: 2, goal: 'Handle Returns.', adds: ['Handle Returns'], retires: [] },
+  { id: 'C2', ph: 2, goal: 'Manage Inventory.', adds: ['Manage Inventory'], retires: [] },
+  { id: 'C3', ph: 2, goal: 'Loyalty discount and reports.', adds: ['Loyalty discount', 'Reports'], retires: [] },
+  { id: 'T1', ph: 3, goal: 'Pilot at counter 1, train cashiers, convert stock data, fix defects.', adds: ['Live on all counters'], retires: ['R4'] },
+];
+const RISKS = { R1: 'Architecture: will screens, database and printer work together?', R2: 'Wallet company API: will it work as we expect?',
+  R3: 'Cashiers find the screen too slow at rush hour', R4: 'Converting old stock records' };
+// effort level per discipline per phase: 0 none .. 4 high (same as the table in topic 2.5)
+const DISC = [['Business Modeling', [4, 3, 2, 1]], ['Requirements', [4, 4, 2, 1]], ['Analysis and Design', [2, 4, 3, 2]],
+  ['Implementation', [1, 3, 4, 2]], ['Test', [1, 3, 4, 3]], ['Deployment', [0, 1, 2, 4]]];
+const LEVEL = ['None', 'Very low', 'Low', 'Medium', 'High'];
+const $ = id => document.getElementById(id);
+let L = 3, cur = 0;
+
+// weeks of iteration i: inception is week 1; iteration k >= 1 covers weeks 1+(k-1)L+1 .. 1+kL
+const weeks = i => i === 0 ? [1, 1] : [2 + (i - 1) * L, 1 + i * L];
+const total = () => weeks(ITS.length - 1)[1];
+const lastOfPhase = i => i === ITS.length - 1 || ITS[i + 1].ph !== ITS[i].ph;
+const milestoneWeek = ph => weeks(ITS.map((it, i) => it.ph === ph ? i : -1).filter(i => i >= 0).pop())[1];
+const fmtWeeks = ([a, b]) => a === b ? `week ${a}` : `weeks ${a}–${b}`;
+
+function setMsg(text, kind = '') { $('msg').className = 'msg ' + kind; $('msg').textContent = text; }
+function li(text, cls) { const e = document.createElement('li'); e.textContent = text; if (cls) e.className = cls; return e; }
+
+function render() {
+  const it = ITS[cur], w = weeks(cur), T = total();
+  // timeline: each iteration's width is proportional to its weeks
+  const bar = $('bar'); bar.textContent = '';
+  ITS.forEach((x, i) => {
+    const [a, b] = weeks(i), btn = document.createElement('button');
+    btn.textContent = x.id; btn.className = `ph${x.ph}` + (i === cur ? ' cur' : '');
+    btn.style.flex = `${b - a + 1} 1 0`;
+    btn.setAttribute('aria-label', `${x.id}, ${PHASES[x.ph]}, ${fmtWeeks([a, b])}`);
+    btn.setAttribute('aria-current', i === cur ? 'step' : 'false');
+    btn.onclick = () => go(i);
+    bar.append(btn);
+  });
+  $('lastWeek').textContent = `week ${T}`;
+  $('itName').textContent = `${it.id} · ${PHASES[it.ph]}`;
+  $('itWeeks').textContent = `${fmtWeeks(w)} (${w[1] - w[0] + 1} week${w[1] > w[0] ? 's' : ''})`;
+  $('itGoal').textContent = `Goal: ${it.goal}`;
+  const mile = $('itMile'); mile.textContent = '';
+  if (lastOfPhase(cur)) { const s = document.createElement('span'); s.className = 'mile'; s.textContent = `Milestone at end of week ${w[1]}: ${MILESTONE[it.ph]}`; mile.append(s); }
+  else mile.textContent = `No milestone: ${PHASES[it.ph].toLowerCase()} continues in ${ITS[cur + 1].id}.`;
+  const wk = $('working'); wk.textContent = '';
+  const feats = ITS.slice(0, cur + 1).flatMap(x => x.adds);
+  if (!feats.length) wk.append(li('Nothing runs yet: inception produces a vision and a decision, not a system.'));
+  feats.forEach(f => wk.append(li(f + (ITS[cur].adds.includes(f) ? ' (new)' : ''))));
+  const gone = new Set(ITS.slice(0, cur + 1).flatMap(x => x.retires));
+  const rk = $('risks'); rk.textContent = '';
+  Object.entries(RISKS).forEach(([k, t]) => rk.append(li(`${k}: ${t}${gone.has(k) ? ' (retired)' : ' (open)'}`, gone.has(k) ? 'done' : '')));
+  const d = $('disc'); d.textContent = '';
+  DISC.forEach(([name, lv]) => {
+    const n = document.createElement('div'); n.textContent = name;
+    const m = document.createElement('div'); m.className = 'meter'; const s = document.createElement('span'); s.style.width = `${lv[it.ph] * 25}%`; m.append(s);
+    const t = document.createElement('div'); t.textContent = LEVEL[lv[it.ph]];
+    d.append(n, m, t);
+  });
+  const ml = $('miles'); ml.textContent = '';
+  PHASES.forEach((p, k) => ml.append(li(`${MILESTONE[k]}: end of week ${milestoneWeek(k)}`)));
+  // waterfall comparison: same total length, working software only at the end
+  $('wfBox').hidden = !$('wf').checked;
+  const wb = $('wfBar'); wb.textContent = '';
+  [['Requirements', 'ph0'], ['Design', 'ph1'], ['Code', 'ph2'], ['Test', 'ph3']].forEach(([t, c]) => {
+    const e = document.createElement('div'); e.textContent = t; e.className = c; e.style.flex = '1 1 0'; wb.append(e); });
+  $('wfNote').textContent = `Waterfall of the same length (stage widths only illustrative): the first working sale appears at the end, week ${T}. In the UP plan it works at the end of E1, week ${weeks(1)[1]}.`;
+  $('bPrev').disabled = cur === 0; $('bNext').disabled = cur === ITS.length - 1;
+}
+
+function go(i) { cur = Math.max(0, Math.min(ITS.length - 1, i)); setMsg(`${ITS[cur].id}: ${PHASES[ITS[cur].ph]}, ${fmtWeeks(weeks(cur))}.`); render(); }
+function applyLength(raw) {
+  const v = Number(raw);
+  if (String(raw).trim() === '' || !Number.isInteger(v) || v < 2 || v > 6) {
+    setMsg('Choose a whole number of weeks from 2 to 6: Larman recommends iterations of about two to six weeks. The plan was not changed.', 'bad');
+    $('len').value = L; return false;
+  }
+  L = v; go(cur); setMsg(`Iterations are now ${L} weeks. Release at the end of week ${total()}.`, 'ok'); return true;
+}
+function reset() { L = 3; $('len').value = 3; $('wf').checked = false; go(0); setMsg('Inception: one week. Press Next to step through the plan.'); }
+
+$('bApply').onclick = () => applyLength($('len').value);
+$('len').addEventListener('keydown', e => { if (e.key === 'Enter') applyLength($('len').value); });
+$('bPrev').onclick = () => go(cur - 1);
+$('bNext').onclick = () => go(cur + 1);
+$('bReset').onclick = reset;
+$('wf').onchange = render;
+reset();
+
+// Run by the skill's interactive.py check: drives the real page code and throws on a wrong result.
+window.selfTest = async () => {
+  const same = (got, want, what) => { if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${what}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`); };
+  reset();
+  // worked example in the notes: 3-week iterations
+  same([1, 2, 3].map(milestoneWeek), [7, 16, 19], '3-week milestones');
+  same(milestoneWeek(0), 1, 'inception week');
+  same(weeks(1), [2, 4], 'E1 weeks'); same(weeks(2), [5, 7], 'E2 weeks');
+  same($('miles').textContent.includes('Lifecycle Architecture: end of week 7'), true, 'milestone list');
+  // the callout's task: 2-week iterations
+  $('len').value = '2'; same(applyLength($('len').value), true, 'apply 2');
+  same(milestoneWeek(1), 5, 'LCA at week 5'); same(total(), 13, 'release at week 13');
+  go(2);
+  same([...$('working').children].map(e => e.textContent), ['Process Sale (cash)', 'Card payment (new)', 'Wallet payment (new)'], 'working after E2');
+  same($('itMile').textContent, 'Milestone at end of week 5: Lifecycle Architecture', 'E2 milestone text');
+  $('wf').checked = true; render();
+  same($('wfBox').hidden, false, 'waterfall shown');
+  same($('wfNote').textContent.includes('end, week 13') && $('wfNote').textContent.includes('E1, week 3'), true, 'first working sale');
+  // disciplines follow the phase
+  go(4); same($('disc').children[11].textContent, 'High', 'implementation high in construction');
+  go(0); same($('working').children.length, 1, 'nothing works after inception');
+  same($('disc').children[17].textContent, 'None', 'no deployment in inception');
+  go(6); same([...$('risks').children].every(e => e.classList.contains('done')), true, 'all risks retired by T1');
+  // failure cases: out of range, empty, fraction; plan unchanged
+  same(applyLength('7'), false, '7 refused'); same(applyLength(''), false, 'empty refused');
+  same(applyLength('2.5'), false, 'fraction refused'); same(applyLength('1'), false, '1 refused');
+  same(total(), 13, 'plan unchanged after bad input'); same($('len').value, '2', 'input restored');
+  same(applyLength('6'), true, 'apply 6'); same(total(), 37, '6-week release');
+  go(99); same(cur, 6, 'clamped high'); go(-3); same(cur, 0, 'clamped low');
+  reset();
+};
+}
+</script>
+</body>
+</html>

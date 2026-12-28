@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process Sale: objects at work</title>
+<meta name="description" content="Run the Sagarmatha Mart Process Sale scenario as messages between Register, ProductCatalog, Sale and Payment objects. Turn encapsulation off to see a sale's rules break, and watch polymorphism pick which Authorize() runs.">
+<meta name="topic" content="1.2">
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dddbd5;
+  --accent: #2f6fdb; --accent-soft: #e3ecfb; --ok: #1f8a4c; --ok-soft: #e1f3e8;
+  --bad: #c8372d; --bad-soft: #fbe4e2; --warn: #96610f; --warn-soft: #fbf0dc;
+  --code-bg: #f1f0ec; --hl: #fff3b0; --on-accent: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416; --panel: #1e1e21; --ink: #ececee; --muted: #9a9aa2; --line: #333338;
+    --accent: #6ea0ff; --accent-soft: #1f2c45; --ok: #4cc584; --ok-soft: #18321f;
+    --bad: #ff6b60; --bad-soft: #3a1d1b; --warn: #e3a94a; --warn-soft: #3a2d15;
+    --code-bg: #18181b; --hl: #4a4220; --on-accent: #10131a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+header { padding: 20px 16px 4px; max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 2px; }
+header p { margin: 0; color: var(--muted); }
+main { max-width: 1180px; margin: 0 auto; padding: 12px 16px 32px;
+  display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { main { grid-template-columns: 300px minmax(0, 1fr) 360px; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+input[type=number], select {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--ink); font: inherit; }
+.row { display: flex; gap: 8px; margin-bottom: 10px; }
+.row > * { flex: 1; min-width: 0; }
+button { font: inherit; font-weight: 600; padding: 9px 10px; border-radius: 8px; cursor: pointer; width: 100%;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); margin-bottom: 8px; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.hint { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+code, .mono { font-family: ui-monospace, monospace; font-size: 13px; }
+.toggle { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink); margin-bottom: 10px; }
+.toggle input { width: 18px; height: 18px; }
+
+.msg { min-height: 48px; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px;
+  background: var(--accent-soft); font-size: 14px; }
+.msg.ok { background: var(--ok-soft); }
+.msg.bad { background: var(--bad-soft); }
+.msg.warn { background: var(--warn-soft); }
+
+/* object cards */
+.objs { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.obj { border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--bg);
+  transition: border-color .25s, box-shadow .25s; min-width: 0; }
+.obj.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.obj.broken { border-color: var(--bad); }
+.obj h3 { margin: 0 0 6px; font: 600 14px ui-monospace, monospace; text-decoration: underline; }
+.obj dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; font: 13px ui-monospace, monospace; }
+.obj dt { color: var(--muted); }
+.obj dd { margin: 0; }
+.lines { list-style: none; margin: 4px 0 0; padding: 0; }
+.lines li { border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; margin-top: 4px; font: 12px ui-monospace, monospace; }
+.lines li.bad { border-color: var(--bad); background: var(--bad-soft); }
+.tag { display: inline-block; font: 600 11px system-ui, sans-serif; padding: 1px 6px; border-radius: 10px; margin-left: 4px; }
+.tag.priv { background: var(--ok-soft); color: var(--ok); }
+.tag.pub { background: var(--bad-soft); color: var(--bad); }
+.rules { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--bad); }
+.empty { color: var(--muted); font-size: 13px; }
+
+pre { background: var(--code-bg); border-radius: 8px; padding: 8px 0; margin: 0; overflow-x: auto;
+  font: 12.5px/1.6 ui-monospace, monospace; }
+pre div { padding: 0 12px; white-space: pre; }
+pre div.on { background: var(--hl); }
+#console { padding: 8px 12px; white-space: pre; min-height: 40px; }
+.log { max-height: 220px; overflow-y: auto; font: 12.5px ui-monospace, monospace; margin: 0; padding: 0; list-style: none; }
+.log li { padding: 3px 0; border-bottom: 1px solid var(--line); }
+.log .e { color: var(--bad); }
+.cx { font-size: 13px; color: var(--muted); margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Process Sale: objects at work</h1>
+  <p>The Sagarmatha Mart register from Programs 1.3, 1.4 and 1.6. Every button sends a message to an object. Watch which object answers, which C# line runs, and what the program prints.</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="Controls">
+    <h2>Cashier</h2>
+    <button id="bNew" class="primary">register.MakeNewSale()</button>
+    <div class="row">
+      <div><label for="itemId">Item ID</label><input id="itemId" type="number" value="1001"></div>
+      <div><label for="qty">Quantity</label><input id="qty" type="number" value="1"></div>
+    </div>
+    <button id="bEnter">register.EnterItem(itemID, quantity)</button>
+    <p class="hint">Catalog: 1001 noodles 25 · 1002 soap 60 · 1003 biscuits 45 · 1004 oil 290 · 1005 toothpaste 150 (NPR)</p>
+    <button id="bEnd">register.EndSale()</button>
+
+    <hr>
+    <h2>Payment</h2>
+    <div class="row">
+      <div><label for="payKind">Kind of payment</label>
+        <select id="payKind"><option value="cash">Cash</option><option value="card">Card</option><option value="wallet">Wallet</option></select></div>
+      <div><label for="tender">Cash tendered</label><input id="tender" type="number" value="500" min="0" step="0.01"></div>
+    </div>
+    <button id="bPay">payment.Authorize()</button>
+
+    <hr>
+    <h2>Encapsulation</h2>
+    <label class="toggle"><input id="encap" type="checkbox" checked> <span><code>lineItems</code> is <b id="encapWord">private</b></span></label>
+    <p class="hint">Another class replaces a line item directly, without going through <code>Sale</code> (same product, new quantity):</p>
+    <div class="row">
+      <div><label for="lineNo">Line number</label><input id="lineNo" type="number" value="1" min="1"></div>
+      <div><label for="newQty">New quantity</label><input id="newQty" type="number" value="-4"></div>
+    </div>
+    <button id="bDirect"><span class="mono">sale.lineItems[n - 1] = new SalesLineItem(product, q)</span></button>
+
+    <hr>
+    <label for="speed">Speed</label>
+    <select id="speed"><option value="700">Slow</option><option value="350" selected>Normal</option><option value="80">Fast</option></select>
+    <button id="bReset" style="margin-top:10px">Reset everything</button>
+  </section>
+
+  <section class="panel" aria-label="Objects">
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    <div class="objs">
+      <div class="obj" id="oRegister"><h3>register : Register</h3><dl><dt>currentSale</dt><dd id="rSale"></dd></dl></div>
+      <div class="obj" id="oCatalog"><h3>catalog : ProductCatalog</h3><dl><dt>products</dt><dd>5 descriptions</dd><dt>last asked</dt><dd id="cLast">—</dd></dl></div>
+      <div class="obj" id="oSale"><h3>sale : Sale</h3><div id="saleBody" class="empty">No sale object yet.</div></div>
+      <div class="obj" id="oPay"><h3 id="payTitle">payment : Payment</h3><div id="payBody" class="empty">No payment object yet.</div></div>
+    </div>
+    <p class="cx">A bold outline marks the object that is working now. A red outline marks a sale whose rules are broken.</p>
+  </section>
+
+  <section class="panel" aria-label="Code, output and messages">
+    <h2>Code running</h2>
+    <pre id="code" aria-label="C# code"></pre>
+    <hr>
+    <h2>Console output</h2>
+    <pre id="console" aria-label="Console output"></pre>
+    <hr>
+    <h2>Messages sent</h2>
+    <ol class="log" id="log"></ol>
+  </section>
+</main>
+
+<script>
+{ // block scope: keeps names out of window
+const CATALOG = { 1001: ['Instant noodles', 2500], 1002: ['Bathing soap', 6000], 1003: ['Biscuits', 4500],
+  1004: ['Cooking oil 1 L', 29000], 1005: ['Toothpaste', 15000] };            // prices in paisa
+const CODE = {
+  newSale: ['public void MakeNewSale() => currentSale = new Sale();'],
+  enter: ['public void EnterItem(int itemID, int quantity)', '{',
+    '    ProductDescription desc = catalog.GetProductDescription(itemID);   // ask the catalog',
+    '    CurrentSale.MakeLineItem(desc, quantity);                          // tell the sale',
+    '    Console.WriteLine(...);', '}',
+    '// in Sale (checks from Program 1.3):',
+    'public void MakeLineItem(ProductDescription desc, int quantity)', '{',
+    '    if (IsComplete) throw new InvalidOperationException("the sale is already complete.");',
+    '    if (quantity <= 0) throw new ArgumentOutOfRangeException(nameof(quantity), "quantity must be at least 1.");',
+    '    lineItems.Add(new SalesLineItem(desc, quantity));', '}'],
+  end: ['public void EndSale()   // here it also calls sale.Complete()', '{',
+    '    Console.WriteLine(... CurrentSale.GetSubtotal() ...);', '    Console.WriteLine(... CurrentSale.GetVat() ...);',
+    '    Console.WriteLine(... CurrentSale.GetTotal() ...);', '}'],
+  cash: ['public class CashPayment : Payment', '{', '    public override string Authorize() => Amount >= saleTotal',
+    '        ? $"Cash: NPR {Amount:F2} received, change NPR {Amount - saleTotal:F2}"',
+    '        : $"Cash: NPR {Amount:F2} is less than NPR {saleTotal:F2}, refused";', '}'],
+  card: ['public class CardPayment : Payment', '{',
+    '    public override string Authorize() => $"Card: NPR {Amount:F2} sent to bank for card ending {lastFour}";', '}'],
+  wallet: ['public class WalletPayment : Payment', '{',
+    '    public override string Authorize() => $"Wallet: NPR {Amount:F2} payment request sent to {walletId}";', '}'],
+  direct: ['// code in some OTHER class (Quantity is read-only, so it swaps the line):',
+    'sale.lineItems[n - 1] = new SalesLineItem(product, q);   // no checks run'],
+  idle: ['// Press a button to send a message.'],
+};
+const $ = id => document.getElementById(id);
+let sale = null, payment = null, busy = false, quick = false, saleNo = 0;
+
+const sleep = ms => quick ? Promise.resolve() : new Promise(r => setTimeout(r, ms));
+const delay = () => +$('speed').value;
+// paisa (integer) -> "1234.50"; avoids floating-point money, like C# decimal
+const f2 = p => (p < 0 ? '-' : '') + Math.floor(Math.abs(p) / 100) + '.' + String(Math.abs(p) % 100).padStart(2, '0');
+// Math.Round(x, 2) on decimal uses banker's rounding: n is paisa * 100 here
+const roundEven = n => { const q = Math.floor(n / 100), r = n - q * 100; return r > 50 || (r === 50 && q % 2) ? q + 1 : q; };
+const subtotal = () => sale.lines.reduce((s, l) => s + l.price * l.qty, 0);
+const vat = () => roundEven(subtotal() * 13);
+const total = () => subtotal() + vat();
+const brokenRules = () => !sale ? [] : sale.lines.flatMap((l, i) => l.qty < 1 ? [`line ${i + 1}: quantity ${l.qty} is below 1`] : [])
+  .concat(sale.late ? ['a line was changed after the sale was complete'] : []);
+
+function showCode(name, line) {
+  const pre = $('code'); pre.textContent = '';
+  CODE[name].forEach((l, i) => { const d = document.createElement('div'); d.textContent = l; if (i === line) d.className = 'on'; pre.append(d); });
+}
+function setMsg(text, kind = '') { $('msg').className = 'msg ' + kind; $('msg').textContent = text; }
+function log(text, err) { const li = document.createElement('li'); li.textContent = text; if (err) li.className = 'e'; $('log').prepend(li); }
+function out(text) { $('console').textContent += ($('console').textContent ? '\n' : '') + text; }
+function active(id) { document.querySelectorAll('.obj').forEach(o => o.classList.toggle('active', o.id === id)); }
+
+function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+function render() {
+  $('rSale').textContent = sale ? `Sale #${sale.no}` : 'null';
+  const b = $('saleBody'); b.textContent = ''; b.className = sale ? '' : 'empty';
+  if (!sale) b.textContent = 'No sale object yet.';
+  else {
+    const dl = el('dl');
+    const priv = $('encap').checked;
+    const dt = el('dt', 'lineItems'), dd = el('dd', `${sale.lines.length} item(s)`);
+    dd.append(el('span', priv ? 'private' : 'public', 'tag ' + (priv ? 'priv' : 'pub')));
+    dl.append(dt, dd, el('dt', 'IsComplete'), el('dd', sale.complete ? 'true' : 'false'),
+      el('dt', 'GetSubtotal()'), el('dd', f2(subtotal())), el('dt', 'GetVat()'), el('dd', f2(vat())), el('dt', 'GetTotal()'), el('dd', f2(total())));
+    b.append(dl);
+    const ul = el('ul', null, 'lines');
+    sale.lines.forEach((l, i) => ul.append(el('li', `[${i + 1}] ${l.desc} × ${l.qty} = ${f2(l.price * l.qty)}`, l.qty < 1 ? 'bad' : '')));
+    b.append(ul);
+    const br = brokenRules();
+    if (br.length) { const r = el('ul', null, 'rules'); br.forEach(t => r.append(el('li', 'Rule broken: ' + t))); b.append(r); }
+  }
+  $('oSale').classList.toggle('broken', brokenRules().length > 0);
+  const p = $('payBody'); p.textContent = ''; p.className = payment ? '' : 'empty';
+  $('payTitle').textContent = 'payment : ' + (payment ? payment.cls : 'Payment');
+  if (!payment) p.textContent = 'No payment object yet.';
+  else { const dl = el('dl'); dl.append(el('dt', 'Amount'), el('dd', f2(payment.amount)), el('dt', 'result'), el('dd', payment.result)); p.append(dl); }
+  $('encapWord').textContent = $('encap').checked ? 'private' : 'public';
+}
+
+async function step(name, line, text, kind, obj) { showCode(name, line); if (obj) active(obj); if (text) setMsg(text, kind); await sleep(delay()); }
+function fail(text, logText) { setMsg(text, 'bad'); log(logText, true); active(null); return false; }
+
+async function makeNewSale() {
+  log('cashier → register: MakeNewSale()');
+  sale = { no: 1040 + ++saleNo, lines: [], complete: false, late: false }; payment = null;
+  render();
+  await step('newSale', 0, `The register creates a new Sale object (#${sale.no}) and remembers it as currentSale.`, 'ok', 'oSale');
+  log(`register → new Sale()   #${sale.no}`);
+  return true;
+}
+
+async function enterItem(idRaw, qtyRaw) {
+  const id = Math.trunc(Number(idRaw)), qty = Math.trunc(Number(qtyRaw));
+  if (!Number.isFinite(id) || !Number.isFinite(qty) || String(idRaw).trim() === '' || String(qtyRaw).trim() === '')
+    return fail('Type a whole number for both item ID and quantity.', 'EnterItem: missing input');
+  log(`cashier → register: EnterItem(${id}, ${qty})`);
+  await step('enter', 0, `register.EnterItem(${id}, ${qty}) is called.`, '', 'oRegister');
+  if (!sale) return fail('InvalidOperationException: no sale in progress. Press MakeNewSale() first.', 'EnterItem → InvalidOperationException');
+  await step('enter', 2, `The register does not know prices, so it asks the catalog: GetProductDescription(${id}).`, '', 'oCatalog');
+  log(`register → catalog: GetProductDescription(${id})`);
+  const p = CATALOG[id];
+  if (!p) { $('cLast').textContent = `${id} (not found)`;
+    return fail(`KeyNotFoundException: The given key '${id}' was not present in the dictionary.`, `catalog → KeyNotFoundException (${id})`); }
+  $('cLast').textContent = `${id} → ${p[0]}`;
+  log(`catalog → register: ${p[0]}, NPR ${f2(p[1])}`);
+  await step('enter', 3, `The register tells the sale: MakeLineItem(${p[0]}, ${qty}).`, '', 'oSale');
+  log(`register → sale: MakeLineItem(${p[0]}, ${qty})`);
+  await step('enter', 9, 'The sale checks its own rules first. Is it already complete?', '', 'oSale');
+  if (sale.complete) { showCode('enter', 9); return fail('InvalidOperationException: the sale is already complete.', 'sale → InvalidOperationException'); }
+  await step('enter', 10, `Is the quantity at least 1? ${qty} ≥ 1 is ${qty >= 1}.`, '', 'oSale');
+  if (qty <= 0) return fail("ArgumentOutOfRangeException: quantity must be at least 1. (Parameter 'quantity')", 'sale → ArgumentOutOfRangeException');
+  sale.lines.push({ id, desc: p[0], price: p[1], qty }); render();
+  await step('enter', 11, `The sale creates a SalesLineItem and adds it to its private list.`, 'ok', 'oSale');
+  log(`sale → new SalesLineItem(${p[0]}, ${qty})`);
+  showCode('enter', 4);
+  out(`${p[0].padEnd(16)}${String(qty).padStart(3)} x ${f2(p[1]).padStart(6)} = ${f2(p[1] * qty).padStart(7)}`);
+  active(null); return true;
+}
+
+async function endSale() {
+  log('cashier → register: EndSale()');
+  if (!sale) return fail('InvalidOperationException: no sale in progress.', 'EndSale → InvalidOperationException');
+  if (sale.complete) return fail('This sale has already ended.', 'EndSale → already ended');
+  await step('end', 2, 'The register asks the sale: GetSubtotal(). The sale adds its line subtotals.', '', 'oSale');
+  log('register → sale: GetSubtotal(), GetVat(), GetTotal()');
+  await step('end', 3, 'The register asks the sale: GetVat(), 13% of the subtotal.', '', 'oSale');
+  await step('end', 4, 'The register asks the sale: GetTotal().', '', 'oSale');
+  sale.complete = true; render();
+  out(`${'Subtotal'.padEnd(29)}${f2(subtotal()).padStart(8)}`);
+  out(`${'VAT 13%'.padEnd(29)}${f2(vat()).padStart(8)}`);
+  out(`${'Total'.padEnd(29)}${f2(total()).padStart(8)}`);
+  setMsg(`Sale ended. Total NPR ${f2(total())}. The sale is now complete, so it refuses new items.`, 'ok');
+  active(null); return true;
+}
+
+async function pay(kind, tenderRaw) {
+  if (!sale || !sale.complete) return fail('End the sale first: the total is not known until EndSale().', 'Authorize → sale not ended');
+  if (payment) return fail('This sale is already paid. Start a new sale.', 'Authorize → already paid');
+  const t = total();
+  let amount = t;
+  if (kind === 'cash') {
+    const v = Number(tenderRaw);
+    if (String(tenderRaw).trim() === '' || !Number.isFinite(v) || v < 0) return fail('Type the cash tendered as a number, for example 500.', 'CashPayment: bad amount');
+    amount = Math.round(v * 100);
+  }
+  const cls = { cash: 'CashPayment', card: 'CardPayment', wallet: 'WalletPayment' }[kind];
+  payment = { cls, amount, result: '…' }; render();
+  log(`register → new ${cls}(${f2(amount)})`);
+  await step(kind, 0, `The variable has type Payment, but the object is a ${cls}.`, '', 'oPay');
+  log(`register → payment: Authorize()   runs ${cls}.Authorize()`);
+  let res, ok = true;
+  if (kind === 'cash') {
+    ok = amount >= t;
+    await step('cash', 2, `Polymorphism: ${cls}.Authorize() runs. Is ${f2(amount)} ≥ ${f2(t)}? ${ok}.`, '', 'oPay');
+    showCode('cash', ok ? 3 : 4);
+    res = ok ? `Cash: NPR ${f2(amount)} received, change NPR ${f2(amount - t)}` : `Cash: NPR ${f2(amount)} is less than NPR ${f2(t)}, refused`;
+  } else if (kind === 'card') {
+    showCode('card', 2); res = `Card: NPR ${f2(amount)} sent to bank for card ending 4111`;
+  } else {
+    showCode('wallet', 2); res = `Wallet: NPR ${f2(amount)} payment request sent to 98XXXXXX21`;
+  }
+  payment.result = ok ? 'authorized' : 'refused'; render(); out(res);
+  setMsg(`${cls}.Authorize() ran, chosen by the object's real class. It returned: ${res}`, ok ? 'ok' : 'bad');
+  log(`payment → register: "${res}"`, !ok);
+  if (!ok) payment = null;
+  render(); active(null); return ok;
+}
+
+async function direct(nRaw, qRaw) {
+  const n = Math.trunc(Number(nRaw)), q = Math.trunc(Number(qRaw));
+  showCode('direct', 1);
+  if (String(nRaw).trim() === '' || String(qRaw).trim() === '' || !Number.isFinite(n) || !Number.isFinite(q))
+    return fail('Type a whole number for both line number and quantity.', 'direct: missing input');
+  if ($('encap').checked)
+    return fail("Compile error CS0122: 'Sale.lineItems' is inaccessible due to its protection level. The program does not even build: encapsulation protects the sale.", 'direct access → CS0122 (does not compile)');
+  if (!sale) return fail('NullReferenceException: there is no sale object.', 'direct access → NullReferenceException');
+  if (n < 1 || n > sale.lines.length) return fail(`ArgumentOutOfRangeException: the sale has no line ${n}.`, 'direct access → ArgumentOutOfRangeException');
+  active('oSale');
+  sale.lines[n - 1] = { ...sale.lines[n - 1], qty: q };   // a new line item replaces the old one
+  if (sale.complete) sale.late = true;
+  render();
+  const br = brokenRules();
+  log(`other code → sale.lineItems[${n - 1}] = new SalesLineItem(${sale.lines[n - 1].desc}, ${q})   (no checks)`, br.length > 0);
+  setMsg(br.length ? `The change went straight in, with no checks. Total is now NPR ${f2(total())}. ${br.map(r => 'Rule broken: ' + r + '.').join(' ')}`
+    : `The change went straight in, with no checks. Total is now NPR ${f2(total())}. Nothing broke this time, but nothing checked either.`, br.length ? 'bad' : 'warn');
+  await sleep(delay()); active(null); return true;
+}
+
+function reset() {
+  sale = null; payment = null; saleNo = 0;
+  $('log').textContent = ''; $('console').textContent = ''; $('cLast').textContent = '—';
+  showCode('idle', -1); active(null); render();
+  setMsg('A register and a catalog exist. Press MakeNewSale() to create a Sale object.');
+}
+
+async function run(fn) {
+  if (busy) return; busy = true;
+  const focused = document.activeElement;
+  document.querySelectorAll('button, input, select').forEach(b => b.disabled = true);
+  try { await fn(); } finally {
+    busy = false; document.querySelectorAll('button, input, select').forEach(b => b.disabled = false);
+    $('tender').disabled = $('payKind').value !== 'cash';
+    if (document.activeElement === document.body && focused) focused.focus();
+  }
+}
+
+$('bNew').onclick = () => run(makeNewSale);
+$('bEnter').onclick = () => run(() => enterItem($('itemId').value, $('qty').value));
+['itemId', 'qty'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('bEnter').click(); }));
+$('bEnd').onclick = () => run(endSale);
+$('bPay').onclick = () => run(() => pay($('payKind').value, $('tender').value));
+$('payKind').onchange = () => { $('tender').disabled = $('payKind').value !== 'cash'; };
+$('bDirect').onclick = () => run(() => direct($('lineNo').value, $('newQty').value));
+$('encap').onchange = () => { render(); setMsg($('encap').checked
+  ? 'lineItems is private again: only Sale\'s own methods can change it.'
+  : 'lineItems is now public: any code can change it directly, and Sale\'s checks are skipped.', $('encap').checked ? 'ok' : 'warn'); };
+$('bReset').onclick = () => { if (!busy) { $('encap').checked = true; reset(); } };
+reset();
+
+// Run by the skill's interactive.py check; throws if the page disagrees with the C# programs.
+window.selfTest = async () => {
+  const same = (got, want, what) => { if (got !== want) throw new Error(`${what}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`); };
+  quick = true; $('encap').checked = true; reset();
+  // the callout's task; expected text is Program 1.6's real dotnet output
+  await makeNewSale(); await enterItem(1001, 4); await enterItem(1002, 3); await enterItem(1003, 2); await endSale();
+  same(await pay('cash', '500'), true, 'cash 500');
+  same($('console').textContent, [
+    'Instant noodles   4 x  25.00 =  100.00', 'Bathing soap      3 x  60.00 =  180.00', 'Biscuits          2 x  45.00 =   90.00',
+    'Subtotal                       370.00', 'VAT 13%                         48.10', 'Total                          418.10',
+    'Cash: NPR 500.00 received, change NPR 81.90'].join('\n'), 'Process Sale output');
+  // failure cases
+  reset();
+  same(await enterItem(1001, 1), false, 'enter with no sale');
+  await makeNewSale();
+  same(await enterItem(1009, 1), false, 'unknown id'); same($('msg').textContent.includes("'1009' was not present"), true, 'not-found message');
+  same(await enterItem(1003, -2), false, 'negative qty'); same($('msg').textContent.includes('at least 1'), true, 'qty message');
+  same(await enterItem(1003, ''), false, 'empty qty');
+  same(await pay('cash', '500'), false, 'pay before end');
+  await enterItem(1005, 2); await endSale();
+  same(await enterItem(1001, 1), false, 'enter after end');
+  same(await pay('cash', '300'), false, 'cash 300 < 339'); same($('console').textContent.endsWith('Cash: NPR 300.00 is less than NPR 339.00, refused'), true, 'refused text');
+  same(await pay('card', ''), true, 'card'); same($('console').textContent.endsWith('Card: NPR 339.00 sent to bank for card ending 4111'), true, 'card text');
+  reset(); await makeNewSale(); await enterItem(1001, 4); await enterItem(1002, 3); await enterItem(1003, 2); await endSale();
+  same(await pay('wallet', ''), true, 'wallet'); same($('console').textContent.endsWith('Wallet: NPR 418.10 payment request sent to 98XXXXXX21'), true, 'wallet text');
+  // encapsulation: callout's second task
+  same(await direct(1, -4), false, 'private blocks direct access'); same($('msg').textContent.includes('CS0122'), true, 'CS0122');
+  $('encap').checked = false;
+  same(await direct(9, 1), false, 'no line 9');
+  same(await direct(1, -4), true, 'public allows direct access');
+  same(f2(total()), '192.10', 'total after -4');
+  same($('code').textContent.includes('sale.lineItems[n - 1] = new SalesLineItem(product, q);'), true, 'direct-access C# shown');   // (-100 + 180 + 90) = 170; VAT 22.10
+  same(brokenRules().length, 2, 'two rules broken');
+  same($('oSale').classList.contains('broken'), true, 'sale outlined as broken');
+  same(roundEven(250), 2, 'round half to even'); same(roundEven(350), 4, 'round half to even'); same(f2(-5), '-0.05', 'negative paisa');
+  $('encap').checked = true; reset(); quick = false;
+};
+}
+</script>
+</body>
+</html>

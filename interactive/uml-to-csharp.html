@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class diagram to C# mapper</title>
+<meta name="description" content="Pick an association from the Sagarmatha Mart POS design, change its multiplicity, visibility, role name, navigability and qualifier, and watch the UML drawing and the generated C# fields and constructors change, with what reverse engineering would lose.">
+<meta name="topic" content="5.2">
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dddbd5;
+  --accent: #2f6fdb; --accent-soft: #e3ecfb; --ok: #1f8a4c; --ok-soft: #e1f3e8;
+  --bad: #c8372d; --bad-soft: #fbe4e2; --warn: #96610f; --warn-soft: #fbf0dc;
+  --code-bg: #f1f0ec; --hl: #fff3b0; --on-accent: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416; --panel: #1e1e21; --ink: #ececee; --muted: #9a9aa2; --line: #333338;
+    --accent: #6ea0ff; --accent-soft: #1f2c45; --ok: #4cc584; --ok-soft: #18321f;
+    --bad: #ff6b60; --bad-soft: #3a1d1b; --warn: #e3a94a; --warn-soft: #3a2d15;
+    --code-bg: #18181b; --hl: #4a4220; --on-accent: #10131a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+header { padding: 20px 16px 4px; max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 2px; }
+header p { margin: 0; color: var(--muted); }
+main { max-width: 1180px; margin: 0 auto; padding: 12px 16px 32px;
+  display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { main { grid-template-columns: 270px minmax(0, 1fr) 380px; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+input[type=text], select {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--ink); font: inherit; margin-bottom: 10px; }
+select:disabled { opacity: .5; }
+button { font: inherit; font-weight: 600; padding: 9px 10px; border-radius: 8px; cursor: pointer; width: 100%;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; min-width: 0; }
+.toggle { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink); margin-bottom: 10px; }
+.toggle input { width: 18px; height: 18px; }
+.toggle.off { opacity: .5; }
+.hint { font-size: 12px; color: var(--muted); margin: -4px 0 10px; }
+code { font-family: ui-monospace, monospace; font-size: 13px; }
+.msg { min-height: 44px; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; background: var(--accent-soft); font-size: 14px; }
+.msg.bad { background: var(--bad-soft); }
+.msg.ok { background: var(--ok-soft); }
+svg { width: 100%; height: auto; display: block; margin-bottom: 12px; }
+svg .box { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+svg .ln { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+svg .head { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+svg .diamond { fill: var(--ink); stroke: var(--ink); stroke-width: 1.5; }
+svg text { fill: var(--ink); font: 16px ui-monospace, monospace; }
+svg text.cls { font-weight: 700; }
+svg text.lab { fill: var(--accent); }
+ul.why { margin: 0; padding-left: 18px; font-size: 14px; }
+ul.why li { margin-bottom: 6px; }
+.rev { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--warn-soft); font-size: 14px; }
+pre { background: var(--code-bg); border-radius: 8px; padding: 8px 0; margin: 0 0 12px; overflow-x: auto;
+  font: 12.5px/1.55 ui-monospace, monospace; }
+pre div { padding: 0 12px; white-space: pre; }
+pre div.on { background: var(--hl); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Class diagram to C# mapper</h1>
+  <p>Forward engineering one association of the Sagarmatha Mart POS design (Unit 5, Table 5.1). Change the UML on the left; the drawing and the C# that a programmer would write change with it.</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="UML settings">
+    <h2>Association</h2>
+    <label for="pair">Classes (from → to)</label>
+    <select id="pair"></select>
+    <label for="mult">Multiplicity at the "to" end</label>
+    <select id="mult">
+      <option>1</option><option>0..1</option><option>*</option><option>1..*</option>
+    </select>
+    <label for="vis">Visibility of the role</label>
+    <select id="vis">
+      <option value="-">- private</option><option value="+">+ public</option>
+      <option value="#"># protected</option><option value="~">~ package (internal)</option>
+    </select>
+    <label for="role">Role name at the "to" end</label>
+    <input id="role" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+    <label class="toggle" id="qualWrap"><input id="qual" type="checkbox"> <span>qualified by <code>itemId</code> (catalog only)</span></label>
+    <label class="toggle"><input id="both" type="checkbox"> <span>navigable both ways</span></label>
+    <label for="back">Multiplicity at the "from" end</label>
+    <select id="back">
+      <option>1</option><option>0..1</option><option>*</option><option>1..*</option>
+    </select>
+    <p class="hint">The "from" end becomes code only when the association is navigable both ways.</p>
+    <button id="bReset">Reset to the design (Figure 5.4)</button>
+  </section>
+
+  <section class="panel" aria-label="UML drawing and explanation">
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    <h2>UML</h2>
+    <svg id="uml" viewBox="0 0 600 160" role="img" aria-label="Class diagram of the association"></svg>
+    <h2>Why each line</h2>
+    <ul class="why" id="why"></ul>
+    <div class="rev" id="rev"></div>
+  </section>
+
+  <section class="panel" aria-label="Generated C#">
+    <h2>Generated C#</h2>
+    <pre id="codeA" aria-label="C# for the from class"></pre>
+    <pre id="codeB" aria-label="C# for the to class"></pre>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const PAIRS = [
+  { a: 'Sale', b: 'SalesLineItem', role: 'lineItems', mult: '1..*', backRole: 'sale', back: '1', comp: true },
+  { a: 'SalesLineItem', b: 'ProductDescription', role: 'description', mult: '1', backRole: 'lineItems', back: '*' },
+  { a: 'Register', b: 'Sale', role: 'currentSale', mult: '0..1', backRole: 'register', back: '1' },
+  { a: 'Sale', b: 'Payment', role: 'payment', mult: '0..1', backRole: 'sale', back: '1' },
+  { a: 'ProductCatalog', b: 'ProductDescription', role: 'descriptions', mult: '1..*', backRole: 'catalog', back: '1', qual: true },
+  { a: 'Store', b: 'Register', role: 'register', mult: '1', backRole: 'store', back: '1' },
+];
+const VIS = { '-': 'private', '+': 'public', '#': 'protected', '~': 'internal' };
+const KEYWORDS = new Set(('abstract as base bool break byte case catch char checked class const continue decimal default delegate do double else enum event ' +
+  'explicit extern false finally fixed float for foreach goto if implicit in int interface internal is lock long namespace new null object operator out ' +
+  'override params private protected public readonly ref return sbyte sealed short sizeof stackalloc static string struct switch this throw true try ' +
+  'typeof uint ulong unchecked unsafe ushort using virtual void volatile while').split(' '));
+const many = m => m === '*' || m === '1..*';
+
+PAIRS.forEach((p, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${p.a} → ${p.b}`; $('pair').append(o); });
+
+// one end of an association as C#: the field line, and a constructor parameter if multiplicity is 1
+function endCode({ vis, type, role, mult, qual }) {
+  const kw = VIS[vis];
+  if (many(mult)) {
+    const coll = qual ? `Dictionary<int, ${type}>` : `List<${type}>`;
+    const note = qual ? 'qualified: look up by itemId' : mult === '*' ? '*: zero or more' : '1..*: a List may be empty, so code must check "at least 1"';
+    return { note, field: `    ${kw} readonly ${coll} ${role} = new();`, ctor: null };
+  }
+  if (mult === '0..1') return { note: '0..1: null until one is linked', field: `    ${kw} ${type}? ${role};`, ctor: null };
+  return { note: '1: always exactly one, so the constructor needs it', field: `    ${kw} readonly ${type} ${role};`, ctor: { type, role } };
+}
+
+function classCode(name, field, comment) {
+  const L = [`public class ${name}`, '{'];
+  if (!field) { L.push(`    // ${comment}`); L.push('}'); return L; }
+  L.push(`    // ${field.note}`, field.field);
+  if (field.ctor) { L.push(''); L.push(`    public ${name}(${field.ctor.type} ${field.ctor.role}) => this.${field.ctor.role} = ${field.ctor.role};`); }
+  L.push('}');
+  return L;
+}
+
+// the whole mapping; pure, so the self-test and outside checks can call it
+function generate(c) {
+  const p = PAIRS[c.pair];
+  const fwd = endCode({ vis: c.vis, type: p.b, role: c.role, mult: c.mult, qual: c.qual && many(c.mult) && !!p.qual });
+  const bwd = c.both ? endCode({ vis: '-', type: p.a, role: p.backRole, mult: c.back, qual: false }) : null;
+  return { a: classCode(p.a, fwd), b: classCode(p.b, bwd, `no field for ${p.a}: the arrow points only one way`) };
+}
+
+function validRole(role, p) {
+  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(role)) return 'A role name becomes a C# field name: use letters, digits and _ only, not starting with a digit.';
+  if (KEYWORDS.has(role)) return `"${role}" is a C# keyword and cannot be a field name.`;
+  if (role === p.a || role === p.b) return 'A field cannot have the same name as its class. Start role names with a small letter.';
+  if (role === p.backRole) return `"${role}" is the role name at the other end; choose a different name.`;
+  return '';
+}
+
+function reverseNote(c, p) {
+  const r = [];
+  if (c.mult === '1..*') r.push('<b>lower bound lost:</b> a tool reads <code>List&lt;' + p.b + '&gt;</code> and draws <code>*</code>, because a list may be empty.');
+  if (c.mult === '*') r.push('a tool reads the collection and draws <code>*</code>: nothing lost.');
+  if (c.mult === '0..1') r.push('<code>0..1</code> survives only if the tool reads the nullable mark <code>?</code>; many draw a plain arrow with no multiplicity.');
+  if (c.mult === '1') r.push('a tool draws a plain arrow; <code>1</code> versus <code>0..1</code> depends on whether it reads the <code>?</code> mark.');
+  if (c.qual && many(c.mult) && p.qual) r.push('the qualifier comes back only as a <code>Dictionary</code> key type; some tools draw it, some do not.');
+  if (c.both) r.push('<b>two fields, two arrows:</b> the tool finds two one-way references and cannot know they are one association.');
+  if (p.comp) r.push('<b>composition lost:</b> the filled diamond (a Sale owns its lines) comes back as a plain arrow, because C# code does not say who owns whom.');
+  if (c.vis === '+') r.push('C# style would turn a public field into a property; a tool would then show it as an attribute, not as an arrow.');
+  return 'Reverse engineering this code: ' + r.join(' ');
+}
+
+function svgEl(tag, attrs, text) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function draw(c, p) {
+  const s = $('uml'); s.innerHTML = '';
+  const wA = Math.max(90, p.a.length * 9.8 + 20), wB = Math.max(90, p.b.length * 9.8 + 20);
+  const xA = 6, xB = 594 - wB, y = 56, h = 46;
+  s.append(svgEl('rect', { x: xA, y, width: wA, height: h, class: 'box' }));
+  s.append(svgEl('text', { x: xA + wA / 2, y: y + 28, 'text-anchor': 'middle', class: 'cls' }, p.a));
+  s.append(svgEl('rect', { x: xB, y, width: wB, height: h, class: 'box' }));
+  s.append(svgEl('text', { x: xB + wB / 2, y: y + 28, 'text-anchor': 'middle', class: 'cls' }, p.b));
+  let x1 = xA + wA;
+  const qual = c.qual && many(c.mult) && !!p.qual;
+  if (qual) {
+    s.append(svgEl('rect', { x: x1, y: y + 9, width: 72, height: 28, class: 'box' }));
+    s.append(svgEl('text', { x: x1 + 36, y: y + 28, 'text-anchor': 'middle' }, 'itemId'));
+    x1 += 72;
+  }
+  const x2 = xB, ym = y + h / 2;
+  s.append(svgEl('line', { x1, y1: ym, x2, y2: ym, class: 'ln' }));
+  s.append(svgEl('polyline', { points: `${x2 - 12},${ym - 7} ${x2},${ym} ${x2 - 12},${ym + 7}`, class: 'head' }));
+  if (p.comp) s.append(svgEl('polygon', { points: `${x1},${ym} ${x1 + 11},${ym - 6} ${x1 + 22},${ym} ${x1 + 11},${ym + 6}`, class: 'diamond', 'data-kind': 'composition' }));
+  else if (c.both) s.append(svgEl('polyline', { points: `${x1 + 12},${ym - 7} ${x1},${ym} ${x1 + 12},${ym + 7}`, class: 'head' }));
+  // role names sit above the boxes so long names never cover a class
+  s.append(svgEl('text', { x: x2, y: y - 10, 'text-anchor': 'end', class: 'lab' }, `${c.vis}${c.role}`));
+  s.append(svgEl('text', { x: x2 - 6, y: ym + 20, 'text-anchor': 'end', class: 'lab' }, c.mult));
+  s.append(svgEl('text', { x: x1 + (p.comp ? 26 : 6), y: ym + 20, class: 'lab' }, c.back));
+  if (c.both) s.append(svgEl('text', { x: xA, y: y - 10 }, `-${p.backRole}`));
+  s.append(svgEl('text', { x: 300, y: 150, 'text-anchor': 'middle' },
+    c.both ? 'navigable both ways: each class holds a reference' : `navigable ${p.a} → ${p.b} only`));
+}
+
+function showCode(id, lines, hiPrefix) {
+  const pre = $(id); pre.innerHTML = '';
+  lines.forEach(l => { const d = document.createElement('div'); d.textContent = l || ' ';
+    if (hiPrefix && l.startsWith('    ') && !l.startsWith('    // no field')) d.className = 'on'; pre.append(d); });
+}
+
+function why(c, p) {
+  const items = [`Navigable ${p.a} → ${p.b}: the field goes in <code>${p.a}</code>, the class at the tail of the arrow.`,
+    `Role name <code>${c.role}</code> becomes the field name; visibility <code>${c.vis}</code> becomes <code>${VIS[c.vis]}</code>.`];
+  if (many(c.mult)) items.push(c.qual && p.qual ? 'Multiplicity many + qualifier: a <code>Dictionary</code> keyed by the qualifier, created once with <code>new()</code>.'
+    : `Multiplicity <code>${c.mult}</code>: a collection, <code>List&lt;${p.b}&gt;</code>, created once with <code>new()</code> and marked <code>readonly</code> (the list object never changes, its contents do).`);
+  else if (c.mult === '0..1') items.push('Multiplicity <code>0..1</code>: a nullable reference <code>?</code>; it stays <code>null</code> until one object is linked.');
+  else items.push('Multiplicity <code>1</code>: a non-nullable reference, so the constructor must receive it; an object without it cannot be created. It is <code>readonly</code> because it is set once, in the constructor.');
+  if (p.comp) items.push(`Filled diamond at <code>${p.a}</code>: composition, the line items are part of the sale and live and die with it. C# has no keyword for this; it shows only in that <code>${p.a}</code> creates its parts and never hands the list out.`);
+  if (c.both) items.push(`Navigable both ways: <code>${p.b}</code> also gets a field <code>${p.backRole}</code>, following the "from" end multiplicity <code>${c.back}</code>. Both fields must be kept in step by your code.`);
+  if (c.both && c.mult === '1' && c.back === '1') items.push('Both ends <code>1</code> and both constructors need the other object: neither can be created first. Real code sets one side later.');
+  $('why').innerHTML = items.map(t => `<li>${t}</li>`).join('');
+}
+
+let state;
+function read() {
+  return { pair: +$('pair').value, mult: $('mult').value, vis: $('vis').value, role: $('role').value.trim(),
+    qual: $('qual').checked, both: $('both').checked, back: $('back').value };
+}
+function update() {
+  const c = read(), p = PAIRS[c.pair];
+  const canQual = many(c.mult) && !!p.qual;
+  $('qual').disabled = !canQual; $('qualWrap').classList.toggle('off', !canQual);
+  $('back').disabled = !c.both;
+  const err = validRole(c.role, p);
+  if (err) { $('msg').className = 'msg bad'; $('msg').textContent = 'Not updated: ' + err; return false; }
+  state = c;
+  const g = generate(c);
+  draw(c, p); why(c, p);
+  showCode('codeA', g.a, true); showCode('codeB', g.b, c.both);
+  $('rev').innerHTML = reverseNote(c, p);
+  $('msg').className = 'msg ok';
+  $('msg').innerHTML = `<code>${p.a}</code> ${c.both ? '↔' : '→'} <code>${p.b}</code>, multiplicity <code>${c.mult}</code>: see the highlighted field on the right.`;
+  return true;
+}
+function reset(i = +$('pair').value) {
+  const p = PAIRS[i];
+  $('pair').value = i; $('mult').value = p.mult; $('vis').value = '-'; $('role').value = p.role;
+  $('qual').checked = !!p.qual; $('both').checked = false; $('back').value = p.back;
+  update();
+}
+$('pair').onchange = () => reset();
+['mult', 'vis', 'qual', 'both', 'back'].forEach(id => $(id).addEventListener('change', update));
+$('role').addEventListener('input', update);
+$('bReset').onclick = () => reset();
+reset(0);
+
+window.umlPage = { generate: c => generate(c), pairs: PAIRS };
+
+// Run by the skill's interactive.py check; throws if the mapping is wrong.
+window.selfTest = async () => {
+  const same = (got, want, what) => { if (got !== want) throw new Error(`${what}:\n${got}\n--- want ---\n${want}`); };
+  const set = (id, v) => { const e = $(id); if (e.type === 'checkbox') e.checked = v; else e.value = v;
+    e.dispatchEvent(new Event(e.tagName === 'INPUT' && e.type === 'text' ? 'input' : 'change')); };
+  const text = id => [...$(id).children].map(d => d.textContent.trim() ? d.textContent : '').join('\n');
+  const codeA = () => text('codeA'), codeB = () => text('codeB');
+  reset(0);
+  // the callout's task: Sale → SalesLineItem at 1..*, then 0..1, then 1, then both ways
+  same(codeA(), 'public class Sale\n{\n    // 1..*: a List may be empty, so code must check "at least 1"\n    private readonly List<SalesLineItem> lineItems = new();\n}', '1..*');
+  same($('rev').textContent.includes('lower bound lost'), true, 'reverse note for 1..*');
+  same(!!$('uml').querySelector('[data-kind=composition]'), true, 'Sale-SalesLineItem drawn as composition');
+  same($('rev').textContent.includes('composition lost'), true, 'reverse note for composition');
+  set('mult', '0..1');
+  same(codeA(), 'public class Sale\n{\n    // 0..1: null until one is linked\n    private SalesLineItem? lineItems;\n}', '0..1');
+  same($('qual').disabled, true, 'qualifier off for 0..1');
+  set('mult', '1');
+  same(codeA().split('\n')[5], '    public Sale(SalesLineItem lineItems) => this.lineItems = lineItems;', 'constructor for 1');
+  set('both', true);
+  same(codeB(), 'public class SalesLineItem\n{\n    // 1: always exactly one, so the constructor needs it\n    private readonly Sale sale;\n\n    public SalesLineItem(Sale sale) => this.sale = sale;\n}', 'back reference');
+  same($('rev').textContent.includes('two one-way references'), true, 'reverse note for both ways');
+  same($('why').textContent.includes('neither can be created first'), true, '1 to 1 both ways warning');
+  // qualified catalog, public role
+  reset(4); set('vis', '+');
+  same(!!$('uml').querySelector('[data-kind=composition]'), false, 'catalog association is not composition');
+  same(codeA().split('\n').slice(2, 4).join('\n'), '    // qualified: look up by itemId\n    public readonly Dictionary<int, ProductDescription> descriptions = new();', 'qualified');
+  same($('uml').textContent.includes('itemId'), true, 'qualifier drawn');
+  // bad role names are refused and the code stays as it was
+  const before = codeA();
+  set('role', '2lines'); same($('msg').textContent.startsWith('Not updated'), true, 'digit first refused'); same(codeA(), before, 'code unchanged');
+  set('role', 'class'); same($('msg').textContent.includes('keyword'), true, 'keyword refused');
+  set('role', '<b>x'); same(codeA(), before, 'markup refused');
+  set('role', 'ProductCatalog'); same($('msg').textContent.includes('same name as its class'), true, 'class name refused');
+  set('role', 'items'); same(codeA().includes(' items = new();'), true, 'new role name used');
+  reset(5); same(codeA().split('\n')[3], '    private readonly Register register;', 'Store → Register as in Figure 5.4');
+  set('mult', '1..*'); same($('qual').disabled, true, 'qualifier only for the catalog');
+  set('qual', true); same(codeA().includes('List<Register> register'), true, 'no Dictionary outside the catalog');
+  reset(0);
+};
+}
+</script>
+</body>
+</html>

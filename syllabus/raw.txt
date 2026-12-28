@@ -1,0 +1,569 @@
+===== BCA 5th Semester Syllabus (3).pdf =====
+Purbanchal University
+                    Bachelor of Computer Application (BCA)
+
+
+
+  Year: III                                                                     Semester: I
+
+S.N.   Course     Course Description             Credit   Lectur    Tutorial   Practic    Total
+       Code                                        s      e (Hrs)    (Hrs)     al (Hrs)   (Hrs)
+
+  1    BCA370CO   Software Engineering             3        3          1          -        4
+
+  2    BCA371CO   Object Oriented Analysis &       3        3          1          -        4
+                  Design
+
+  3    BCA374CO   Web Technology                   3        3          1          2        6
+
+  4    BCA375CO   Computer Graphics                3        3          1          2        6
+
+  5    BCA376SH   Probability & Statistics         3        3          1          1        5
+
+  6    BCA378CO   Computer Project-V               3        -          -          3        3
+
+                                         Total    18       15         04         08        28
+               MANAGEMENT INFORMATION SYSTEMS
+                                    BCA372CO
+
+       Year: III                                                         Semester: II
+       Teaching schedule
+                                                   Examination Scheme
+Hours/Week
+ Theory   Tutorial    Practical    Internal Assessment            Final           Total
+                                  Theory       Practical   Theory     Practical
+   3          1            -                                                       100
+                                     20            -         80          -
+
+
+Objective:
+To provide the knowledge of different types of Computer information systems and
+primarily focuses on how to use computer information systems and information
+technologies to revitalize business processes, improve managerial decision making, and
+help organizations gain a competitive edge in business.
+
+Contents:
+Unit 1: Information systems in Global business today                  [6 hrs]
+Definition of Information system, Definition of Management Information System,
+Role of Information systems in business today, Globalization Challenges and
+opportunities, Strategic business objectives of Information systems, Business
+perspective of information system.
+
+Unit 2: Global E-Business and Collaboration                            [6 hrs]
+Business processes and Information Systems, Types of Information Systems,
+Systems for linking the enterprise systems for collaboration and team work. The
+information systems function in business.
+
+Unit 3: Information Systems Organization and Strategy             [6 hrs]
+Organizations and Information systems, Impacts of information systems on
+organizations and business firms, Using information systems to achieve
+competitive advantage, Business value chain model.
+
+Unit 4: Information Technology Infrastructure                           [5 hrs]
+IT infrastructure, Infrastructure components, Contemporary hardware platform
+trends, Contemporary software platform trends.
+
+Unit 5: Foundation of Business Intelligence                        [2 hrs]
+Using databases to improve business performance and decision making, Case
+study.
+                                     1
+Unit 6: Decision Support system and Executive Information System  [4 hrs]
+Definition of Decision Support Systems, Components of DSS, Applications of
+DSS, Functions of DSS, Definition of EIS, Characteristics of EIS
+
+Unit 7: Business Information Systems                                  [3 hrs]
+Functional Information Systems, Marketing Information Systems, Manufacturing
+Information Systems, Finance and Accounting Information Systems, Quality
+information system.
+
+Unit 8: Security of Information Systems                       [2 hrs]
+System vulnerability and abuse, Technologies and tools for protecting
+information resources.
+
+Unit 9: Achieving Operational Excellence and customer intimacy      [4 hrs]
+Enterprise Systems, Supply Chain Management Systems, Customer relationship
+management systems, Enterprise applications.
+
+Unit 10: Strategic Information Systems                                    [2 hrs]
+Definition of Strategic Information System, Strategic Information System Plan,
+Strategy for developing Strategic information system.
+
+Unit 11. Case Studies related to Unit 3, Unit 5, Unit 9, and Unit 10.     [5 hrs]
+
+
+
+Reference Books:
+   1. Kenneth C. Loudon/ Jane P. Laudon,”Management Information Systems,
+      Managing the Digital Firm”, Twelfth Edition, Pearson.
+   2. Uma G. Gupta,”Management Informationn Systems, A Managerial
+      Perspective”, Tenth Edition, West Publishing Company.
+   3. Sunil Sharma / Saroj Pandey,”Management Information System”, First
+      Edition.
+
+
+
+
+                                             2
+                    Object Oriented Analysis and Design [OOAD]
+                                   BCA371CO
+
+Year III                                                                   Semester: I
+
+     Teaching Schedule
+                                                    Examination Scheme
+        Hours/Week
+ Theory   Tutorial Practical       Internal Assessment             Final           Total
+                                    Theory    Practical      Theory    Practical
+    3           1           -         20          -            80          -        100
+
+Course Objectives: The main objectives of this course are:
+
+        1. To learn basic OO analysis and de sign skills through an elaborate case study
+        2. To use the UML design diagrams
+        3. To apply the appropriate design patterns
+        4. To apply the principles of object-oriented based implementation
+
+UNIT 1: Introduction                                                    [4 Hrs]
+         1.1 Introduction to OOAD (OOA, OOD and OOP)
+         1.2 Basic concepts of OOAD (Object, Class, Abstraction, Encapsulation,
+             Polymorphism, Hierarchy, Modularity, Object Interaction, Interface,
+             Implementation)
+
+UNIT 2: Unified Modeling Language (UML)                                   [8 Hrs]
+         2.1 Introduction to UML and UML history.
+         2.2 Notation and basic building blocks of UML
+         2.3 UML diagrams
+         2.4 Extend, generalization, specialization
+         2.5 Object-oriented development life cycle (Iterative and incremental life cycle –
+              united process (UP) phases)
+
+UNIT 3: Object Oriented Analysis                                         [10 Hrs]
+     3.1 Introduction to model building
+             3.1.1 Defining model
+             3.1.2 Types of model
+             3.1.3 Importance of model building
+     3.2 Domain models
+             3.2.1 Finding conceptual classes and description of classes
+             3.2.2 Finding conceptual class
+     3.3 Domain model refinement -
+             3.3.1 Finding associations
+             3.3.2 Finding attributes
+
+                                       1
+             3.3.3 Finding class relationships
+      3.4 UML activity diagrams and modeling
+      3.5 System sequence diagrams
+      3.6 Realization of use case
+             3.6.1 Relationship between sequence diagrams and use cases
+             3.6.2 Relationship between class diagram and use cases
+
+UNIT 4: Object Oriented Design                                       [12 Hrs]
+         4.1 Introduction Object Oriented Design (OOD)
+         4.2 Designing Objects with Patterns
+                    4.2.1 GRASP: Designing objects with responsibilities
+                              4.2.1.1 Creator, information expert, low, coupling, controller,
+                                      high cohesion
+                    4.2.2 Applying GoF design patterns: adapter, singleton, factory and
+                          observer patterns
+         4.3 Designing for visibility
+         4.4 Class responsibilities and collaborator (CRC) design
+         4.5 UML state diagrams and modeling
+         4.6 UML interaction diagrams and modeling
+         4.7 UML deployment and component diagrams
+
+   5. Object Oriented Implementation                              [11 Hrs]
+      5.1 Introduction
+              5.1.1 Object Oriented Implementation
+              5.1.2 Structured Vs Object oriented based Implementation
+      5.2 Mapping design to code (Forward Engineering)
+              5.2.1 Class Diagram to Object Oriented Code,
+              5.2.2 Interaction Diagram to Object Oriented Code
+      5.3 Mapping Code to Design (Reverse Engineering)
+      5.4 Exception and Error handling in Object Oriented based software development
+
+Reference Books:
+   1. Grady Booch, Robert A. Maksimchuk & Michael W. Engle, “Object Oriented Analysis &
+      Design with Application”, Third Edition, Pearson
+   2. Craig Larman, "Applying UML and Patterns: An Introduction to object-oriented
+      Analysis and Design and iterative development”, Third Edition, Pearson
+   3. Grady Booch, James Rumbaugh & Ivar Jacobson, "The Unified Modeling Language Use
+      Guide"
+   4. Perdita Stevens & Rob Pooley, "Using UML: Software Engineering with Objects &
+      Components", Second Edition, Pearson
+
+
+
+
+                                            2
+                                       Web Technology
+
+Year: III                                                                            Semester: I
+
+            Teaching Schedule
+              Hours/Week                                    Examination Scheme
+
+     Theory    Tutorial    Practical    Internal Assessment                 Final            Total
+                                       Theory       Practical      Theory        Practical
+       3          1             2        20            20            60              -        100
+
+Course Objective: After finishing this subject, students will be able to develop web pages using
+HTML, JavaScript, XML and advanced concepts of web applications and server-side
+programming.
+
+Course Contents:
+1.   Introduction to Web Technology                                                        [5 Hrs]
+     1.1 Web Basics: Web Browsers, Web Servers, Tier Technology and its types, Static and Dynamic
+         Web Page. Client side and Server side Scripting.
+     1.2 Web Protocols: details of HTTP, HTTPs, FTP
+     1.3 Introduction to Free and Open Source Software
+         1.3.1 Characteristics, Advantages and Disadvantages Free Software, Open Source Software
+               and Proprietary Software
+         1.3.2 Difference between Free Software, Open Source Software and Proprietary Software
+         1.3.3 Licensing and its types: Commercial License and Open Source License
+
+
+2.    HTML, XHTML & HTML5                                                                    [8 Hrs]
+     2.1 Introduction
+     2.2 Document metadata
+     2.3 Basic structure of HTML
+     2.4 Sections
+     2.5 Grouping content
+     2.6 Text-level semantics
+     2.7 Embedded content
+     2.8 Tabular data
+     2.9 Forms
+     2.10 Interactive elements
+     2.11 List
+     2.12 Links
+     2.13 Images
+     2.14 Frames
+3.   Page Designing with CSS                                                             [8 Hrs]
+     3.1 Introduction to designing approaches
+         3.1.1 Table-based designs
+         3.1.2 Table-less designs
+     3.2 Cascading Style Sheet and its properties
+         3.2.1 Introduction
+         3.2.2 CSS vs CSS3
+         3.2.3 CSS properties — Text and Fonts, Colors and Backgrounds, The Box Model
+               (dimensions, padding, margin and borders), Positioning and Display, Lists, Tables,
+               Media
+         3.2.4 Converting Image design to HTML (Slicing)
+
+
+
+                                                1
+4.    Client-side Scripting                                                                [6 Hrs]
+     4.1 Introduction
+     4.2 JavaScript
+          4.2.1 Lexical Structure
+          4.2.2 Variables, Identifiers, Data Types and Values, Scope, Literals, Reserved Words
+          4.2.3 Expression and operators, Statements
+          4.2.4 Arrays, Objects (Math, String, Date)
+          4.2.5 Functions
+          4.2.6 Regular Expressions
+          4.2.7 Garbage Collection
+     4.3 Objects
+          4.3.1 Objects and properties
+          4.3.2 Constructors
+          4.3.3 Prototype and Inheritance
+          4.3.4 Object as an associative array
+     4.4 DOM and Event Handling
+     4.5 Introduction to JSON, jQuery, jQuery Integration
+     4.6 Saving State with Cookies
+
+ 5 XML, AJAX, and Web Services                                                             [5 Hrs]
+    2.1 Introduction to XML
+    2.2 XML validation with DTD & schema
+    2.3 XSL and XSLT
+    2.4 XML processing with PHP
+    2.5 Asynchronous JavaScript and XML (AJAX)
+    2.6 Web services
+6. Server Side Programming with PHP                                                        [5 Hrs]
+    3.1 Introduction to server-side programming
+    3.2 PHP Basics, Object oriented Concept
+    3.3 Embedding PHP scripts
+    3.4 Basic syntax (Variables, operators, expressions, constants)
+    3.5 Control structures
+    3.6 PHP functions
+    3.7 Recursion
+    3.8 String manipulation
+    3.9 Using regular expression
+    3.10Exceptional handling with PHP
+
+7. Database Connectivity in PHP                                                            [6Hrs]
+    5.1 Introduction to SQL
+    5.2 Basic SQL commands (CRUD)
+    5.3 HTML forms and Methods
+    5.4 Database connectivity
+    5.5 MySQL functions
+    5.6 Executing DDL and DML queries using PHP
+    5.7 Login and authentication
+    5.8 Session and Cookies
+
+8. Responsive Websites and Advanced Server-side Issues                                     [3 Hrs]
+    7.1 Responsive website strategies and design
+    7.2 Smart device functionality
+    7.3 Testing and debugging
+    7.4 Overview to advanced server-side issues
+    7.5 MVC Frameworks (Code-Igniter)
+
+Laboratories: There shall be lab exercises covering all features of above chapters.
+
+                                                   2
+Reference Books:
+   1) "Open Sources: Voices from the Open Source Revolution", Chris DiBona, Sam Ockman, Mark
+       Stone
+   2) "Perspectives on Free & Open Source Software", Joseph Feller, Brian Fitzgerald, Scott A.
+       Hissam & Karim R. Lakhani, MIT Press
+   3) "Open Sources: Voices from the Open Source Revolution", Chris DiBona, Sam Ockman,
+       O'Rielly Media
+   4) "Murach's HTML5 & CSS3", Zak Ruvalcaba & Anne Boehm
+   5) "JavaScript: The Definitive Guide", 6th Edition, David Flanagan, O'Reilly Media
+   6) "Learning Web Design: A Beginner’s Guide to HTML, CSS, JavaScript, & Web Graphics",
+       Jennifer Niederst Robbins, O'Rielly
+   7) "HTML5 Programming with JavaScript", John Paul Mueller, Wiley
+   8) "HTML5 & CSS3 for the Real World", Estelle Weyl, Louis Lazaris, Alexis Goldstein, Sitepoint
+   9) David Hunter, "Beginning XML", Wrox Publication
+   10) Robin Nixon. "Learning PHP, MySQL, & JavaScript", O'Reilly Media
+   11) Rasmus Lerdorf, Kevin Tatroe, & Peter MacIntyre, "Programming PHP", O'Reilly Media
+   12) Deitel, Deitel, Goldberg, "Internet & World Wide Web How to Program", Pearson Education
+   13) Paul S. Wang, "Dynamic Web Programming & HTML 5", Chapman & Hall/CRC
+   14) Rahul Banerjee, "Internetworking Technologies", PHI Ltd.
+   15) Charles Ashbacher, “SAMS Teach Yourself XML in 24 Hours”, Techmedia
+                              Computer Graphics
+                                 BCA375CO
+
+Year: III                                                               Semester: I
+      Teaching Schedule                        Examination Scheme
+          Hours/Week
+Theory     Tutorial Practical         Internal          Final      Total
+                                 Theory Practical Theory Practical
+    3          1          2                                          100
+                                   20          20   60        -
+Course Objective:
+To be familiar with the basic techniques used in computer graphics system
+
+
+1. Introduction                                                              [2 Hrs]
+   1.1 History of Computer graphics
+   1.2 Application of computer graphics
+2. Graphics Hardware                                                         [5 Hrs]
+   2.1 Keyboard, mouse [mechanical & optical], light pen, touch screen, tablet input
+       hardware, joystick
+   2.2 Raster and vector display architecture
+   2.3 Architecture of graphical display terminals including frame buffer and color
+       manipulation techniques RGB, CMYK
+3. Two-dimensional Algorithms                                           [8 Hrs]
+   3.1 Direct and incremental line drawing algorithms
+   3.2 Bresenham’s line drawing algorithms for positive and negative slopes [DDA
+       algorithm]
+   3.3 Mid-point circle drawing and mid-point ellipse-drawing algorithms
+
+4. Two-dimensional Transformations                                    [10 Hrs]
+   4.1 Introduction to transformation
+   4.2 Two-dimensional translation, scaling and rotation
+   4.3 Successive and composite transformations
+   4.4 Pivot-point rotation and fixed-point scaling
+   4.5 Reflection and shearing
+   4.6 Viewing transformation and windows-to-viewport transformation
+   4.7 Clipping [The Cohen-Sutherland line-clipping algorithm, The Sutherland-
+        Hodgman polygon cliping algorithm]
+
+5. Three-dimensional Graphics                                          [12 Hrs]
+   5.1 Projection [parallel and perspective]
+   5.2 3D transformations
+      5.2.1 Translation, scaling, reflection
+      5.2.2 Rotation [About axex, line parallel to cordinate axis, and line not
+           parallel to cordinate axis]
+      5.2.3 Windows to viewport transformation
+   5.3 Hidden line and Hidden Surface Removal Techniques [Back face detection,
+       Z-buffer, A-buffer, scan-line]
+
+                                          1
+   5.4 Introduction to Non-planar surfaces [Bezier, Splines]
+6. Light, Color and Shading                                                   [5 Hrs]
+   6.1 Introduction
+   6.2 Need for shading in engineering data visualization
+   6.3 Algorithms to simulate ambient, diffuse, and specular reflections
+   6.4 Constants, Gouraud, and Phong-shading models
+7. Graphical Languages                                                         [2 Hrs]
+   7.1 Need for machine independent graphical languages [PHIGS, GKS]
+   7.2 Discussion of available languages and file formats [graphical file format]
+
+8. Introduction to Animation                                                  [1 Hr]
+   8.1 Introduction to Open GL
+   8.2 Application & today’s trends
+
+Laboratories:
+   1. Introduction to graphics primitives and graphics drivers
+   2. Implementation of line-drawing algorithms
+      2.1 DDA
+      2.2 Bresenham’s algorithm
+      2.3 Bresenham’s general algorithm
+   3. Implementation of mid-point circle algorithm
+   4. Implementation of mid-point ellipse algorithm
+   5. Implemetation of basic 2D and 3D transformation
+   6. Implementation of windows-to-viewport transformation
+   7. Implementation of line-clipping process
+
+Reference Books:
+   1. D. Harn & M. P. Baker, “Computer Graphics”, PHI Edition
+   2. T. I. James, D. Foley, A. Van Dam, S. K. Feiner & J. F. Hughes, “Computer
+      Graphics, Principles and Practices”, PHI Edition
+
+
+
+
+                                            2
+                                          Probability & Statistics
+                                               BCA376SH
+
+     Year: III                                                                           Semester: I
+                 Teaching Schedule
+                                                               Examination Scheme
+                   Hours/Week
+        Theory       Tutorial    Practical     Internal Assessment               Final          Total
+
+                                               Theory       Practical   Theory      Practical
+            3           1            1                                                           100
+                                                 20            20         60             -
+
+
+Course Objective: After the completion of the subject, students are expected to be able to [i]
+assemble data [ii] analyze data [iii] determine central tendency, distribution and make viable
+conclusions for decision-making.
+
+Course Contents:
+1.    Nature and Scope of Statistics                                                                   [2 Hrs]
+      1.1. Definitions of statistics
+      1.2. Descriptive and inferential statistics
+      1.3. Scope of statistics
+      1.4. Limitations and distrusts of statistics
+2.    Data and its Collection                                                                          [2 Hrs]
+      2.1. Primary and secondary data
+      2.2. Sources of primary and secondary data
+      2.3. Methods of data collection: census method, sample method
+      2.4. Compilation of administrative records
+3.    Classification and Tabulation of Data                                                            [2 Hrs]
+      3.1. Classification procedure: qualitative and quantitative classification
+      3.2. Tabulation of data
+4.    Diagrammatic and Graphic Presentation of Data                                   [3 Hrs]
+      4.1. Importance and limitations
+      4.2. Types of diagrammatic representations: Bar diagram, Pie diagram; Pictogram
+      4.3. Types of graphic representations: Histogram, Frequency polygon, Frequency curve,
+           Cumulative frequency curve [Ogive]
+5.    Measures of Central Tendency                                                                     [4 Hrs]
+      5.1. Arithmetic mean
+      5.2. Geometric mean;
+      5.3. Harmonic mean
+      5.4. The median: quartiles; deciles and percentiles
+      5.5. The mode
+      5.6. Relation between mean, median and mode
+6.    Measures of Dispersion                                                                           [4 Hrs]
+      6.1. Absolute and relative measures
+      6.2. The range
+      6.3. Inter-quartile range
+
+
+
+                                                      1
+     6.4. Quartile deviation
+     6.5. Mean deviation
+     6.6. Standard deviation
+     6.7. Coefficient of variation
+     6.8. Skewness and Kurtosis
+7.   Probability                                                                  [6 Hrs]
+     7.1. Preliminaries
+     7.2. Classical, empirical, axiomatic approaches of probability theory
+     7.3. Conditional probability
+     7.4. Inverse probability
+     7.5. Probability distribution
+     7.6. Mathematical expectation
+     7.7. Variance of random variable
+8.   Theoretical Distribution                                                     [7 Hrs]
+     8.1. Introduction
+     8.2. Binominal distribution and its chief features [without proofs]
+     8.3. Fitting a Binominal distribution
+     8.4. Poisson distribution and its chief features [without proofs]
+     8.5. Fitting Poisson distribution
+     8.6. Normal distribution and its chief features
+     8.7. Areas under Normal distribution
+     8.8. Hyper-geometric distribution
+9.   Estimation Theory and Testing of Hypothesis                             [7 Hrs]
+     9.1. Idea of sample and population
+     9.2. Point estimation and internal estimation
+     9.3. Characteristics of a good estimator
+     9.4. Interval estimation of population parameters
+     9.5. Sampling distribution and standard error
+     9.6. Sampling of attribute
+     9.7. Test of significance for single proportion
+     9.8. Test of significance for difference between two proportions
+     9.9. Sampling of variables
+     9.10. Large sample test
+     9.11. Test of significance for single mean
+     9.12. Test of significance for difference between two means
+     9.13. Small sample test
+     9.14. Student’s T-distribution and its applications
+10. Chi-Square Distribution                                                       [3 Hrs]
+    10.1. Introduction
+    10.2. Application
+    10.3. Test of goodness of fit
+    10.4. Test of independence of attributes
+11. Correlation and Regression Analysis                                      [5 Hrs]
+    11.1. Introduction
+    11.2. Correlation analysis
+    11.3. Various methods of calculating correlation coefficient
+    11.4. Regression analysis
+
+
+                                                   2
+Laboratory: There shall be 12 lab exercises covering all the features of statistical analysis based on
+SPSS or any other Statistical Software Packages.
+
+
+
+Reference Books:
+    1.   "Statistical Method for Research Workers", Sukhminder Singh Et. Al., Kalyani Publishers,
+         New Delhi
+    2.   "A Basic Course in Statistics", B. M. Clarke & D. Cooke, Elbs. [U. K.]
+    3.   "Basic Statistics", B. L. Agrawal, Wiley Eastern
+    4.   "Elements of Statistical Reasoning", Minimum & Clarke, Johnwiley & Sons
+    5.   "Statistics for Management", Levin, Prentice Hall of India
+    6.   "Fundamentals of Statistics", S. C. Gupta
+                                            Computer Project-V
+                                               BCA378CO
+    Year: III                                                                                       Semester: I
+       Teaching Schedule
+                                                                Examination Scheme
+           Hours/Week
+   Theory Tutorial Practical                Internal Assessment                   Final              Total
+                                            Theory     Practical        Theory        Practical
+        -             -            3                                                                  100
+                                               -          60              -              40
+
+Course Objective: After finishing this project, students will be able to develop web-based
+application using server-side scripting.
+
+Course Contents:
+A total of 45 lab hours covering all the features of Server-side scripting and any RDBMS will
+be assigned to every student. Every group of students (upto 3) will be assigned a project
+work. Students must develop the assigned application, submit written report, and give oral
+presentation.
+
+Project Evaluation Criteria for Internal assessment:
+The practical marks allotted for the project should be evaluated based on the following criteria:
+           Title identification and Proposal Writing— 10 Marks
+           Mid-term Presentation — 20 Marks
+           Pre-final Submission and final Presentation — 30 Marks
+
+
+Project Evaluation Criteria for External assessment:
+The marks allocated for the project should be evaluated based on the following criteria:
+           Project Documentation— 20 Marks
+           Final Presentation — 10 Marks
+           VIVA - 10 Marks
+
+
+
+
+                                                   1

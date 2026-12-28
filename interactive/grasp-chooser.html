@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRASP: who should be responsible?</title>
+<meta name="description" content="Eight responsibility decisions from the Sagarmatha Mart POS. Choose the class for each, then see which GRASP pattern decides it, why, and how many classes each choice couples together.">
+<meta name="topic" content="4.2">
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dddbd5;
+  --accent: #2f6fdb; --accent-soft: #e3ecfb; --ok: #1f8a4c; --ok-soft: #e1f3e8;
+  --bad: #c8372d; --bad-soft: #fbe4e2; --warn: #96610f; --warn-soft: #fbf0dc;
+  --code-bg: #f1f0ec; --hl: #fff3b0; --on-accent: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416; --panel: #1e1e21; --ink: #ececee; --muted: #9a9aa2; --line: #333338;
+    --accent: #6ea0ff; --accent-soft: #1f2c45; --ok: #4cc584; --ok-soft: #18321f;
+    --bad: #ff6b60; --bad-soft: #3a1d1b; --warn: #e3a94a; --warn-soft: #3a2d15;
+    --code-bg: #18181b; --hl: #4a4220; --on-accent: #10131a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+header { padding: 20px 16px 4px; max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 2px; }
+header p { margin: 0; color: var(--muted); }
+main { max-width: 1180px; margin: 0 auto; padding: 12px 16px 32px;
+  display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { main { grid-template-columns: 300px minmax(0, 1fr) 360px; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+input[type=text], select {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--ink); font: inherit; }
+.row { display: flex; gap: 8px; margin-bottom: 10px; }
+.row > * { flex: 1; min-width: 0; }
+button { font: inherit; font-weight: 600; padding: 9px 10px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.hint { font-size: 12px; color: var(--muted); margin: 6px 0 12px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+.msg { min-height: 48px; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; background: var(--accent-soft); font-size: 14px; }
+.msg.ok { background: var(--ok-soft); } .msg.bad { background: var(--bad-soft); } .msg.warn { background: var(--warn-soft); }
+/* state picture */
+.states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.st { border: 2px solid var(--line); border-radius: 18px; padding: 12px 8px; text-align: center; font: 600 14px ui-monospace, monospace; }
+.st small { display: block; font: 12px system-ui, sans-serif; color: var(--muted); margin-top: 2px; }
+.st.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); }
+.st.on::before { content: "● current  "; color: var(--accent); font-size: 12px; }
+.st.final small::after { content: " · final"; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+tr.on th { color: var(--ink); background: var(--accent-soft); }
+td.fired { background: var(--hl); font-weight: 600; }
+.tablewrap { overflow-x: auto; }
+.state { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font: 13px ui-monospace, monospace; margin: 0; }
+.state dt { color: var(--muted); } .state dd { margin: 0; }
+pre { background: var(--code-bg); border-radius: 8px; padding: 8px 0; margin: 0; overflow-x: auto; font: 12.5px/1.6 ui-monospace, monospace; }
+pre div { padding: 0 12px; white-space: pre; }
+pre div.on { background: var(--hl); }
+.log { max-height: 260px; overflow-y: auto; font: 12.5px ui-monospace, monospace; margin: 0; padding: 0; list-style: none; }
+.log li { padding: 3px 0; border-bottom: 1px solid var(--line); white-space: pre-wrap; }
+.log .e { color: var(--bad); }
+.log .e::before { content: "✗ "; }
+@media (max-width: 899px) { .stage { order: -1; } }
+.big { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
+.qlist { margin: 0 0 12px; padding-left: 20px; font-size: 13px; }
+.qlist li.cur { font-weight: 700; }
+.op { font: 12px ui-monospace, monospace; color: var(--accent); margin: 0 0 4px; }
+.panel h2.qtext { font-size: 18px; margin: 0 0 6px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 0; }
+legend { font-size: 13px; color: var(--muted); padding: 0 4px; }
+.opt { display: block; padding: 9px 10px; margin: 6px 0; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; color: var(--ink); cursor: pointer; }
+.opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.right::after { content: "  ✓ right"; color: var(--ok); font-weight: 600; }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.wrong::after { content: "  ✗ your first choice"; color: var(--bad); font-weight: 600; }
+.pname { font-weight: 700; font-size: 16px; margin: 0 0 6px; }
+.why { margin: 0; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GRASP: who should be responsible?</h1>
+  <p>Eight design decisions from the Sagarmatha Mart POS. Choose the class that should get each responsibility, then read which pattern decides it and what goes wrong with the other choices.</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="Questions">
+    <h2>Question</h2>
+    <label for="pick">Choose a question</label>
+    <select id="pick"></select>
+    <div class="row" style="margin-top:10px">
+      <button id="bPrev">← Previous</button>
+      <button id="bNext">Next →</button>
+    </div>
+    <hr>
+    <h2>Score (first tries)</h2>
+    <p id="score" class="big" aria-live="polite"></p>
+    <ol class="qlist" id="qlist"></ol>
+    <button id="bReset" style="width:100%">Start again</button>
+  </section>
+
+  <section class="panel stage" aria-label="Decision">
+    <p class="op" id="op"></p>
+    <h2 id="qtext" class="qtext"></h2>
+    <p class="hint" id="context"></p>
+    <fieldset id="opts"><legend>Which class should be responsible?</legend></fieldset>
+    <button id="bCheck" class="primary" style="width:100%;margin-top:10px">Check my choice</button>
+    <div id="msg" class="msg" role="status" aria-live="polite" style="margin-top:14px"></div>
+  </section>
+
+  <section class="panel" aria-label="Pattern">
+    <h2>Pattern that decides</h2>
+    <p id="pattern" class="pname">—</p>
+    <p id="why" class="why">Answer the question to see the reasoning.</p>
+    <hr>
+    <h2>Coupling check</h2>
+    <p class="hint">After you check: which classes depend on the class being created or used, with the choice you made.</p>
+    <p id="coupling" class="why">—</p>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+// Each option: class name, whether right, feedback, and the classes coupled to the key class with that choice.
+const QS = [
+  { q: 'Who receives EnterItem(itemID, quantity) from the cashier screen?', op: 'System operation: EnterItem', ctx: 'The UI layer has just read the item ID and quantity.',
+    pattern: 'Controller', key: 'the domain layer',
+    opts: [['CashierScreen', false, 'The screen is in the UI layer. If it handled the operation, business logic would sit in the UI and every new UI (kiosk, app) would repeat it.', 'UI logic mixed in'],
+           ['Register', true, 'Register represents the device the software runs in: a facade controller. It receives the operation and delegates the work.', 'UI → Register only'],
+           ['Sale', false, 'Sale is an expert on its own lines, not the coordinator of the use case. The first object beyond the UI should be a controller that represents the device or the use case.', 'UI → Sale (and later, every class)'],
+           ['ProductCatalog', false, 'The catalog is an expert on descriptions, not a coordinator of the use case.', 'UI → ProductCatalog']] },
+  { q: 'Who creates a new Sale in MakeNewSale?', op: 'System operation: MakeNewSale', ctx: 'A Register records the sales made at it.',
+    pattern: 'Creator (B records A)', key: 'Sale',
+    opts: [['Register', true, 'Register records sales, so by Creator it creates each new Sale and keeps it as the current sale.', 'Register'],
+           ['CashierScreen', false, 'A UI class should not create domain objects; that couples the UI to Sale and bypasses the controller.', 'CashierScreen, Register'],
+           ['ProductCatalog', false, 'The catalog neither contains nor records sales. No Creator rule applies.', 'ProductCatalog, Register'],
+           ['SalesLineItem', false, 'A line item is part of a sale, not the other way round. It cannot create the whole it belongs to.', 'SalesLineItem, Register']] },
+  { q: 'Who creates a SalesLineItem?', op: 'EnterItem, after the description is found', ctx: 'In the domain model, a Sale contains one or more SalesLineItems.',
+    pattern: 'Creator (B contains A)', key: 'SalesLineItem',
+    opts: [['Register', false, 'Register would then be coupled to SalesLineItem as well as Sale, and do work that is not coordination (lower cohesion).', 'Register, Sale'],
+           ['Sale', true, 'A Sale contains its line items, so by Creator it creates them: Register calls sale.MakeLineItem(desc, quantity).', 'Sale'],
+           ['ProductCatalog', false, 'The catalog knows descriptions, not sales; it would be coupled to SalesLineItem for no reason.', 'ProductCatalog, Sale'],
+           ['ProductDescription', false, 'A description is shared by many line items in many sales; it does not contain them.', 'ProductDescription, Sale']] },
+  { q: 'Who finds the ProductDescription for item 1003?', op: 'EnterItem: look up the product', ctx: 'The catalog holds every product description, keyed by item ID.',
+    pattern: 'Information Expert', key: 'ProductDescription',
+    opts: [['ProductCatalog', true, 'The catalog has the information (all descriptions), so it is the expert: GetProductDescription(1003).', 'ProductCatalog, Register (it receives the result)'],
+           ['Register', false, 'Register does not hold the descriptions; it would have to reach into the catalog\'s data. It asks the expert instead.', 'Register, ProductCatalog'],
+           ['Sale', false, 'A Sale knows its own line items, not the whole product list.', 'Sale, ProductCatalog'],
+           ['ProductDescription', false, 'One description knows itself, but not the other descriptions, so it cannot find item 1003.', 'every ProductDescription']] },
+  { q: 'Who knows the subtotal of one line (price × quantity)?', op: 'Total: one line', ctx: 'The line knows its quantity and its ProductDescription; the description knows the price.',
+    pattern: 'Information Expert', key: 'ProductDescription',
+    opts: [['Sale', false, 'Sale would have to read the quantity and the price out of each line: more coupling and less encapsulation.', 'Sale, SalesLineItem'],
+           ['SalesLineItem', true, 'The line knows its quantity and its description, so it is the expert for its subtotal (asking the description for the price).', 'SalesLineItem'],
+           ['ProductDescription', false, 'The description knows the price but not the quantity, which belongs to one particular line.', 'ProductDescription, SalesLineItem'],
+           ['Register', false, 'Register holds neither the quantity nor the price.', 'Register, SalesLineItem']] },
+  { q: 'Who knows the grand total of the sale?', op: 'Total: the whole sale', ctx: 'Only the Sale knows all of its line items.',
+    pattern: 'Information Expert', key: 'SalesLineItem',
+    opts: [['Register', false, 'Register would need to reach every line item through the sale: coupling to SalesLineItem and a step towards a bloated controller.', 'Register, Sale'],
+           ['Sale', true, 'The Sale knows all its line items, so it is the expert: it adds up their subtotals and the VAT.', 'Sale'],
+           ['CashierScreen', false, 'A total is business logic; in the UI it would be repeated in every UI and could disagree with the receipt.', 'CashierScreen, Sale'],
+           ['SalesLineItem', false, 'A line knows only itself, not the other lines.', 'every SalesLineItem']] },
+  { q: 'Who creates the Payment in MakePayment?', op: 'System operation: MakePayment(amount)', ctx: 'Register receives the operation. The Sale must know its payment to work out the change.',
+    pattern: 'Low Coupling (with Creator and High Cohesion)', key: 'Payment',
+    opts: [['Register', false, 'Creator allows it (a register records payments), but then both Register and Sale depend on Payment: 2 classes coupled to Payment, and Register gathers more work.', 'Register, Sale (2 classes)'],
+           ['Sale', true, 'Register calls sale.MakePayment(amount) and Sale creates the Payment. Only 1 class, Sale, is coupled to Payment, and Register stays a lean coordinator.', 'Sale (1 class)'],
+           ['CashierScreen', false, 'A UI class creating domain objects couples the UI to Payment and to Sale and skips the controller.', 'CashierScreen, Sale (2 classes)'],
+           ['ProductCatalog', false, 'The catalog has nothing to do with payments: no information, no Creator rule.', 'ProductCatalog, Sale (2 classes)']] },
+  { q: 'Who saves a completed sale to the database?', op: 'After MakePayment', ctx: 'The Sale has all the data that must be stored.',
+    pattern: 'High Cohesion (Expert contraindication; Pure Fabrication)', key: 'the database',
+    opts: [['Sale', false, 'Sale is the information expert, but this is Expert\'s contraindication: Sale would contain SQL, be coupled to database classes and mix storage with business rules.', 'Sale (domain coupled to the database)'],
+           ['Register', false, 'The controller would gather storage work as well as coordination: a bloated controller.', 'Register'],
+           ['SaleRepository (a new class)', true, 'Invent a class that does only storage (a Pure Fabrication) in the technical services layer. Sale and Register stay focused: High Cohesion and Low Coupling.', 'SaleRepository only'],
+           ['CashierScreen', false, 'Database code in the UI mixes the worst two layers together.', 'CashierScreen']] },
+];
+let cur = 0, state = QS.map(() => ({ tries: 0, first: null, firstChoice: null, done: false, chosen: null }));
+
+function setMsg(text, kind = '') { $('msg').className = 'msg ' + kind; $('msg').textContent = text; }
+
+function show(i) {
+  cur = Math.max(0, Math.min(QS.length - 1, i)); const q = QS[cur], st = state[cur];
+  $('pick').value = cur; $('op').textContent = q.op; $('qtext').textContent = `Q${cur + 1}. ${q.q}`; $('context').textContent = q.ctx;
+  const fs = $('opts'); [...fs.querySelectorAll('label')].forEach(l => l.remove());
+  q.opts.forEach(([name, right], k) => {
+    const lab = document.createElement('label'); lab.className = 'opt';
+    const r = document.createElement('input'); r.type = 'radio'; r.name = 'opt'; r.value = k; r.id = 'o' + k;
+    if (st.chosen === k) r.checked = true;
+    if (st.done && right) lab.classList.add('right');
+    if (st.done && !right && st.firstChoice === k) lab.classList.add('wrong');
+    lab.append(r, document.createTextNode(' ' + name)); fs.appendChild(lab);
+  });
+  $('bPrev').disabled = cur === 0; $('bNext').disabled = cur === QS.length - 1;
+  if (st.done) explain(st.chosen); else { setMsg(st.tries ? 'Not yet. Try another class.' : 'Choose a class, then press Check.'); $('pattern').textContent = '—';
+    $('why').textContent = 'Answer the question to see the reasoning.'; $('coupling').textContent = st.chosen === null ? '—' : q.opts[st.chosen][3]; }
+  renderScore();
+}
+
+function explain(k) {
+  const q = QS[cur], [name, right, why, coup] = q.opts[k];
+  $('pattern').textContent = q.pattern; $('why').textContent = why; $('coupling').textContent = coup;
+  setMsg((right ? 'Right: ' : `Not ${name}: `) + why, right ? 'ok' : 'bad');
+}
+
+// returns true if the choice is right
+function check(k) {
+  const q = QS[cur], st = state[cur];
+  if (k === null || k === undefined || !q.opts[k]) { setMsg('Choose one of the classes first.', 'warn'); return null; }
+  st.chosen = k;
+  if (st.done) { explain(k); return q.opts[k][1]; }
+  st.tries++; const right = q.opts[k][1];
+  if (st.first === null) { st.first = right; st.firstChoice = k; }
+  if (right) st.done = true;
+  show(cur); explain(k);
+  return right;
+}
+
+function renderScore() {
+  const n = state.filter(s => s.first === true).length, answered = state.filter(s => s.first !== null).length;
+  $('score').textContent = `${n} / ${QS.length} right at the first try (${answered} answered)`;
+  const ol = $('qlist'); ol.textContent = '';
+  QS.forEach((q, i) => { const li = document.createElement('li'); const s = state[i];
+    li.textContent = `Q${i + 1}: ${s.first === null ? 'not answered' : s.first ? '✓ first try' : s.done ? '✗ then solved' : '✗ not solved yet'}`;
+    if (i === cur) li.className = 'cur'; ol.appendChild(li); });
+}
+
+QS.forEach((q, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `Q${i + 1}. ${q.q}`; $('pick').appendChild(o); });
+$('pick').onchange = () => show(+$('pick').value);
+$('bPrev').onclick = () => show(cur - 1);
+$('bNext').onclick = () => show(cur + 1);
+$('bCheck').onclick = () => { const r = document.querySelector('#opts input:checked'); check(r ? +r.value : null); };
+$('bReset').onclick = () => { state = QS.map(() => ({ tries: 0, first: null, firstChoice: null, done: false, chosen: null })); show(0); };
+show(0);
+
+window.selfTest = async () => {
+  const same = (got, want, what) => { if (got !== want) throw new Error(`${what}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`); };
+  $('bReset').click();
+  same(QS.length, 8, 'eight questions');
+  QS.forEach(q => same(q.opts.filter(o => o[1]).length, 1, 'exactly one right option: ' + q.q));
+  // the callout's question: picking Register shows 2 coupled classes and is wrong; Sale is right with 1
+  const pi = QS.findIndex(q => q.q === 'Who creates the Payment in MakePayment?');
+  show(pi); same(check(0), false, 'Register for Payment');
+  if (!$('coupling').textContent.includes('2 classes')) throw new Error('coupling for Register should be 2 classes');
+  same(check(1), true, 'Sale for Payment'); same($('coupling').textContent, 'Sale (1 class)', 'coupling for Sale');
+  same(document.querySelectorAll('#opts .wrong').length, 1, 'first wrong choice marked'); same(document.querySelectorAll('#opts .right').length, 1, 'right choice marked');
+  same($('pattern').textContent.startsWith('Low Coupling'), true, 'pattern name');
+  // answer all the rest right at the first try: score 7/8
+  QS.forEach((q, i) => { if (i !== pi) { show(i); same(check(q.opts.findIndex(o => o[1])), true, 'right answer Q' + (i + 1)); } });
+  same(state.filter(s => s.first === true).length, 7, 'first-try score');
+  same($('score').textContent.startsWith('7 / 8'), true, 'score text');
+  // no choice -> warning, nothing counted
+  $('bReset').click(); same(check(null), null, 'no choice'); same(state[0].tries, 0, 'no try counted');
+  // keyboard path: radio + button
+  document.querySelector('#o1').checked = true; $('bCheck').click(); same(state[0].first, true, 'button path');
+  $('bReset').click();
+};
+}
+</script>
+</body>
+</html>
