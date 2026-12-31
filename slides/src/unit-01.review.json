@@ -1,0 +1,13 @@
+{
+ "score": 8.5,
+ "verdict": "PASS",
+ "issues": [
+  {"severity": "major", "where": "Session 4 fill-in item 1 / slides 68-69", "problem": "The fill-in blank `AmountTendered - sale.GetTotal()` and the CashPayment answer appeared only in speaker notes; no slide gave them, so students had nothing to copy the blank from.", "fix": "Turned the gift-voucher answer slide into 'Try box answers: two new classes', with the notes' CashPayment class (ChangeFor, change 59.30) above GiftVoucherPayment.", "fixed": true},
+  {"severity": "minor", "where": "Session 1 order (slides 19-21)", "problem": "The 'Today in one slide' summary came before the Try activity, so the session did not run teaching → summary → exit, and the guide's Try box was not next to its exit ticket.", "fix": "Moved the summary after the Try activity so it sits just before the exit ticket.", "fixed": true},
+  {"severity": "minor", "where": "Slide 14, Program 1.1 code", "problem": "19 code lines (the rule is ≤18), so the font was small.", "fix": "Dropped the redundant first comment line (the tag already says Program 1.1) and shifted the highlights.", "fixed": true},
+  {"severity": "minor", "where": "Slide 33, Program 1.3 code", "problem": "19 code lines (the rule is ≤18).", "fix": "Removed the blank line before Complete(). Merging the nameof lines made the builder report FIT (13pt), so I put them back on separate lines.", "fixed": true},
+  {"severity": "minor", "where": "Slides 71 and 74, marking tables", "problem": "Long cells made the table text shrink until it was hard to read.", "fix": "Cut the Q6/Q7 'Why' cells and the Q14 marking points down to short phrases that keep the notes' meaning.", "fixed": true},
+  {"severity": "minor", "where": "Slide 75, Q14 code callout 3", "problem": "The callout text was too long and showed in a smaller font than the other callouts.", "fix": "Shortened it to 'Counter: no type check'.", "fixed": true}
+ ],
+ "rescore": 9
+}

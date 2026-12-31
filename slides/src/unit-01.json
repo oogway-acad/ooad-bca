@@ -1,0 +1,992 @@
+{
+ "unit": 1,
+ "notes": "Unit 1: Introduction. 4 sessions of 60 minutes (3 theory, 1 tutorial). Session 1: OOA, OOD, OOP and structured vs OO. Session 2: object, class, abstraction, encapsulation, with the interactive POS page. Session 3: modularity, hierarchy, polymorphism, interface/implementation, object interaction. Session 4: tutorial. Running case: Sagarmatha Mart POS, prices in NPR, VAT 13%.",
+ "map_notes": "Show the plan. This unit gives the vocabulary for the whole course: the three activities and the ten basic concepts, all on the Sagarmatha Mart POS. Students know OOP syntax from C++ and Java; this course teaches when and why.",
+ "sessions": [
+  {
+   "title": "OOA, OOD and OOP; structured vs OO",
+   "topics": "1.1",
+   "objectives": [
+    "Define OOA, OOD and OOP and name each one's output",
+    "Follow one POS requirement from problem to C# code",
+    "Compare structured and object-oriented development"
+   ],
+   "notes": "Session 1 of 4 (60 min). Today: the three OO activities and why OO beats structured design for a POS. Keep Program 1.1 visible on a side board: later programs reuse its classes.",
+   "slides": [
+    {
+     "type": "starter",
+     "tag": "Before you start",
+     "questions": [
+      "In C++ or Java, what is the difference between a class and an object? Give one example of each from a college library.",
+      "In Java, what does the keyword `private` do to a field, and why would you use it?",
+      "What is a software requirement? Write one requirement for a library system."
+     ],
+     "answers": [
+      "A class is a template; an object is one instance with real values. `Book` is a class; copy no. 2231 of \"Data Structures\" is an object.",
+      "`private` makes a field visible only inside its own class, so other classes must go through methods that can check each change.",
+      "Something the system must do, or a quality it must have. E.g. \"The system shall let a librarian issue a book and record the due date.\""
+     ],
+     "notes": "~5 min. Paper, from memory, then compare with a neighbour. Take two answers per question. Q2 sets up encapsulation (Session 2)."
+    },
+    {
+     "type": "algorithm",
+     "title": "Sagarmatha Mart: Process Sale",
+     "tag": "The big picture · Case study",
+     "steps": [
+      "Customer comes with goods; cashier starts a new sale",
+      "Cashier scans each item (or types its ID) and quantity",
+      "System shows description, price, running total (2 and 3 repeat per item)",
+      "Cashier ends the sale; system shows total with VAT",
+      "Customer pays; system records payment, works out change",
+      "System prints a receipt and updates stock"
+     ],
+     "points": [
+      "Prices in **NPR**, **13% VAT** on every product",
+      "Pay by cash, card or wallet (eSewa, Khalti)",
+      "Classes: Store, Register, Sale, SalesLineItem, ProductCatalog, ProductDescription, Payment"
+     ],
+     "notes": "~4 min. Tell the story: Sagarmatha Mart is an imaginary Nepali supermarket that wants a POS system on each checkout counter (a register). The program must be correct (VAT to the paisa) and easy to change (prices change weekly, new wallet apps every year). These class names stay the same in every unit. For simple numbers we tax every product at 13%; real VAT law exempts some basic goods."
+    },
+    {
+     "type": "bigidea",
+     "title": "Who should calculate the total?",
+     "tag": "1.1 · Hook",
+     "statement": "The owner says: \"I want the register to show the **total with VAT**.\" Who should calculate it?",
+     "sub": "The register? The printer? A function `calculateTotal()` somewhere?",
+     "notes": "~3 min. Take three answers and do not judge them. Write them on the board; we come back to them at 25 min. Point: each choice gives a different program, and some make next year's changes painful. OOAD is an orderly way to decide."
+    },
+    {
+     "type": "table",
+     "title": "Three activities, three outputs",
+     "tag": "1.1 · Definitions",
+     "headers": [
+      "Activity",
+      "It asks",
+      "Main output"
+     ],
+     "rows": [
+      [
+       "**OOA** (analysis)",
+       "What is the problem?",
+       "use cases, domain model"
+      ],
+      [
+       "**OOD** (design)",
+       "How will software objects solve it?",
+       "class and interaction diagrams"
+      ],
+      [
+       "**OOP** (programming)",
+       "How do we build it in code?",
+       "C# classes"
+      ]
+     ],
+     "caption": "OOAD = OOA + OOD. Problem domain: the real-world area the software serves (here, a checkout).",
+     "notes": "~5 min. Definitions: OOA studies a problem by finding the objects and concepts in the problem domain and describing them. OOD plans a solution as software objects with responsibilities and decides how they work together. OOP implements that design so the program is a collection of cooperating objects. In OOA you look at the shop, not the computer: concepts Sale, Product, Register, Payment, Receipt. Strictly, use cases are requirements; the OO part of analysis is the domain model. Nothing in OOA is code. Ask: which row will we spend Units 3 and 4 on? (OOA, then OOD.)"
+    },
+    {
+     "type": "diagram",
+     "title": "From problem to code",
+     "tag": "1.1 · Figure 1.2",
+     "mermaid": "flowchart LR\n  P[Shop's problem] --> A[OOA]\n  A --> D[OOD]\n  D --> O[OOP]\n  O --> S[Working POS]\n  A -.-> A1[Use cases, domain model]\n  D -.-> D1[Class and interaction diagrams]\n  O -.-> O1[C# classes]",
+     "caption": "Figure 1.2: each activity's output feeds the next. Real projects repeat the loop in small parts.",
+     "notes": "~3 min. Trace the arrows. Stress: in real projects these are not done once in a straight line. A team analyzes, designs and codes a small part, learns, and repeats. Unit 2 calls this the Unified Process."
+    },
+    {
+     "type": "compare",
+     "title": "Analysis or design?",
+     "tag": "1.1 · In plain words",
+     "left": {
+      "heading": "Analysis: doing the right thing",
+      "points": [
+       "Look at the **shop**",
+       "Talk to cashiers and managers",
+       "\"A sale contains many line items\"",
+       "A Sale = the real sale at the counter"
+      ]
+     },
+     "right": {
+      "heading": "Design: doing the thing right",
+      "points": [
+       "Look at the **software**",
+       "Decide what each object *knows* and *does*",
+       "\"The `Sale` knows its line items, so it calculates its total\"",
+       "The register just asks the sale"
+      ]
+     },
+     "notes": "~2 min. Analysis is 'doing the right thing'; design is 'doing the thing right'. The design line on the right already answers our hook question, but we prove it in the example next."
+    },
+    {
+     "type": "warning",
+     "title": "OOAD is not drawing UML",
+     "tag": "1.1 · Common mistake",
+     "wrong": {
+      "text": "\"OOAD means drawing UML diagrams.\""
+     },
+     "right": {
+      "text": "Diagrams only **record** thinking. The real work is deciding which concepts matter and **which object is responsible for what**."
+     },
+     "notes": "~1 min. You can do good OOAD on a whiteboard and bad OOAD in perfect UML. Also: 'first all analysis, then all design, then all coding' is tidy but wrong; requirements change, so OO projects repeat the three in short cycles (Unit 2)."
+    },
+    {
+     "type": "concept",
+     "title": "Reading the C# in these notes",
+     "tag": "1.1 · C# for Java programmers",
+     "points": [
+      "`Price { get; set; }`: a **property** (field + getter/setter)",
+      "`class CashPayment : Payment` means *extends*",
+      "`abstract`/`virtual` method, replaced with `override`",
+      "Top-level statements in `Program.cs` = `Main`",
+      "We write `MakeNewSale()`; Larman writes `makeNewSale()`"
+     ],
+     "code": "dotnet new console\n# paste the code into Program.cs\ndotnet run",
+     "split": 0.6,
+     "notes": "~2 min. C# reads almost like Java. Method names use C# PascalCase (MakeNewSale); Larman's book uses Java camelCase (makeNewSale). Same method. Programs 1.2, 1.3, 1.5 and 1.6 reuse classes from Program 1.1: paste them in where the comment says so."
+    },
+    {
+     "type": "algorithm",
+     "title": "From one requirement to code",
+     "tag": "1.1 · Worked example",
+     "steps": [
+      "**OOA:** find the concepts: register, sale, product, line items",
+      "**OOD:** give each job to the object with the information: line item → its subtotal; sale → subtotal, VAT, total",
+      "**OOP:** translate the design into C# (Program 1.1)",
+      "**Check** by hand"
+     ],
+     "points": [
+      "Requirement: *show subtotal, 13% VAT and total*",
+      "4 instant noodles @ NPR 25",
+      "1 cooking oil 1 L @ NPR 290"
+     ],
+     "notes": "~3 min. Read the requirement: 'The register shall show the subtotal, the 13% VAT and the total of the current sale.' Walk through steps 1-3. A line item knows its product and quantity, so it works out its own subtotal; a sale knows its line items, so it adds them and the VAT. That is the answer to the hook question: the Sale."
+    },
+    {
+     "type": "activity",
+     "title": "Check by hand first",
+     "mode": "individual",
+     "minutes": 3,
+     "steps": [
+      "Subtotal = 4 × 25 + 1 × 290 = ?",
+      "VAT = 13% of the subtotal = ?",
+      "Total = subtotal + VAT = ?"
+     ],
+     "notes": "~3 min. Students compute before you show the program. Answers: subtotal NPR 390.00; VAT NPR 50.70; total NPR 440.70. Take answers, then go to Program 1.1."
+    },
+    {
+     "type": "code",
+     "title": "Program 1.1: the Sale works out its total",
+     "tag": "1.1 · Program 1.1",
+     "code": "public class SalesLineItem\n{\n    public ProductDescription Product { get; }\n    public int Quantity { get; }\n    // constructor sets Product and Quantity\n    public decimal GetSubtotal() => Product.Price * Quantity;\n}\npublic class Sale\n{\n    private const decimal VatRate = 0.13m;\n    private readonly List<SalesLineItem> lineItems = new();\n    // AddLineItem(product, quantity) adds a new SalesLineItem\n    public decimal GetSubtotal() =>\n        lineItems.Sum(item => item.GetSubtotal());\n    public decimal GetVat() =>\n        Math.Round(GetSubtotal() * VatRate, 2);\n    public decimal GetTotal() => GetSubtotal() + GetVat();\n}",
+     "highlight": [
+      6,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "callouts": [
+      "Line item: **its own** subtotal",
+      "Sale adds the line subtotals and VAT",
+      "`decimal`: exact rupees and paisa",
+      "Prints 390.00, 50.70, **440.70**"
+     ],
+     "notes": "~4 min. Show the output (Subtotal NPR 390.00, VAT 13% NPR 50.70, Total NPR 440.70): the program agrees with the hand check. Money uses decimal; double would add tiny rounding errors. The top-level code only ASKS the sale: sale.GetTotal(). That is the OOD step visible in code."
+    },
+    {
+     "type": "question",
+     "tag": "ConcepTest 1",
+     "question": "A diagram shows that `Register` sends `MakeLineItem(desc, 4)` to `Sale`. It is an output of:",
+     "options": [
+      "OOA",
+      "OOD",
+      "OOP",
+      "Requirements"
+     ],
+     "answer": "B",
+     "explain": "It decides how **software objects collaborate**, so it is design. Analysis describes real-world concepts, not messages.",
+     "notes": "~7 min. Vote, pairs discuss 2 min, vote again. A: thinks any picture of POS objects is analysis. C: thinks a method name with brackets means code. D: confuses what the system must do with how objects do it."
+    },
+    {
+     "type": "diagram",
+     "title": "Two ways to decompose the POS",
+     "tag": "Why object-oriented · Figure 1.3",
+     "mermaid": "flowchart LR\n  subgraph S[Structured: functions]\n    direction LR\n    S0[Process sale] --> S1[Read item]\n    S0 --> S2[Compute total]\n    S0 --> S3[Print receipt]\n  end\n  subgraph O[Object-oriented: objects]\n    direction TB\n    O0[Register] --> O1[Sale]\n    O1 --> O2[SalesLineItem]\n    O2 --> O3[ProductDescription]\n  end\n  S ~~~ O",
+     "caption": "Figure 1.3: structured asks \"what are the steps?\"; OO asks \"what are the things, and what does each know and do?\"",
+     "notes": "~4 min. Draw both halves on the board. Structured (function-oriented) development decomposes a system into a hierarchy of functions acting on separate, shared data. OO development decomposes it into objects that hold their own data with the operations on it. Things in a shop change less often than the steps people follow, so an OO structure stays more stable when requirements change."
+    },
+    {
+     "type": "table",
+     "title": "Structured vs object-oriented",
+     "tag": "Why object-oriented · Comparison",
+     "headers": [
+      "Criterion",
+      "Structured",
+      "Object-oriented"
+     ],
+     "rows": [
+      [
+       "Basic unit",
+       "function (procedure)",
+       "object (data + operations)"
+      ],
+      [
+       "Decomposition",
+       "top-down, by steps",
+       "by domain concepts"
+      ],
+      [
+       "Data",
+       "often global or shared",
+       "hidden inside its object"
+      ],
+      [
+       "Effect of a change",
+       "can ripple through many functions",
+       "usually stays inside one class"
+      ],
+      [
+       "Typical diagrams",
+       "data-flow diagram, structure chart",
+       "UML use case, class, sequence"
+      ],
+      [
+       "Fit",
+       "small, stable, calculation-heavy",
+       "large systems with changing requirements"
+      ]
+     ],
+     "caption": "OO is not always better: a small temperature converter needs no class model.",
+     "notes": "~5 min. Go row by row. Ask: a new wallet payment arrives. Where does the change go in each design? (Structured: every function with an if/else on payment type. OO: one new class.) OOAD pays off when a system is large, long-lived and changing, like a POS."
+    },
+    {
+     "type": "activity",
+     "title": "Try: add cash payment (OOD step)",
+     "mode": "pairs",
+     "minutes": 5,
+     "steps": [
+      "New requirement: *for cash, the system shall show the change*",
+      "Customer above (total NPR 440.70) hands over NPR 500",
+      "OOA (done): new concept *payment*, with amount tendered",
+      "**Your turn (OOD):** which object works out the change?",
+      "What does it need, from which other object?"
+     ],
+     "notes": "~5 min. Pairs, OOD step only; they finish the code in the tutorial. Expected: the change needs the money tendered (known by the payment) and the sale total (known by the sale). So CashPayment works out the change and asks the Sale for its total. Change = 500 - 440.70 = NPR 59.30 (keep for Session 4)."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "**OOA**: what is the problem? Use cases, domain model",
+      "**OOD**: which software object does what? Class, interaction diagrams",
+      "**OOP**: write those objects in code",
+      "The object with the information does the job",
+      "OO decomposes by **things**; structured by **steps**"
+     ],
+     "notes": "~1 min. Read the points with the class. Key idea of 1.1: OOA finds the objects in the problem, OOD invents software objects and gives them responsibilities, OOP writes them in code."
+    },
+    {
+     "type": "exit",
+     "questions": [
+      "Name the main output of OOA and of OOD.",
+      "Give one reason an OO POS is easier to change than a structured one."
+     ],
+     "answers": [
+      "OOA: use cases and a domain model. OOD: class diagrams and interaction diagrams.",
+      "E.g. a new payment method is one new class behind a common `Payment` type; in a structured POS every function with an if/else on payment type must be found and edited."
+     ],
+     "notes": "~3 min. Collect the slips. If many confuse OOA and OOD outputs, start Session 2 with the three-activities table again."
+    }
+   ]
+  },
+  {
+   "title": "Object, class, abstraction, encapsulation",
+   "topics": "1.2",
+   "objectives": [
+    "Describe an object by its state, behavior and identity",
+    "Tell a class from an object",
+    "Explain abstraction and encapsulation with POS examples"
+   ],
+   "notes": "Session 2 of 4 (60 min). Today: object and class, then the first two major elements of the object model, abstraction and encapsulation. Booch calls abstraction, encapsulation, modularity and hierarchy the four major elements of the object model. The second half is the interactive page pos-sale-objects.html: have it open before class.",
+   "slides": [
+    {
+     "type": "starter",
+     "tag": "1.1 Check yourself",
+     "questions": [
+      "Classify each as an output of OOA, OOD or OOP: (a) a written Process Sale story, (b) a C# class `Register`, (c) a diagram showing that `Register` sends `MakeLineItem` to `Sale`.",
+      "Why is an OO POS usually easier to change than a structured one when a payment method is added?"
+     ],
+     "answers": [
+      "(a) OOA (a use case, from the user's view). (b) OOP: it is code. (c) OOD: it shows how software objects collaborate.",
+      "Each payment method is a class behind a common `Payment` type, so a new method is a new class and the code using payments does not change. In a structured POS every if/else on payment type must be found and edited."
+     ],
+     "notes": "~5 min. From memory, then compare. Q1(c) is ConcepTest 1 again: check that the class now says OOD."
+    },
+    {
+     "type": "bigidea",
+     "title": "What is an object?",
+     "tag": "1.2 · Object",
+     "statement": "An **object** has **state** (the data it holds now), **behavior** (what it can do) and **identity** (what makes it *this* object, even if the data is the same).",
+     "sub": "In OOA an object is a real thing in the shop; in OOP it is memory created with `new`.",
+     "notes": "~3 min. Students say the three properties back: state, behavior, identity. Identity is the hard one; we test it in ten minutes."
+    },
+    {
+     "type": "concept",
+     "title": "Sale number 1043 at counter 2",
+     "tag": "1.2 · Object example",
+     "points": [
+      "**State:** 3 line items, not yet paid",
+      "**Behavior:** add a line item; calculate the total",
+      "**Identity:** still *that* sale, even if sale 1044 has the same items"
+     ],
+     "lead": "One real sale, seen as an object.",
+     "notes": "~3 min. Ask the class for the state, behavior and identity of one ProductDescription object, 'Biscuits, NPR 45'. (State: ID 1003, Biscuits, 45; behavior: its price can be read and changed; identity: it is not the toothpaste object, nor another Biscuits object.)"
+    },
+    {
+     "type": "table",
+     "title": "Class vs object",
+     "tag": "1.2 · Class",
+     "headers": [
+      "Criterion",
+      "Class",
+      "Object"
+     ],
+     "rows": [
+      [
+       "What it is",
+       "a description, a template",
+       "one instance of that description"
+      ],
+      [
+       "When it exists",
+       "written in the source code",
+       "created at run time with `new`"
+      ],
+      [
+       "How many",
+       "one per kind of thing",
+       "any number"
+      ],
+      [
+       "Has state?",
+       "no (only the *kinds* of data)",
+       "yes (actual values)"
+      ],
+      [
+       "POS example",
+       "`Sale`",
+       "sale number 1043"
+      ]
+     ],
+     "lead": "A **class** describes a set of objects with the same attributes, operations and relationships; each object is an **instance**.",
+     "notes": "~4 min. ProductDescription is a class; 'Biscuits, NPR 45' and 'Toothpaste, NPR 150' are two of its instances. Ask: is ProductDescription itself a product on the shelf? (No: it is the description; each instance describes one product.)"
+    },
+    {
+     "type": "question",
+     "tag": "ConcepTest 2 · Identity",
+     "question": "Uses `ProductDescription` from Program 1.1. What is printed?",
+     "code": "var d = new ProductDescription(\n        1003, \"Biscuits\", 45m);\nvar e = d;\ne = new ProductDescription(\n        1003, \"Biscuits\", 45m);\ne.Price = 50m;\nConsole.WriteLine(d.Price);",
+     "options": [
+      "50",
+      "45",
+      "Compile error",
+      "False"
+     ],
+     "answer": "B",
+     "explain": "After the second `new`, `d` and `e` are **different objects** (identity), so changing `e` leaves `d` unchanged.",
+     "notes": "~4 min. Vote, pairs 1-2 min, vote again. A: thinks e still refers to d's object; misses that the second new makes e refer to a new object. C: thinks a variable cannot be assigned twice. D: mixes up printing a price with comparing objects (d == e)."
+    },
+    {
+     "type": "code",
+     "title": "Program 1.2: equal state is not the same object",
+     "tag": "1.2 · Program 1.2",
+     "code": "// Program 1.2: state, behavior and identity\nvar a = new ProductDescription(1003, \"Biscuits\", 45m);\nvar b = new ProductDescription(1003, \"Biscuits\", 45m);\nvar c = a;                 // the SAME object as a\n\nConsole.WriteLine(a == b); // equal state\nConsole.WriteLine(a == c); // one object, two names\n\nc.Price = 50m;             // change state through c\nConsole.WriteLine(a.Price);// ... a sees it\nConsole.WriteLine(b.Price);// a different object",
+     "highlight": [
+      4,
+      6,
+      7,
+      9
+     ],
+     "callouts": [
+      "`a == b` → **False**: equal state, two objects",
+      "`a == c` → **True**: one object, two names",
+      "`a.Price` → **50**: changed through `c`",
+      "`b.Price` → **45**: a different object"
+     ],
+     "notes": "~3 min. Output: False, True, 50, 45. C# == on classes compares references by default, like Java. Analogy: two identical Wai Wai packets on a shelf: the same contents, but two packets. Writing your name on one does not mark the other."
+    },
+    {
+     "type": "bigidea",
+     "title": "Abstraction",
+     "tag": "1.2 · Abstraction",
+     "statement": "**Abstraction** shows the essential characteristics of a thing, *for a given purpose*, and ignores the rest.",
+     "sub": "Good abstraction is the first skill of OOA: choosing what to leave out.",
+     "notes": "~3 min. Hold up a toothpaste tube (or imagine one): it has a color, weight, flavor, supplier and expiry date. Ask: which of these does the checkout need? (Item ID, description, price only.)"
+    },
+    {
+     "type": "diagram",
+     "title": "One real product, two abstractions",
+     "tag": "1.2 · Figure 1.4",
+     "mermaid": "flowchart LR\n  R[Real toothpaste tube] --> P[POS: ProductDescription]\n  R --> W[Inventory: StockItem]\n  P -.-> P1[itemID, description, price]\n  W -.-> W1[itemID, quantityOnHand, reorderLevel]",
+     "caption": "Figure 1.4: the checkout keeps the price; the warehouse keeps stock and reorder level. Each view fits its purpose.",
+     "notes": "~5 min. The checkout needs item ID, description and price, so ProductDescription keeps only those. The warehouse needs quantity in stock and reorder level, so StockItem keeps those. Neither is 'more correct': each fits its purpose."
+    },
+    {
+     "type": "bigidea",
+     "title": "Encapsulation",
+     "tag": "1.2 · Encapsulation",
+     "statement": "**Encapsulation** keeps an object's data and operations together and **hides** the inner details, so others use it only through its public operations.",
+     "sub": "Abstraction decides *what* the outside sees; encapsulation *enforces* it. A rule that must always hold is an **invariant**.",
+     "notes": "~3 min. Hiding the details is also called information hiding. The benefit is control: the object checks every change to its own data. A sale has two invariants: (1) a quantity is at least 1; (2) nothing is added after the sale is complete."
+    },
+    {
+     "type": "code",
+     "title": "Program 1.3: the Sale guards its line items",
+     "tag": "1.2 · Program 1.3",
+     "code": "public class Sale   // Program 1.3, shortened\n{\n    private readonly List<SalesLineItem> lineItems = new();\n    public bool IsComplete { get; private set; }\n    public void AddLineItem(ProductDescription product,\n                            int quantity)\n    {\n        if (IsComplete)\n            throw new InvalidOperationException(\n                \"the sale is already complete.\");\n        if (quantity <= 0)\n            throw new ArgumentOutOfRangeException(\n                nameof(quantity),\n                \"quantity must be at least 1.\");\n        lineItems.Add(new SalesLineItem(product, quantity));\n    }\n    public void Complete() => IsComplete = true;\n}",
+     "highlight": [
+      3,
+      4,
+      8,
+      11
+     ],
+     "callouts": [
+      "List is `private`: hidden",
+      "`IsComplete`: others read, not write",
+      "Rule 1: nothing added after complete",
+      "Rule 2: quantity at least 1"
+     ],
+     "notes": "~3 min. LineItemCount and GetSubtotal are cut here; they are in the notes. The only way into lineItems is AddLineItem, which checks both rules. 'sale.lineItems.Clear();' does not even compile: error CS0122, 'Sale.lineItems' is inaccessible. The compiler itself protects the sale. Next slide: predict the output."
+    },
+    {
+     "type": "table",
+     "title": "Predict the three output lines",
+     "tag": "1.2 · Program 1.3 output",
+     "lead": "Soap NPR 60, biscuits NPR 45. First `sale.AddLineItem(soap, 3)` succeeds.",
+     "headers": [
+      "Call",
+      "Output"
+     ],
+     "rows": [
+      [
+       "`AddLineItem(biscuits, -2)`",
+       "Rejected: quantity must be at least 1. (Parameter 'quantity')"
+      ],
+      [
+       "`Complete()`, then `AddLineItem(biscuits, 1)`",
+       "Rejected: the sale is already complete."
+      ],
+      [
+       "print count and subtotal",
+       "Line items: 1, subtotal NPR 180.00"
+      ]
+     ],
+     "reveal": true,
+     "mono": [
+      0
+     ],
+     "notes": "~3 min. Before each row appears, ask: what is printed? Both wrong calls are refused; only the 3 soaps are in the sale, 3 × 60 = NPR 180.00."
+    },
+    {
+     "type": "warning",
+     "title": "Getters and setters are not encapsulation",
+     "tag": "1.2 · Common mistake",
+     "wrong": {
+      "text": "\"Encapsulation = a private field plus a public getter and setter for each.\""
+     },
+     "right": {
+      "text": "A public setter lets anyone change anything. Offer **meaningful operations** (`AddLineItem`, `Complete`) that keep the rules."
+     },
+     "notes": "~1 min. Show the idea: a Sale with public List<SalesLineItem> Items { get; set; }. Ask 'Can I set quantity -4 now?' Yes, so nothing is protected. The interactive page next shows the same idea in action."
+    },
+    {
+     "type": "activity",
+     "title": "Interactive: run a sale with encapsulation",
+     "mode": "class",
+     "minutes": 8,
+     "steps": [
+      "Open `pos-sale-objects.html`",
+      "Press `register.MakeNewSale()`",
+      "Enter 1001 × 4, 1002 × 3, 1003 × 2",
+      "**Predict** the total, then `register.EndSale()`",
+      "**Predict** the change from NPR 500, then `payment.Authorize()`"
+     ],
+     "notes": "~8 min. Projected; stop before each step and have the class predict. Lines: 4 × 25 = 100, 3 × 60 = 180, 2 × 45 = 90. Subtotal NPR 370.00, VAT NPR 48.10, total NPR 418.10. Change from NPR 500 cash: NPR 81.90."
+    },
+    {
+     "type": "activity",
+     "title": "Interactive: switch encapsulation off",
+     "mode": "class",
+     "minutes": 7,
+     "steps": [
+      "Press **Reset everything**; untick **Encapsulation**",
+      "Repeat the same sale up to `EndSale()`",
+      "Direct access: set line 1's quantity to **−4**",
+      "What is the total now?",
+      "Which two rules are broken?"
+     ],
+     "notes": "~7 min. With line 1 at -4 the line subtotal becomes -100, so the subtotal drops from 370 to 170 (read the exact total from the page). Broken rules: quantity at least 1, and the sale was changed after it ended (nothing changes after the sale is complete). Ask: which C# keyword stopped this in Program 1.3? (private.)"
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Object = **state + behavior + identity**",
+      "Equal state is not the same object (`a == b` is False)",
+      "Class = description; object = instance",
+      "Abstraction **chooses** what matters for a purpose",
+      "Encapsulation **hides and protects** the rest"
+     ],
+     "notes": "~1 min. Read with the class."
+    },
+    {
+     "type": "exit",
+     "questions": [
+      "Two objects have identical data. Are they the same object? What property decides?",
+      "Name the two rules (invariants) that `Sale` guards in Program 1.3."
+     ],
+     "answers": [
+      "No. Identity decides: they are two objects with equal state (`a == b` is False).",
+      "A quantity is at least 1; nothing is added after the sale is complete."
+     ],
+     "notes": "~4 min. Collect the slips. If identity is shaky, repeat the Wai Wai packet analogy in the next starter."
+    }
+   ]
+  },
+  {
+   "title": "Modularity, hierarchy, polymorphism, interaction",
+   "topics": "1.2",
+   "objectives": [
+    "Explain modularity, cohesion and coupling",
+    "Tell an is-a hierarchy from a part-of hierarchy",
+    "Predict polymorphic calls and explain interface vs implementation",
+    "Trace Process Sale as messages between objects"
+   ],
+   "notes": "Session 3 of 4 (60 min). Today: the rest of the ten concepts: modularity, hierarchy, polymorphism, interface and implementation, object interaction. Keep Program 1.1 visible on a side board.",
+   "slides": [
+    {
+     "type": "starter",
+     "title": "Abstraction or encapsulation?",
+     "tag": "1.2 · Misconceptions",
+     "questions": [
+      "`StockItem` keeps only item ID, quantity on hand and reorder level.",
+      "`lineItems` in `Sale` is `private`.",
+      "`IsComplete` has a `private` setter."
+     ],
+     "answers": [
+      "Abstraction: it chooses what matters for the warehouse.",
+      "Encapsulation: it hides the list so only `AddLineItem` can change it.",
+      "Encapsulation: others may read it but only the sale can change it."
+     ],
+     "notes": "~5 min. Abstraction CHOOSES what the outside sees; encapsulation HIDES AND PROTECTS the rest. If students say 'both' for case 1, ask what is being hidden (nothing: data is left out, not hidden)."
+    },
+    {
+     "type": "bigidea",
+     "title": "Modularity",
+     "tag": "1.2 · Modularity",
+     "statement": "**Modularity** divides a system into **modules** that can be built and changed fairly independently.",
+     "sub": "A good module is **cohesive** (one job) and **loosely coupled** (depends on few others). In C#: a namespace or an assembly (`.dll`).",
+     "notes": "~3 min. Cohesion = everything in the module is about one job. Coupling = how much it depends on other modules. We want high cohesion, low coupling."
+    },
+    {
+     "type": "diagram",
+     "title": "Possible modules of the POS",
+     "tag": "1.2 · Figure 1.5",
+     "mermaid": "flowchart LR\n  S[Sales: Register, Sale, SalesLineItem] --> C[Catalog: ProductCatalog, ProductDescription]\n  S --> P[Payments: Payment and kinds]\n  S --> I[Inventory: StockItem]",
+     "caption": "Figure 1.5: the Payments team can add a new wallet without touching Catalog.",
+     "notes": "~4 min. Ask: Sagarmatha Mart adds Khalti. Which module changes? (Payments only.) So a large team can work in parallel. Ask: which modules does Sales depend on? (All three: it is the most coupled; the others do not depend on each other.)"
+    },
+    {
+     "type": "bigidea",
+     "title": "Hierarchy",
+     "tag": "1.2 · Hierarchy",
+     "statement": "**Hierarchy** is a ranking or ordering of abstractions: **is-a** (generalization, built with inheritance) and **part-of** (aggregation, one object made of others).",
+     "sub": "Is-a: cash, card and wallet payments are each **a** payment. Part-of: a line item is **part of** a sale.",
+     "notes": "~2 min. Payment holds what all payments share: an amount and Authorize(). The two kinds are different questions: 'what kind of thing is it?' versus 'what is it made of?'."
+    },
+    {
+     "type": "diagram",
+     "title": "Is-a and part-of in the POS",
+     "tag": "1.2 · Figure 1.6",
+     "mermaid": "classDiagram\n  Payment <|-- CashPayment\n  Payment <|-- CardPayment\n  Payment <|-- WalletPayment\n  Sale *-- SalesLineItem\n  SalesLineItem --> ProductDescription\n  class Payment {\n    +Amount\n    +Authorize()\n  }",
+     "caption": "Hollow triangle: \"is a kind of\". Filled diamond: \"is made of\" (composition). Plain arrow: only \"refers to\".",
+     "notes": "~3 min. Read Figure 1.6 aloud: CashPayment is a kind of Payment; a Sale is made of SalesLineItems; a SalesLineItem refers to a ProductDescription. The filled diamond is composition, a strong aggregation where each part belongs to one whole. The plain arrow is not a hierarchy: an association (Unit 2). Unit 2 teaches the UML notation properly."
+    },
+    {
+     "type": "warning",
+     "title": "A line item is not a kind of sale",
+     "tag": "1.2 · Common mistake",
+     "wrong": {
+      "text": "`class SalesLineItem : Sale`, because a line item \"belongs to\" a sale."
+     },
+     "right": {
+      "text": "Sentence test: \"X is a **kind** of Y\" → generalization; \"X is a **part** of Y\" → aggregation/composition. A line item is a part of a sale."
+     },
+     "notes": "~5 min. Say both sentences aloud: 'A line item is a kind of sale' sounds wrong, so it is not inheritance. Then pairs test three pairs from Figure 1.6 with the sentence test (CashPayment/Payment: kind of; SalesLineItem/Sale: part of; SalesLineItem/ProductDescription: neither, it only refers to it)."
+    },
+    {
+     "type": "question",
+     "tag": "ConcepTest 3 · Is-a vs part-of",
+     "question": "Which statement describes a **\"part-of\"** hierarchy in the POS?",
+     "options": [
+      "`CashPayment` and `Payment`",
+      "`SalesLineItem` and `Sale`",
+      "`SalesLineItem` and `ProductDescription`",
+      "`Register` and `Store`'s address"
+     ],
+     "answer": "B",
+     "explain": "A sale is made of its line items: composition, the filled diamond.",
+     "notes": "~6 min. Vote, pairs, vote again. A: confuses kind-of with part-of. C: the plain arrow is an association; a line item only refers to a product. D: an attribute, not a hierarchy of abstractions."
+    },
+    {
+     "type": "code",
+     "title": "Polymorphism: one message, three behaviors",
+     "tag": "1.2 · Program 1.4",
+     "code": "// Program 1.4 (excerpt): one message, three behaviors\nList<Payment> payments =\n[\n    new CashPayment(500m, 418.10m),\n    new CardPayment(418.10m, \"4111\"),\n    new WalletPayment(418.10m, \"98XXXXXX21\"),\n];\nforeach (Payment p in payments)\n    Console.WriteLine(p.Authorize());   // decided at run time\n\npublic abstract class Payment\n{\n    public decimal Amount { get; }\n    protected Payment(decimal amount) => Amount = amount;\n    public abstract string Authorize();\n}\n// CashPayment, CardPayment, WalletPayment : Payment\n// each one: public override string Authorize() => ...",
+     "highlight": [
+      9,
+      15,
+      17
+     ],
+     "callouts": [
+      "`p` has type `Payment`",
+      "Each subclass **overrides** `Authorize()`",
+      "Real class chosen at **run time**",
+      "Which `Authorize()` runs?"
+     ],
+     "notes": "~4 min. Polymorphism (Greek: many forms): the same message, sent to objects of different classes, makes each respond in its own way; the sender does not know the exact class. Cash works out change; card asks the external Payment Authorization Service; wallet sends a request to the customer's phone. Ask 'Which Authorize() runs?' for each object BEFORE the next slide. Choosing by the object's real class at run time is dynamic binding."
+    },
+    {
+     "type": "table",
+     "title": "Which Authorize() runs?",
+     "tag": "1.2 · Program 1.4 output",
+     "headers": [
+      "Object in the list",
+      "Prints"
+     ],
+     "rows": [
+      [
+       "`CashPayment(500m, 418.10m)`",
+       "Cash: NPR 500.00 received, change NPR 81.90"
+      ],
+      [
+       "`CardPayment(418.10m, \"4111\")`",
+       "Card: NPR 418.10 sent to bank for card ending 4111"
+      ],
+      [
+       "`WalletPayment(418.10m, ...)`",
+       "Wallet: NPR 418.10 payment request sent to 98XXXXXX21"
+      ]
+     ],
+     "reveal": true,
+     "mono": [
+      0,
+      1
+     ],
+     "caption": "Without polymorphism: an if/else chain on payment type, edited for every new method. With it: add a subclass.",
+     "notes": "~6 min. Before each row appears, ask which Authorize() runs and what it prints. Change = 500 - 418.10 = NPR 81.90. Then the caption: without polymorphism the register needs an if/else chain on the payment type, edited for every new method; with it, you add a subclass and the register does not change. Ask: what changes for a QR payment? Let two students answer; it is the exit ticket."
+    },
+    {
+     "type": "code",
+     "title": "Interface vs implementation",
+     "tag": "1.2 · Program 1.5",
+     "code": "public interface ITaxCalculator          // WHAT\n{\n    string Name { get; }\n    decimal TaxFor(decimal amount);\n}\npublic class VatCalculator : ITaxCalculator   // one HOW\n{\n    public string Name => \"VAT 13%\";\n    public decimal TaxFor(decimal amount) =>\n        Math.Round(amount * 0.13m, 2);\n}\npublic class Sale   // knows only the interface\n{\n    private readonly ITaxCalculator tax;\n    public Sale(ITaxCalculator tax) => this.tax = tax;\n    public decimal GetTotal() =>\n        GetSubtotal() + tax.TaxFor(GetSubtotal());\n}",
+     "highlight": [
+      1,
+      6,
+      12,
+      17
+     ],
+     "callouts": [
+      "Interface: **what** (outside view)",
+      "Implementation: **how** (inside view)",
+      "2 toothpastes: VAT total **NPR 339.00**",
+      "`NoTaxCalculator`: **NPR 300.00**"
+     ],
+     "notes": "~3 min. The interface of a class is its outside view: the operations others may call. The implementation is the inside view: hidden data and code. C#'s interface keyword declares an interface on its own (C# 8+ allows default methods, which we do not use). 2 × 150 = 300; 13% is 39, so 339.00 with VatCalculator, 300.00 with NoTaxCalculator (a test version). NoTaxCalculator's Name is 'No tax' and TaxFor returns 0m. Sale never names a calculator class."
+    },
+    {
+     "type": "question",
+     "tag": "ConcepTest 4 · Interface vs implementation",
+     "question": "In Program 1.5 the government changes VAT to 15%. Which code must change?",
+     "options": [
+      "`Sale.GetTotal()`",
+      "`ITaxCalculator`",
+      "Only `VatCalculator`",
+      "Every class in the program"
+     ],
+     "answer": "C",
+     "explain": "The **implementation** changes; `Sale` depends only on the interface.",
+     "notes": "~4 min. Vote, pairs, vote again. A: thinks the user of the interface holds the rule. B: confuses the interface (what) with the implementation (how). D: the structured-thinking ripple that OO is designed to avoid."
+    },
+    {
+     "type": "diagram",
+     "title": "Messages for one \"enter item\" step",
+     "tag": "1.2 · Figure 1.7",
+     "mermaid": "sequenceDiagram\n  participant Cashier\n  participant R as Register\n  participant C as ProductCatalog\n  participant S as Sale\n  participant L as SalesLineItem\n  Cashier->>R: EnterItem(1001, 4)\n  R->>C: GetProductDescription(1001)\n  C-->>R: Instant noodles, NPR 25\n  R->>S: MakeLineItem(desc, 4)\n  S->>L: new SalesLineItem(desc, 4)",
+     "caption": "Figure 1.7: a sequence diagram. Time runs down; each arrow is a message (a method call).",
+     "notes": "~4 min. Object interaction: objects work together by sending messages; a message is a request to run one of the receiver's operations. Trace on the board: the register does not know prices, so it asks the catalog, then tells the sale, which creates the line item (part-of)."
+    },
+    {
+     "type": "table",
+     "title": "Tracing Process Sale through the objects",
+     "tag": "1.2 · Program 1.6",
+     "headers": [
+      "Step",
+      "Message",
+      "What happens",
+      "Result (NPR)"
+     ],
+     "rows": [
+      [
+       "1",
+       "`MakeNewSale()`",
+       "register creates a `Sale`",
+       "current sale set"
+      ],
+      [
+       "2",
+       "`EnterItem(1001, 4)`",
+       "asks catalog, tells sale `MakeLineItem`",
+       "4 × 25 = 100.00"
+      ],
+      [
+       "3",
+       "`EnterItem(1002, 3)`, `(1003, 2)`",
+       "same messages again",
+       "180.00, 90.00"
+      ],
+      [
+       "4",
+       "`EndSale()`",
+       "asks sale subtotal, VAT, total",
+       "370.00, 48.10, 418.10"
+      ],
+      [
+       "5",
+       "`MakePayment(500m)`",
+       "asks sale for its total",
+       "change 81.90"
+      ]
+     ],
+     "reveal": true,
+     "mono": [
+      1
+     ],
+     "lead": "4 noodles, 3 soaps, 2 biscuits; NPR 500 cash.",
+     "notes": "~5 min. Before each row appears, students name the message and the result. Step 2: GetProductDescription(1001) to the catalog, then MakeLineItem to the sale. Step 4: subtotal 100 + 180 + 90 = 370.00; VAT 13% = 48.10; total 418.10. The sale's list stays private throughout (encapsulation). Program 1.6 prints exactly these numbers."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Modules: **cohesive**, **loosely coupled**",
+      "Is-a = kind of (triangle); part-of = made of (diamond)",
+      "Polymorphism: one message, each class its own way",
+      "Users depend on the **interface**, not the implementation",
+      "Objects work by sending **messages**"
+     ],
+     "notes": "~1 min. Key idea of 1.2: objects hide their data behind an interface, keep only what matters, fall into kinds and parts, answer the same message in their own ways, and get work done by messages."
+    },
+    {
+     "type": "exit",
+     "questions": [
+      "Sagarmatha Mart adds a QR payment. Which line(s) of Program 1.4 change?",
+      "Write one is-a and one part-of pair from the POS."
+     ],
+     "answers": [
+      "Only the list: add a `new QrPayment(...)` entry, plus the new `QrPayment : Payment` class. The `foreach` loop and `Payment` do not change.",
+      "Is-a: `CashPayment` is a `Payment`. Part-of: `SalesLineItem` is part of `Sale`."
+     ],
+     "notes": "~5 min. Collect the slips. Common wrong answer: 'the foreach loop changes'. Revisit in the tutorial starter if many say so."
+    }
+   ]
+  },
+  {
+   "title": "Tutorial: practice and exam technique",
+   "topics": "1.1, 1.2",
+   "objectives": [
+    "Finish the two Try boxes in C#",
+    "Write 2-mark answers in 60 words",
+    "Model a new system (the canteen) with the unit's concepts"
+   ],
+   "notes": "Session 4 of 4 (60 min, tutorial). Practice only, no new content. Pairs and groups of 3-4. Have the Q14 marking points ready.",
+   "slides": [
+    {
+     "type": "starter",
+     "tag": "1.2 Check yourself",
+     "questions": [
+      "Sagarmatha Mart adds payment by QR code. Using Program 1.4, explain which concept means the `foreach` loop needs no change.",
+      "In Program 1.4, change the first payment to `new CashPayment(400m, 418.10m)`. What is the first line printed, and whose `Authorize()` produced it?"
+     ],
+     "answers": [
+      "Polymorphism: a new `QrPayment : Payment` supplies its own `Authorize()` override, chosen at run time, so the loop is unchanged.",
+      "`Cash: NPR 400.00 is less than NPR 418.10, refused`. `CashPayment`'s override runs (dynamic binding); 400 < 418.10 selects the refusal."
+     ],
+     "notes": "~5 min. From memory, then compare."
+    },
+    {
+     "type": "activity",
+     "title": "Finish both Try boxes",
+     "mode": "pairs",
+     "minutes": 7,
+     "steps": [
+      "**Cash:** write `CashPayment` for Program 1.1 with `ChangeFor(Sale sale)`",
+      "Change from NPR 500 on the NPR 440.70 sale = ?",
+      "**Voucher:** write `GiftVoucherPayment : Payment` for Program 1.4",
+      "Its `Authorize()` returns `Voucher: NPR 418.10 redeemed from voucher DASHAIN-500`",
+      "Which lines outside your class change? Which must *not*?"
+     ],
+     "notes": "~7 min. Pairs. Then two pairs write their answers on the board. CashPayment answer: AmountTendered property; ChangeFor(Sale sale) => AmountTendered - sale.GetTotal(), so the payment asks the sale. Change = 500 - 440.70 = NPR 59.30."
+    },
+    {
+     "type": "code",
+     "title": "Try box answers: two new classes",
+     "tag": "Try box · Answer",
+     "code": "public class CashPayment            // Try box 1.1: change 59.30\n{\n    public decimal AmountTendered { get; }\n    public CashPayment(decimal amountTendered) =>\n        AmountTendered = amountTendered;\n    public decimal ChangeFor(Sale sale) =>\n        AmountTendered - sale.GetTotal();   // asks the sale\n}\npublic class GiftVoucherPayment : Payment   // Try box 1.2\n{\n    private readonly string voucherCode;\n    public GiftVoucherPayment(decimal amount, string voucherCode)\n        : base(amount) => this.voucherCode = voucherCode;\n    public override string Authorize() =>\n      $\"Voucher: NPR {Amount:F2} redeemed from voucher {voucherCode}\";\n}\n// Program 1.4's list gets one more line:\n//   new GiftVoucherPayment(418.10m, \"DASHAIN-500\"),",
+     "highlight": [
+      7,
+      9,
+      14,
+      18
+     ],
+     "notes": "~3 min. Compare with the board answers. CashPayment: the payment knows the money tendered, the sale knows its total, so ChangeFor asks the sale: 500 - 440.70 = NPR 59.30. GiftVoucherPayment: a voucher is a payment with its own Authorize() override; it prints 'Voucher: NPR 418.10 redeemed from voucher DASHAIN-500'. Only the list changes; the foreach loop and Payment do not."
+    },
+    {
+     "type": "activity",
+     "title": "Short-answer drill: Q7 and Q6",
+     "mode": "individual",
+     "minutes": 8,
+     "steps": [
+      "**Q7:** what does this print? Explain each line (60 words)",
+      "**Q6:** `BankAccount` has a public field `balance`. Which concept does this weaken, and why? (60 words)",
+      "Swap with a neighbour and mark"
+     ],
+     "code": "var a = new ProductDescription(\n        1003, \"Biscuits\", 45m);\nvar b = new ProductDescription(\n        1003, \"Biscuits\", 45m);\nvar c = a;\nb = a;              // the extra line\nConsole.WriteLine(a == b);\nConsole.WriteLine(a == c);\nc.Price = 50m;\nConsole.WriteLine(a.Price);\nConsole.WriteLine(b.Price);",
+     "notes": "~8 min. 2-mark answers: about 60 words each. Then swap and mark with the next slide."
+    },
+    {
+     "type": "table",
+     "title": "Marking Q7 and Q6",
+     "tag": "Q6, Q7 · Answers",
+     "headers": [
+      "Question",
+      "Answer",
+      "Why"
+     ],
+     "rows": [
+      [
+       "Q7",
+       "True, True, 50, 50",
+       "after `b = a` all three names: **one** object"
+      ],
+      [
+       "Q6",
+       "weakens **encapsulation**",
+       "anyone can set `balance`, even negative, bypassing `Withdraw`"
+      ],
+      [
+       "Q6 fix",
+       "make `balance` private",
+       "add checking methods"
+      ]
+     ],
+     "notes": "~2 min. Q7: the second Biscuits object is no longer used; changing the price through c changes the one object, so a.Price and b.Price are both 50. Q6 example: account.balance = -5000; in some report class would be accepted silently."
+    },
+    {
+     "type": "bigidea",
+     "title": "Case: the college canteen (Q14)",
+     "tag": "In-class activity · Q14",
+     "statement": "The cashier enters a student's items from the menu (momo, chowmein, tea), the system shows the bill, and the student pays by **cash** or **mobile wallet**.",
+     "sub": "(a) five classes and their jobs · (b) one is-a, one part-of · (c) encapsulation, polymorphism, C# sketch · (d) OOA, OOD, OOP",
+     "notes": "~2 min. Read the case aloud. This is a 10-mark question; today's groups do the design core."
+    },
+    {
+     "type": "activity",
+     "title": "Group design task",
+     "mode": "groups",
+     "minutes": 23,
+     "steps": [
+      "Alone (5 min): underline the **nouns**; list candidate classes",
+      "Group (10 min): agree five classes, one line each (\"knows… / does…\")",
+      "Draw one is-a and one part-of with the Figure 1.6 symbols",
+      "Group (5 min): sketch `Payment`, `CashPayment`, `WalletPayment` in C#; say where encapsulation protects the order",
+      "Two groups present (3 min): \"Is every part-of really part-of?\""
+     ],
+     "notes": "~23 min. Groups of 3-4. Walk round. Expected: MenuItem, Menu, OrderLine, Order, Payment, Counter; CashPayment/WalletPayment is-a Payment; OrderLine part-of Order; a private list of lines in Order with AddLine; an abstract Authorize() overridden in each payment class. Watch for OrderLine inheriting from Order: use the sentence test. Presentations are short: take one comment from the class per group."
+    },
+    {
+     "type": "table",
+     "title": "Q14 marking points",
+     "tag": "Q14 · Answers",
+     "headers": [
+      "Part",
+      "Marking point",
+      "Marks"
+     ],
+     "rows": [
+      [
+       "(a)",
+       "five classes with clear jobs (`Order`, `OrderLine`, `Menu`…)",
+       "2.5"
+      ],
+      [
+       "(b)",
+       "is-a: `CashPayment` is a `Payment`; part-of: `OrderLine` in `Order`",
+       "2"
+      ],
+      [
+       "(c)",
+       "order's lines encapsulated; polymorphic `Authorize()` sketch",
+       "3"
+      ],
+      [
+       "(d)",
+       "OOA, OOD and OOP described for this system",
+       "2.5"
+      ]
+     ],
+     "notes": "~3 min. Groups mark their own work. (a) MenuItem knows a dish's name and price (momo NPR 150, tea NPR 25); Order knows its lines and works out the bill; Counter starts an order, adds items, takes payment. (c) Order keeps its lines private, offers AddLine(item, quantity) and a read-only Total."
+    },
+    {
+     "type": "code",
+     "title": "Q14 (c): the payment classes",
+     "tag": "Q14 · Model answer",
+     "code": "public abstract class Payment\n{\n    public decimal Amount { get; }\n    protected Payment(decimal amount) => Amount = amount;\n    public abstract string Authorize();\n}\npublic class CashPayment : Payment\n{\n    public CashPayment(decimal amount) : base(amount) { }\n    public override string Authorize() =>\n        $\"Cash NPR {Amount:F2} received\";\n}\npublic class WalletPayment : Payment\n{\n    public WalletPayment(decimal amount) : base(amount) { }\n    public override string Authorize() =>\n        $\"Wallet request NPR {Amount:F2} sent\";\n}",
+     "highlight": [
+      5,
+      9,
+      15
+     ],
+     "callouts": [
+      "Abstract `Authorize()` in `Payment`",
+      "Each payment overrides it",
+      "Counter: no type check",
+      "Card later? Add `CardPayment`; counter unchanged"
+     ],
+     "notes": "~4 min. Read the model answer's key lines. (d): OOA lists concepts (student, menu, menu item, order, order line, payment, counter) and the use case 'Order food and pay'; OOD assigns responsibilities (OrderLine computes its line total, Order adds them, Counter coordinates); OOP writes the classes in C#. The team builds order-and-cash first, then adds wallet in the next iteration."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "The object with the information does the job",
+      "Private data + checking operations = encapsulation",
+      "New kind of payment = new subclass, sender unchanged",
+      "Sentence test: *kind of* vs *part of*",
+      "2 marks ≈ 60 words: definition + POS example"
+     ],
+     "notes": "~1 min. Unit 1 done. Unit 2 gives the UML notation behind Figures 1.6 and 1.7."
+    },
+    {
+     "type": "exit",
+     "title": "Homework: Q12 (Evaluate)",
+     "sub": "Written, about 250 words. Due next class.",
+     "questions": [
+      "A teammate's `Sale` has a public `Items` list, a public `Total` field, `PrintReceipt()` and `ChargeCard()`. Judge its encapsulation and cohesion, and propose a better design (Q12 in the notes)."
+     ],
+     "answers": [
+      "Encapsulation weak: public `Items` and `Total` allow bad lines and a wrong total. Cohesion low: sale data, printing and bank talk in one class. Better: `Sale` (private list, `AddLineItem`, computed total), `ReceiptPrinter`, `CardPayment : Payment` in a Payments module."
+     ],
+     "notes": "~2 min. Set Q12 as homework (or the assignment: redesign the bad class, 10 marks). Point to the notes for the code."
+    }
+   ]
+  }
+ ]
+}
