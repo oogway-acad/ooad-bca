@@ -1,0 +1,91 @@
+{
+ "score": 7,
+ "verdict": "FAIL",
+ "issues": [
+  {
+   "severity": "major",
+   "where": "S6 Figure 3.9 parts 1-2, Figure 3.10 part 1; S8 Handle Returns answer parts 1-2 (activity diagrams)",
+   "problem": "Wide LR Mermaid figures rendered with labels around 9-10pt; the two Handle Returns answers were at about 71-73% scale, below the builder's 75% limit, but the FIT check missed them because Mermaid shrinks wide diagrams inside the PNG.",
+   "fix": "Tighter node/rank spacing, labels broken over two lines, subgraph title margin so partition names are not covered; Handle Returns part 1 now starts after the given steps and part 2 after End return. All now about 90-115% scale.",
+   "fixed": true
+  },
+  {
+   "severity": "major",
+   "where": "S7 Figure 3.11 and 3.13, S8 Handle Returns SSD answer, S9 Figure 3.16 (sequence diagrams)",
+   "problem": "Sequence diagram text was too small to read from the back: Figure 3.11 drew the actors twice (mirrored), Figure 3.13 (11 messages) and the Handle Returns SSD were height-limited, and Figure 3.16 was width-limited.",
+   "fix": "Set mirrorActors false; split Figure 3.13 into two slides (three items / end and pay) and the Handle Returns SSD into two (items / approval and refund), timings kept; tighter actor spacing on Figure 3.16.",
+   "fixed": true
+  },
+  {
+   "severity": "major",
+   "where": "S4 'One possible answer (part)' (futsal domain model)",
+   "problem": "In the Rate class, 'dayType : Text' and 'pricePerHour : Money' were drawn on top of each other. Figure 3.8 also wrapped attributes badly.",
+   "fix": "Added the htmlLabels:false init line to both diagrams; the attributes now wrap onto clean lines.",
+   "fixed": true
+  },
+  {
+   "severity": "minor",
+   "where": "S3 'Domain model (2): the sale'",
+   "problem": "Four wide classes in a row shrank the figure to about 89%.",
+   "fix": "Dropped ProductDescription's attributes, which the previous slide already shows (added a note), so the figure is narrower.",
+   "fixed": true
+  },
+  {
+   "severity": "minor",
+   "where": "S4 'Manage Inventory: find the classes', S6 'Reorder Stock: seven steps', activities in S4, S5, S6, S7, S8",
+   "problem": "Indented continuation lines were numbered as separate steps: 'seven steps' showed 8 numbers and the Manage Inventory slide showed 7 for 5 steps.",
+   "fix": "Merged each continuation line into its step.",
+   "fixed": true
+  },
+  {
+   "severity": "minor",
+   "where": "S4 'Build the futsal domain model'",
+   "problem": "Step 4 said 5 min where the guide gives 7 (guide: 8+5+15+7 = 35).",
+   "fix": "Steps now use the guide's 8/5/15/7 minutes and the badge says 35 min. The notes explain that the 2-minute read-aloud on the slide before is part of those 35 minutes, so the session still totals 60.",
+   "fixed": true
+  },
+  {
+   "severity": "minor",
+   "where": "S7 'Process Sale: event, reply or nothing?' reveal table",
+   "problem": "The last row '8–10 … leave' was marked Reply, but in the notes step 10 (customer leaves) is not in the SSD.",
+   "fix": "Split it into '8–9 … Reply' and '10. Customer leaves | No | —'. 9 rows in 8 min is about 53 s per row.",
+   "fixed": true
+  },
+  {
+   "severity": "minor",
+   "where": "S2 starter, S6/S7/S9 exit tickets, S8 starter Q2",
+   "problem": "Shortened or reworded versions of the notes' check questions, which the guide says to use word for word.",
+   "fix": "Replaced them with the exact check-question wording from the notes.",
+   "fixed": true
+  },
+  {
+   "severity": "minor",
+   "where": "S5 'A foreign key hides a relationship' (Figure 3.6)",
+   "problem": "The 'Right' box showed raw Mermaid source (Cashier \"0..1\" -- \"0..1\" Register : Works-on).",
+   "fix": "Replaced it with a readable association line and the text 'an association'.",
+   "fixed": true
+  },
+  {
+   "severity": "minor",
+   "where": "Fill-in Session 6 item 6; Session 10 item 3",
+   "problem": "Two blanks were answered only in speaker notes, not on slides: `[amount >= 1000]`, and 'system operation' (as the reason Customer is missing from the DCD).",
+   "fix": "S6: the fix is now given text, with only 'complete' left as a blank. S10: the item now asks for 'absent' and 'methods', which slides 147/152 show.",
+   "fixed": true
+  },
+  {
+   "severity": "minor",
+   "where": "S7 ConcepTest 4 option C",
+   "problem": "`ProductCatalog.GetProductDescription(itemID)` breaks in the middle of the word inside the option box.",
+   "fix": "Not fixed: it is the guide's exact option and one long identifier; the builder wraps it on its own. It stays readable.",
+   "fixed": false
+  },
+  {
+   "severity": "minor",
+   "where": "S9 Figure 3.15 'From use case to design: the chain'",
+   "problem": "Still about 85% scale, with small labels.",
+   "fix": "Tighter spacing improved it from 81%. A two-row layout was tried, but Mermaid ignores subgraph direction when edges cross subgraphs, so the figure stays one row.",
+   "fixed": false
+  }
+ ],
+ "rescore": 9
+}

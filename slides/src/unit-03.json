@@ -1,0 +1,2142 @@
+{
+ "unit": 3,
+ "notes": "Unit 3: Object Oriented Analysis. 10 sessions of 60 minutes (8 theory, 2 tutorials: Sessions 4 and 8). 3.1 models; 3.2 domain models and conceptual classes; 3.3 associations, attributes, generalization, composition; 3.4 activity diagrams; 3.5 SSDs; 3.6 use-case realization. Running case: Sagarmatha Mart POS, NPR, VAT 13%. Say once: Larman writes makeNewSale(); we write MakeNewSale().",
+ "map_notes": "Use cases from Unit 2 are the input. The domain model, activity diagrams and SSDs are analysis models built from them; use-case realization joins analysis to the design of Unit 4.",
+ "sessions": [
+  {
+   "title": "What a model is",
+   "topics": "3.1",
+   "objectives": [
+    "Define a model and model building",
+    "Classify models by aspect, level and form",
+    "Explain why teams build several small models"
+   ],
+   "notes": "Session 1 of 10 (60 min). Today: what a model is, three ways to classify models, and why a team builds several. Running case: Sagarmatha Mart POS. Unit 3 is analysis: the problem, not the software.",
+   "slides": [
+    {
+     "type": "starter",
+     "tag": "Before you start",
+     "minutes": 5,
+     "questions": [
+      "Name the four phases of the Unified Process. In which phase does most of the domain modeling for the core use cases happen?",
+      "In a use case diagram, what is an actor? Give two actors of the Sagarmatha Mart POS.",
+      "A UML class box usually has three compartments. What goes in each?"
+     ],
+     "answers": [
+      "Inception, elaboration, construction, transition. Most domain modeling: early iterations of **elaboration**.",
+      "Anything outside the system that interacts with it (person, organization, computer system). Cashier, Store Manager, Payment Authorization Service.",
+      "Top: class name. Middle: attributes. Bottom: operations."
+     ],
+     "notes": "~5 min. From memory on paper, then compare with a neighbour. Take one answer per question. Q3 matters today: in a domain model the bottom compartment stays empty."
+    },
+    {
+     "type": "bigidea",
+     "title": "A house in Bhaktapur",
+     "tag": "3.1 · Hook",
+     "statement": "Nobody starts a four-story house by laying bricks. **Why do builders spend weeks on paper before spending lakhs on cement?**",
+     "sub": "Floor plan, front view, wiring plan, plumbing plan: each shows one side of the same house.",
+     "notes": "~2 min. Ask the question and take two or three answers without judging. Do not give the answer here; the definition on the next slide is the answer."
+    },
+    {
+     "type": "bigidea",
+     "title": "What is a model?",
+     "tag": "3.1 · Definition",
+     "statement": "A **model** is a simplification of reality: a description of a system, made for a **purpose**, that keeps the details that matter and leaves out the rest.",
+     "sub": "**Model building (modeling)**: creating models to understand, communicate, specify or document a system.",
+     "notes": "~3 min. Students say it back. A map of Kathmandu is a model of the city: no colour of every house, but exactly what you need to find Asan Tole. Link to Unit 1: a model is abstraction written down."
+    },
+    {
+     "type": "table",
+     "title": "Every model has three parts",
+     "tag": "3.1 · Defining a model",
+     "headers": [
+      "Part",
+      "Meaning",
+      "Example"
+     ],
+     "rows": [
+      [
+       "**Subject**",
+       "the thing it describes",
+       "the shop, the POS software"
+      ],
+      [
+       "**Purpose**",
+       "the question it answers",
+       "which concepts does the shop deal with?"
+      ],
+      [
+       "**Notation**",
+       "how it is written",
+       "UML, text, a table, a formula, a mock-up"
+      ]
+     ],
+     "caption": "A good model answers its question correctly with the least detail.",
+     "notes": "~3 min. Ask: for the Kathmandu map, what are the subject, purpose and notation? (The city; finding your way; a drawing with symbols.)"
+    },
+    {
+     "type": "table",
+     "title": "Types of model by aspect",
+     "tag": "3.1 · Types of model",
+     "headers": [
+      "Type",
+      "Question it answers",
+      "OOA examples"
+     ],
+     "rows": [
+      [
+       "**Structural** (static)",
+       "What things exist, how are they related?",
+       "domain model, class diagram"
+      ],
+      [
+       "**Behavioral** (dynamic)",
+       "What happens, in what order?",
+       "activity, sequence (SSD), state"
+      ],
+      [
+       "**Functional** (use case model)",
+       "What does the system do for users?",
+       "use case diagram and text"
+      ]
+     ],
+     "caption": "From Rumbaugh's OMT: object, dynamic and functional models.",
+     "notes": "~4 min. OMT, one of the methods UML grew from, used three models of every system. In OMT the functional model was a data-flow diagram; in UML, use cases take that role."
+    },
+    {
+     "type": "table",
+     "title": "Three ways to classify models",
+     "tag": "3.1 · Figure 3.2",
+     "headers": [
+      "Grouping",
+      "Types"
+     ],
+     "rows": [
+      [
+       "**By aspect**",
+       "structural, behavioral, functional"
+      ],
+      [
+       "**By abstraction level**",
+       "conceptual (real world), design (software objects), implementation (code)"
+      ],
+      [
+       "**By form**",
+       "physical, graphical, textual, mathematical"
+      ]
+     ],
+     "caption": "The groupings are independent: a domain model is structural, conceptual and graphical.",
+     "notes": "~3 min. Level: conceptual = the real sale at the counter; design = a Sale class with GetTotal() (Unit 4); implementation = Sale.cs (Unit 5). Form: physical (paper mock-up), graphical (diagram), textual (use case steps), mathematical (VAT = 13% of subtotal)."
+    },
+    {
+     "type": "activity",
+     "title": "Think-pair-share: classify three models",
+     "mode": "pairs",
+     "minutes": 10,
+     "steps": [
+      "Classify each as structural, behavioral or functional:",
+      "(a) the order in which a cashier and a bank exchange messages",
+      "(b) the list of goals \"Process Sale, Handle Returns, Manage Inventory\"",
+      "(c) a diagram showing that a sale contains line items",
+      "Think alone (2 min), agree with your partner, then share"
+     ],
+     "notes": "~10 min. 3.1 check Q3. Expected: (a) behavioral (messages over time); (b) functional (use cases: what the system does for users); (c) structural (things and a relationship). Take three pairs; ask each for the reason, not only the label."
+    },
+    {
+     "type": "concept",
+     "title": "Sagarmatha Mart: which models this week?",
+     "tag": "3.1 · Worked example",
+     "lead": "One week of elaboration for Process Sale. The owner asks: \"What will you give me?\"",
+     "points": [
+      "(a) Which concepts does a sale involve, and how are they related?",
+      "(b) How does the whole checkout run, people included?",
+      "(c) What does the cashier tell the system, and what does it answer?"
+     ],
+     "notes": "~3 min. Step 1 of the example: list the questions the team must answer. Ask pairs to suggest a model for each question before you move on; the next slides reveal the answers one by one."
+    },
+    {
+     "type": "table",
+     "title": "Match each question to a model",
+     "tag": "3.1 · Worked example",
+     "headers": [
+      "Question",
+      "About…",
+      "Model"
+     ],
+     "rows": [
+      [
+       "(a) concepts and relations",
+       "things and relationships: structural",
+       "**domain model**"
+      ],
+      [
+       "(b) the whole checkout",
+       "a process with several people: behavioral",
+       "**activity diagram** with partitions"
+      ],
+      [
+       "(c) cashier ↔ system",
+       "events crossing the system boundary: behavioral",
+       "**system sequence diagram**"
+      ]
+     ],
+     "reveal": true,
+     "notes": "~9 min, about 3 per row. Before each row appears, students call out the model. (a) structural, conceptual: domain model (3.2-3.3). (b) behavioral, several people: activity diagram (3.4). (c) behavioral, boundary events: SSD (3.5)."
+    },
+    {
+     "type": "algorithm",
+     "title": "Finish the choice",
+     "tag": "3.1 · Worked example",
+     "steps": [
+      "Level: this is analysis, so all three are **conceptual**",
+      "No software classes, no screens, no tables yet",
+      "Precision: whiteboard for the owner",
+      "Multiplicities and system operations for programmers",
+      "Check: three questions, three models"
+     ],
+     "points": [
+      "**No single model is sufficient**"
+     ],
+     "notes": "~3 min. Steps 3-5 of the example. 'No single model is sufficient' is one of the User Guide's four principles of modeling; it comes back in the pharmacy question."
+    },
+    {
+     "type": "table",
+     "title": "Why build models?",
+     "tag": "3.1 · Importance",
+     "headers": [
+      "Models help us to…",
+      "Example"
+     ],
+     "rows": [
+      [
+       "**Visualize** a system",
+       "twelve classes in one picture, not twelve pages"
+      ],
+      [
+       "**Specify** it precisely",
+       "less room for misunderstanding"
+      ],
+      [
+       "**Construct** it",
+       "a template that guides coding (Units 4, 5)"
+      ],
+      [
+       "**Document** decisions",
+       "for new team members and maintenance"
+      ]
+     ],
+     "caption": "Also: manage complexity, share a vocabulary, find errors early.",
+     "notes": "~2 min. From the UML User Guide: we build models to better understand the system we are developing. A missing concept found on a whiteboard costs minutes; after the database is built it costs weeks."
+    },
+    {
+     "type": "warning",
+     "title": "\"A model is just a diagram\"",
+     "tag": "3.1 · Misconception",
+     "wrong": {
+      "text": "\"A model is just a diagram.\""
+     },
+     "right": {
+      "text": "A use case written as text is a model. The **purpose** and the **simplification** make it a model, not the drawing."
+     },
+     "notes": "~2 min. A diagram with no clear purpose is not a useful model."
+    },
+    {
+     "type": "warning",
+     "title": "\"A good model shows everything\"",
+     "tag": "3.1 · Misconception",
+     "wrong": {
+      "text": "\"A good model shows everything.\""
+     },
+     "right": {
+      "text": "A model with every detail is as hard to read as the real system. Leave out what does not help answer the question."
+     },
+     "notes": "~2 min. Ask: what does a map leave out on purpose? Then go straight to the pharmacy question."
+    },
+    {
+     "type": "activity",
+     "title": "The pharmacy owner",
+     "mode": "pairs",
+     "minutes": 3,
+     "task": "A pharmacy owner says: **\"Just show me one big diagram with everything in it.\"** Using one principle of modeling, explain why the team should refuse.",
+     "notes": "~3 min. 3.1 check Q2. Expected: 'no single model is sufficient': a real system has several aspects (concepts, processes, inputs and outputs), each needing its own model. One diagram with everything is no longer a simplification, so it is as hard to understand as the system."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Model = purposeful **simplification** of reality",
+      "Subject, purpose, notation",
+      "By aspect: structural, behavioral, functional",
+      "By level: conceptual, design, implementation; by form",
+      "Several small models: **no single model is sufficient**"
+     ],
+     "notes": "~1 min."
+    },
+    {
+     "type": "exit",
+     "questions": [
+      "Name the model you would draw to show who does what in the checkout process, and say why."
+     ],
+     "answers": [
+      "An **activity diagram with partitions**: it is a process with several people, and partitions show who does each action."
+     ],
+     "notes": "~5 min. Collect the slips. If many say 'sequence diagram', open Session 6 by contrasting the two."
+    }
+   ]
+  },
+  {
+   "title": "Finding conceptual classes",
+   "topics": "3.2",
+   "objectives": [
+    "Say what a domain model contains, and what it leaves out",
+    "Use the category list and noun phrases to find conceptual classes",
+    "Decide: attribute or conceptual class?"
+   ],
+   "notes": "Session 2 of 10 (60 min). Today: the domain model as a visual dictionary, the three strategies for finding conceptual classes, and the noun-phrase-finder page. Have noun-phrase-finder.html open before class.",
+   "slides": [
+    {
+     "type": "starter",
+     "tag": "Retrieval · 3.1",
+     "minutes": 5,
+     "questions": [
+      "A domain model is described as \"structural, conceptual and graphical\". Explain what each of the three words says about it.",
+      "The owner of a pharmacy says: \"Just show me one big diagram with everything in it.\" Using one principle of modeling, explain why the team should refuse."
+     ],
+     "answers": [
+      "Structural: things and relationships, not behavior. Conceptual: the real world, not software. Graphical: a diagram (class diagram without operations).",
+      "**No single model is sufficient**: each aspect needs its own model; one diagram with everything is as hard to read as the system."
+     ],
+     "notes": "~5 min. 3.1 check Q1-2. Paper, then neighbours compare."
+    },
+    {
+     "type": "bigidea",
+     "title": "What is a domain model?",
+     "tag": "3.2 · Definition",
+     "statement": "A **domain model** is a visual representation of the **conceptual classes** of a domain, with their associations and attributes. A class diagram with **no operations**.",
+     "sub": "Larman: a *visual dictionary*. Conceptual class: symbol (\"Sale\"), intension (its definition), extension (all real sales).",
+     "notes": "~3 min. A Sale box means a real sale at the counter, not a C# class. Symbol 'Sale'; intension 'a business event in which a customer buys goods at a register at a date and time'; extension: every real sale, such as sale 1043 at counter 2 this morning."
+    },
+    {
+     "type": "compare",
+     "title": "In a domain model, and not in it",
+     "tag": "3.2 · Contents",
+     "left": {
+      "heading": "Shows",
+      "points": [
+       "**Conceptual classes**: Sale, Register",
+       "**Associations**: Sale *Paid-by* Payment",
+       "**Attributes**: a Sale's date and time"
+      ]
+     },
+     "right": {
+      "heading": "Does not show",
+      "points": [
+       "**Software artifacts**: a window, a database, `SaleController`",
+       "**Operations** such as `GetTotal()`",
+       "(responsibilities are design: Unit 4)"
+      ]
+     },
+     "notes": "~3 min. Why keep software out? Analysis studies the problem. If the model already has SaleDAO and ReceiptForm, the team has jumped to design and may never ask the owner what a sale really is."
+    },
+    {
+     "type": "diagram",
+     "title": "The domain model inspires class names",
+     "tag": "3.2 · Figure 3.3",
+     "mermaid": "flowchart LR\n  DS[Domain model:<br/>Sale concept] -- inspires --> SS[Design model:<br/>Sale class with methods] -- written as --> CS[Code:<br/>C# class Sale]",
+     "caption": "Low representational gap (LRG): someone who knows the shop already knows the main classes.",
+     "notes": "~3 min. The shop says 'sale', the domain model has Sale, the design can also have a software class Sale. A small distance between how people think about the domain and how the software is organized."
+    },
+    {
+     "type": "algorithm",
+     "title": "Three strategies for finding classes",
+     "tag": "3.2 · Larman",
+     "steps": [
+      "**Reuse or modify existing models** (retail, banking, hotels)",
+      "Use a **category list**: does our domain have one of these?",
+      "Identify **noun phrases** in the use case text"
+     ],
+     "points": [
+      "Teams use all three together",
+      "Noun phrases = *linguistic analysis*"
+     ],
+     "notes": "~2 min. Reuse is the best source when it exists: a team that built a POS before starts from its old model."
+    },
+    {
+     "type": "table",
+     "title": "The conceptual class category list",
+     "tag": "3.2 · Strategy 2 (part)",
+     "headers": [
+      "Category",
+      "Sagarmatha Mart"
+     ],
+     "rows": [
+      [
+       "Business transactions (most important: money)",
+       "Sale, Payment"
+      ],
+      [
+       "Transaction line items",
+       "SalesLineItem"
+      ],
+      [
+       "Where is the transaction recorded?",
+       "Register"
+      ],
+      [
+       "Roles of people or organizations",
+       "Cashier, Customer, Store"
+      ],
+      [
+       "Place of transaction",
+       "Store"
+      ],
+      [
+       "Descriptions of things",
+       "ProductDescription"
+      ],
+      [
+       "Catalogs",
+       "ProductCatalog"
+      ],
+      [
+       "Other collaborating systems",
+       "PaymentAuthorizationService, AccountingSystem"
+      ]
+     ],
+     "caption": "Part of the list; the full list is in the notes. A class may fit several categories.",
+     "notes": "~4 min. Sale is both a transaction and a noteworthy event; that is fine. Other categories in the notes: physical objects, containers, records of finance (Receipt, Ledger), financial instruments (Cash, Card), schedules (DailyPriceChangeList)."
+    },
+    {
+     "type": "activity",
+     "title": "Noun-phrase finder: Process Sale",
+     "mode": "class",
+     "minutes": 14,
+     "steps": [
+      "Cover the decision table in your notes",
+      "Listen to the Process Sale text",
+      "For *item identifier*, *price* and *receipt*: vote by hand",
+      "Class, attribute or out of scope?",
+      "Then we mark it and press **Check**",
+      "What reason does the page give?"
+     ],
+     "notes": "~14 min. Project noun-phrase-finder.html. Read the main success scenario aloud. For each of the three phrases, hands up for class / attribute / out of scope, then mark and Check. Item identifier: attribute itemID (a code). Price: attribute of ProductDescription (a money amount). Receipt: usually left out in iteration 1 (a report of information already in Sale and Payment). Do two or three more if time allows (POS checkout = synonym for Register)."
+    },
+    {
+     "type": "table",
+     "title": "Some decisions from the key",
+     "tag": "3.2 · Noun phrases",
+     "headers": [
+      "Noun phrase",
+      "Decision",
+      "Reason"
+     ],
+     "rows": [
+      [
+       "POS checkout",
+       "class **Register**",
+       "synonym; choose one name"
+      ],
+      [
+       "goods",
+       "class **Item**",
+       "physical objects being bought"
+      ],
+      [
+       "item identifier",
+       "attribute `itemID`",
+       "a code, number or text"
+      ],
+      [
+       "total",
+       "attribute of Sale (derived)",
+       "calculated from the lines"
+      ],
+      [
+       "taxes",
+       "not a class",
+       "VAT is 13% of the subtotal"
+      ],
+      [
+       "receipt",
+       "left out in iteration 1",
+       "a report of Sale and Payment"
+      ]
+     ],
+     "caption": "Category list adds two classes never named: Store and ProductCatalog.",
+     "notes": "~3 min. Quick check against the full table in the notes. Ten classes in the first iteration: eight from noun phrases (Customer, Cashier, Register, Item, Sale, SalesLineItem, ProductDescription, Payment), plus Store and ProductCatalog."
+    },
+    {
+     "type": "concept",
+     "title": "Noun phrases give candidates, not answers",
+     "tag": "3.2 · Limits",
+     "points": [
+      "Words are ambiguous: \"item\" = a tin or a bill line?",
+      "Synonyms hide duplicates: checkout, register, counter",
+      "Some nouns are attributes: price",
+      "Some concepts are never named: **Store**",
+      "So use it **with** the category list"
+     ],
+     "notes": "~3 min. Noun-phrase identification is quick but mechanical. Misconception: 'every noun in the use case is a class'."
+    },
+    {
+     "type": "question",
+     "tag": "ConcepTest 1",
+     "question": "Which noun phrase from the Process Sale text should become an *attribute*, not a conceptual class?",
+     "options": [
+      "Store",
+      "price",
+      "payment",
+      "POS checkout"
+     ],
+     "answer": "B",
+     "explain": "A price is a **money amount**, a number in the real world. Store, payment and checkout are real concepts.",
+     "notes": "~10 min. Vote, pairs discuss, vote again. A: 'a store is just a name, so store : Text'; the store has registers and staff, it is a class. C: 'a payment is only an amount'; it is a business transaction that must be remembered. D: 'hardware is not part of the domain'; it is a synonym for Register, a real concept."
+    },
+    {
+     "type": "compare",
+     "title": "Attribute or conceptual class?",
+     "tag": "3.2 · Rule of thumb",
+     "left": {
+      "heading": "Attribute",
+      "points": [
+       "You think of it as a **number or text**",
+       "price, quantity, itemID"
+      ],
+      "code": "price : Money"
+     },
+     "right": {
+      "heading": "Conceptual class",
+      "points": [
+       "Not a number or text in the real world",
+       "a store: building, staff, registers"
+      ],
+      "code": "Sale -- Store  (not store : Text)"
+     },
+     "notes": "~4 min. Larman's rule of thumb: if you do not think of X as a number or text in the real world, X is probably a conceptual class. So a Sale is associated with a Store; it does not have an attribute store : Text."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Domain model = **visual dictionary**: classes, associations, attributes",
+      "No operations, no software classes",
+      "Find classes: reuse, **category list**, **noun phrases**",
+      "Noun phrases are candidates only",
+      "Number or text? attribute. Otherwise: class"
+     ],
+     "notes": "~1 min."
+    },
+    {
+     "type": "exit",
+     "questions": [
+      "Why might noun-phrase identification miss the conceptual class Store in the Process Sale text, and which strategy catches it?"
+     ],
+     "answers": [
+      "The text never uses the word \"store\": the sale just happens there. The **category list** (\"place of transaction\") prompts us to add Store."
+     ],
+     "notes": "~5 min. 3.2 check Q3. Collect the slips."
+    }
+   ]
+  },
+  {
+   "title": "Description classes, associations, multiplicity",
+   "topics": "3.2, 3.3",
+   "objectives": [
+    "Decide when a description class is needed",
+    "Find need-to-know associations and name them",
+    "Write multiplicity at a particular moment"
+   ],
+   "notes": "Session 3 of 10 (60 min). Today: description classes (ProductDescription vs Item), then associations and multiplicity, ending with the Process Sale domain model, Figure 3.7.",
+   "slides": [
+    {
+     "type": "starter",
+     "tag": "Retrieval · 3.2",
+     "minutes": 5,
+     "questions": [
+      "Name three categories from the category list, with one POS example each."
+     ],
+     "answers": [
+      "Any three, e.g. business transactions: Sale, Payment; transaction line items: SalesLineItem; place of transaction: Store; descriptions of things: ProductDescription; catalogs: ProductCatalog; other collaborating systems: PaymentAuthorizationService."
+     ],
+     "notes": "~5 min. Take five different categories from around the room; write them on the board."
+    },
+    {
+     "type": "bigidea",
+     "title": "Many tins of the same oil",
+     "tag": "3.2 · Hook",
+     "statement": "Sagarmatha Mart sells hundreds of tins of one cooking oil. **Should the price and description sit in each tin (the `Item`)?**",
+     "sub": "Think: what happens when the price changes? When the last tin is sold?",
+     "notes": "~2 min. Take answers. Do not resolve; the next slide shows the two problems."
+    },
+    {
+     "type": "diagram",
+     "title": "Without and with a description class",
+     "tag": "3.2 · Figure 3.4",
+     "mermaid": "classDiagram\n  direction LR\n  class ItemWithoutDescription {\n    description : Text\n    price : Money\n    serialNumber : Text\n    itemID : ItemID\n  }\n  class ProductDescription {\n    description : Text\n    price : Money\n    itemID : ItemID\n  }\n  class Item {\n    serialNumber : Text\n  }\n  ProductDescription \"1\" -- \"*\" Item : Describes",
+     "caption": "Top: every item carries all the data. Bottom: one ProductDescription describes many Items.",
+     "notes": "~4 min. Without it: (1) every tin repeats the description and price, so a price change touches hundreds of objects (redundant data); (2) when the last tin is sold, its Item disappears with the only record of the price; tomorrow the system no longer knows '1004' (information lost). With it: when the shelf is empty, the description stays."
+    },
+    {
+     "type": "table",
+     "title": "When do you need a description class?",
+     "tag": "3.2 · Larman",
+     "headers": [
+      "Situation",
+      "Sagarmatha Mart"
+     ],
+     "rows": [
+      [
+       "Information must exist **with no instances** now",
+       "the price of oil when none is in stock"
+      ],
+      [
+       "Deleting instances would **lose information**",
+       "last tin sold, price gone"
+      ],
+      [
+       "It **reduces redundant** information",
+       "one price, not one per tin"
+      ]
+     ],
+     "lead": "A **description class** holds information that describes something else: ProductDescription for a *kind* of product, Item for one physical thing.",
+     "notes": "~3 min. Students copy the three situations; they come back in the cinema question."
+    },
+    {
+     "type": "table",
+     "title": "The same idea in other domains",
+     "tag": "3.2 · Description classes",
+     "headers": [
+      "Domain",
+      "Description class",
+      "Instances"
+     ],
+     "rows": [
+      [
+       "Bus company, Pokhara",
+       "RouteDescription: Pokhara–Kathmandu, 7 hours, NPR 1200",
+       "many BusTrips on that route"
+      ],
+      [
+       "College",
+       "CourseDescription: BCA371CO, 3 credits",
+       "one CourseOffering per semester"
+      ]
+     ],
+     "notes": "~3 min. Ask for one more from the class (e.g. a phone model and the phones sold). Then move to the pair task."
+    },
+    {
+     "type": "activity",
+     "title": "Pairs: the cinema",
+     "mode": "pairs",
+     "minutes": 8,
+     "task": "A cinema in Kathmandu shows the film **\"Kabaddi\"** in many shows each week. Which is the description class, and what would go wrong without it?",
+     "notes": "~8 min. 3.2 check Q2. Expected: the film (title, length, language, rating) is the description class, e.g. FilmDescription; each Show (date, time, hall) is an instance it describes. Without it every show repeats the film data, and when no shows are scheduled the cinema loses the film's details."
+    },
+    {
+     "type": "bigidea",
+     "title": "What is an association?",
+     "tag": "3.3 · Definition",
+     "statement": "An **association** is a relationship between conceptual classes that the business **needs to remember**.",
+     "sub": "Need-to-know: a payment pays for a particular sale (remember it). The cashier once *looked at* the catalog (forget it).",
+     "notes": "~3 min. Larman: include an association when knowledge of the relationship needs to be preserved for some duration. Do not draw a line between every pair of boxes."
+    },
+    {
+     "type": "table",
+     "title": "Common associations list",
+     "tag": "3.3 · Finding associations",
+     "headers": [
+      "A … B",
+      "Example"
+     ],
+     "rows": [
+      [
+       "A is a transaction related to transaction B",
+       "Payment – Sale"
+      ],
+      [
+       "A is a line item of transaction B",
+       "SalesLineItem – Sale"
+      ],
+      [
+       "A is a product for a transaction or line item B",
+       "ProductDescription – SalesLineItem"
+      ],
+      [
+       "A is a role related to transaction B",
+       "Customer – Sale"
+      ],
+      [
+       "A is physically or logically contained in B",
+       "Register – Store"
+      ],
+      [
+       "A is a description for B",
+       "ProductDescription – Item"
+      ],
+      [
+       "A is known, logged, recorded or captured in B",
+       "Sale – Register"
+      ],
+      [
+       "A uses, manages or owns B",
+       "Cashier – Register"
+      ]
+     ],
+     "caption": "Part of Larman's list; the full list is in the notes.",
+     "notes": "~4 min. Others: part of (Drawer – Register), member of (Cashier – Store), organizational subunit (Department – Store), next to (SalesLineItem – SalesLineItem)."
+    },
+    {
+     "type": "concept",
+     "title": "Association notation",
+     "tag": "3.3 · Notation",
+     "points": [
+      "**Name**: a verb phrase: Register *Captures* Sale",
+      "**Reading direction**: small filled triangle",
+      "**Multiplicity** at each end",
+      "Optional **role names**: *buyer*, *seller*",
+      "**No arrowheads**: not a pointer, not a foreign key"
+     ],
+     "image": "notation/cls_assoc.png",
+     "split": 0.6,
+     "notes": "~3 min. Larman writes names with hyphens and capitals: Records-sale-of. Without the triangle, read left to right or top to bottom. Navigability is a design decision (Unit 4)."
+    },
+    {
+     "type": "table",
+     "title": "Multiplicity",
+     "tag": "3.3 · Multiplicity",
+     "headers": [
+      "Notation",
+      "Meaning",
+      "Example (at one moment)"
+     ],
+     "rows": [
+      [
+       "`1`",
+       "exactly one",
+       "each SalesLineItem is in exactly one Sale"
+      ],
+      [
+       "`0..1`",
+       "zero or one",
+       "a Sale has zero or one Payment"
+      ],
+      [
+       "`*` or `0..*`",
+       "zero or more",
+       "a ProductDescription describes zero or more Items"
+      ],
+      [
+       "`1..*`",
+       "one or more",
+       "a Store houses one or more Registers"
+      ],
+      [
+       "`1..40`",
+       "between 1 and 40",
+       "a bus trip carries 1 to 40 passengers"
+      ],
+      [
+       "`5`",
+       "exactly five",
+       "a futsal team on the court has 5 players"
+      ]
+     ],
+     "mono": [
+      0
+     ],
+     "caption": "Read across: the number beside class B = how many B one A is linked to.",
+     "notes": "~3 min. Multiplicity: the number of instances of one class that can be linked to one instance of another, at a particular moment."
+    },
+    {
+     "type": "concept",
+     "title": "\"At a particular moment\"",
+     "tag": "3.3 · Multiplicity",
+     "points": [
+      "A used car: many owners over 20 years",
+      "But **one owner now**: Car–Owner is `1`",
+      "Sale being scanned: no payment yet",
+      "So Sale–Payment is `0..1` (Larman: 1–1, completed sale)",
+      "Multiplicity follows the shop's **business rules**"
+     ],
+     "mermaid": "classDiagram\n  Sale \"1\" -- \"0..1\" Payment : Paid-by",
+     "split": 0.6,
+     "notes": "~4 min. Either 0..1 or 1 is accepted if the business rule is stated. If the shop later allows part cash, part eSewa, Sale–Payment becomes 1..*. Local example from the guide: a motorbike has many owners over 15 years but one blue book owner today."
+    },
+    {
+     "type": "diagram",
+     "title": "Domain model (1): store and products",
+     "tag": "3.3 · Figure 3.7, part 1",
+     "mermaid": "classDiagram\n  direction LR\n  class Store {\n    name : Text\n    address : Address\n  }\n  class Register {\n    number : Integer\n  }\n  class ProductDescription {\n    itemID : ItemID\n    description : Text\n    price : Money\n  }\n  Store \"1\" -- \"1..*\" Register : Houses\n  Store \"1\" -- \"1\" ProductCatalog : Uses\n  Store \"1\" -- \"*\" Item : Stocks\n  ProductCatalog \"1\" -- \"1..*\" ProductDescription : Contains\n  ProductDescription \"1\" -- \"*\" Item : Describes",
+     "caption": "One catalog of descriptions per store; each description describes many items.",
+     "notes": "~2 min. Figure 3.7 is shown in three parts so the text stays readable; the full figure is in the notes. Store Houses Register 1 to 1..*; Store Uses ProductCatalog 1 to 1; Store Stocks Item 1 to * (zero when the shelves are empty); ProductCatalog Contains ProductDescription 1 to 1..*; ProductDescription Describes Item 1 to *."
+    },
+    {
+     "type": "diagram",
+     "title": "Domain model (2): the sale",
+     "tag": "3.3 · Figure 3.7, part 2",
+     "mermaid": "classDiagram\n  direction LR\n  class Sale {\n    dateTime : DateTime\n    /total : Money\n  }\n  class SalesLineItem {\n    quantity : Integer\n  }\n  Register \"1\" -- \"*\" Sale : Captures\n  Sale \"1\" *-- \"1..*\" SalesLineItem : Contains\n  SalesLineItem \"*\" -- \"1\" ProductDescription : Records-sale-of",
+     "caption": "Filled diamond = composition: a line item lives and dies with its sale.",
+     "notes": "~1 min. Register Captures Sale 1 to *: completed sales are kept. Sale Contains SalesLineItem 1 to 1..*. SalesLineItem Records-sale-of ProductDescription * to 1: the line has no price of its own. ProductDescription's attributes are on the previous slide."
+    },
+    {
+     "type": "diagram",
+     "title": "Domain model (3): people and payment",
+     "tag": "3.3 · Figure 3.7, part 3",
+     "mermaid": "classDiagram\n  direction LR\n  class Sale {\n    dateTime : DateTime\n    /total : Money\n  }\n  class Payment {\n    amount : Money\n  }\n  class Cashier {\n    name : Text\n  }\n  Customer \"1\" -- \"*\" Sale : Initiates\n  Sale \"1\" -- \"0..1\" Payment : Paid-by\n  Cashier \"0..1\" -- \"0..1\" Register : Works-on",
+     "caption": "First iteration. No operations, no foreign keys.",
+     "notes": "~1 min. Point out what is not there: Sale has no registerNumber (Captures does that), SalesLineItem has no price (found through Records-sale-of), no class has an operation. Mermaid cannot draw the reading-direction triangle; the notes have a table that reads each association as a sentence."
+    },
+    {
+     "type": "activity",
+     "title": "Pairs: read Figure 3.7 aloud",
+     "mode": "pairs",
+     "minutes": 6,
+     "steps": [
+      "Each pair takes **two** associations",
+      "Read each as a sentence: \"Register *Captures* Sale\"",
+      "Say both multiplicities aloud",
+      "Give the reason, from the table under Figure 3.7"
+     ],
+     "notes": "~6 min. Assign associations round the room so all eleven are covered. Examples: Register Captures Sale, 1 to *: completed sales are kept; each sale on exactly 1 register. Cashier Works-on Register, 0..1 each way: a closed register has no cashier, an off-duty cashier has no register. Sale Contains SalesLineItem, 1 to 1..*: a recorded sale always has a line."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Description class: info about a **kind** of thing",
+      "Needed when info must outlive the instances",
+      "Association = connection the business must **remember**",
+      "Name as a verb phrase; no arrowheads",
+      "Multiplicity counts links **at one moment**"
+     ],
+     "notes": "~1 min."
+    },
+    {
+     "type": "exit",
+     "questions": [
+      "A college gives each student exactly one ID card at a time, but over four years a student may lose it and get new ones. What multiplicity do you write at the ID card end of Student–IDCard, and why?"
+     ],
+     "answers": [
+      "`1`. Multiplicity counts the links **at one moment**; at any moment a student holds exactly one valid ID card. Lost cards are no longer linked."
+     ],
+     "notes": "~7 min. 3.3 check Q2. If many write *, start Session 4 with the car-owner example again."
+    }
+   ]
+  },
+  {
+   "title": "Tutorial: domain-model workshop",
+   "topics": "3.2, 3.3",
+   "objectives": [
+    "Find conceptual classes for a new use case",
+    "Build a domain model in a group",
+    "Spot foreign keys and operations"
+   ],
+   "notes": "Session 4 of 10 (60 min, tutorial). Manage Inventory classes on the board, then the futsal booking group task. Groups of 3-4; bring A3 paper or use the board.",
+   "slides": [
+    {
+     "type": "starter",
+     "tag": "Retrieval · Figure 3.7",
+     "minutes": 5,
+     "questions": [
+      "Draw Sale–Payment with its multiplicities. Why `0..1`?"
+     ],
+     "answers": [
+      "Sale `1` — *Paid-by* — `0..1` Payment. While the cashier is still scanning, the payment does not exist yet. Each payment pays exactly 1 sale."
+     ],
+     "notes": "~5 min. One student draws on the board. Accept 1 at the payment end if they state 'completed sale' (Larman's version)."
+    },
+    {
+     "type": "algorithm",
+     "title": "Manage Inventory: find the classes",
+     "tag": "3.2 · Worked example",
+     "steps": [
+      "**Pick noun phrases**: store manager, stock, product, reorder level, order line, purchase order, supplier, delivery, goods received",
+      "**Remove** \"system\" and pure numbers: stock, reorder level are attributes",
+      "**Merge synonyms**: product = ProductDescription; delivery = goods received: **GoodsReceipt**",
+      "**Attribute test**: is a supplier just text? No: a company",
+      "So **Supplier** is a class, not `supplierName`"
+     ],
+     "notes": "~6 min. Read the use case text from the notes aloud: 'The store manager checks the stock of each product against its reorder level...'. Students give each step before you reveal it on the board."
+    },
+    {
+     "type": "table",
+     "title": "Manage Inventory: new classes",
+     "tag": "3.2 · Worked example",
+     "headers": [
+      "Class",
+      "Category"
+     ],
+     "rows": [
+      [
+       "PurchaseOrder",
+       "business transaction"
+      ],
+      [
+       "OrderLine",
+       "transaction line item"
+      ],
+      [
+       "Supplier",
+       "role of an organization"
+      ],
+      [
+       "GoodsReceipt",
+       "noteworthy event"
+      ],
+      [
+       "StoreManager",
+       "role of a person"
+      ],
+      [
+       "StockRecord",
+       "records of work"
+      ]
+     ],
+     "caption": "Stock is per product per store, so quantityOnHand and reorderLevel belong to StockRecord.",
+     "notes": "~4 min. Students give the categories. StockRecord: a record of the stock of one product in one store; that is why the numbers do not sit in ProductDescription or Store."
+    },
+    {
+     "type": "bigidea",
+     "title": "Group task: futsal booking",
+     "tag": "In-class activity",
+     "statement": "A player books a **court** at a futsal centre in Kathmandu for a one-hour slot on a date and pays an advance by **eSewa**. Each centre has several courts.",
+     "sub": "The hourly rate is the same for every court on weekdays and higher at weekends. The centre manager can cancel a booking.",
+     "notes": "~2 min. Read it aloud and write it on the board. Form groups of 3-4."
+    },
+    {
+     "type": "activity",
+     "title": "Build the futsal domain model",
+     "mode": "groups",
+     "minutes": 35,
+     "steps": [
+      "(8 min) Underline noun phrases alone; group sorts: class, attribute, synonym, out of scope",
+      "(5 min) Category list: find one class the text does not name",
+      "(15 min) Draw: named associations, multiplicities at a moment, attributes; no operations, no foreign keys",
+      "(7 min) One sentence for the hardest multiplicity: state the business rule"
+     ],
+     "notes": "~33 min (with the 2-minute read-aloud on the previous slide, the guide's 35 minutes; start step 1 while you finish writing the text on the board). Walk round. Look for courtID on Booking and a method CancelBooking(): ask 'who would do this in the real shop?' and 'is the line not already the link?'. Hint for step 2: the rate is shared by every court and must exist even when a court has no booking: a description class."
+    },
+    {
+     "type": "activity",
+     "title": "Two groups present",
+     "mode": "class",
+     "minutes": 6,
+     "steps": [
+      "Two groups show their model",
+      "Class looks for **foreign keys** (e.g. `courtID`)",
+      "Class looks for **operations** (e.g. `CancelBooking()`)",
+      "Is eSewa a class with attributes?"
+     ],
+     "notes": "~6 min. eSewa is an external system, not a class with attributes. Praise any group that found a description class for the rate."
+    },
+    {
+     "type": "diagram",
+     "title": "One possible answer (part)",
+     "tag": "In-class activity · Expected output",
+     "mermaid": "%%{init: {\"htmlLabels\": false}}%%\nclassDiagram\n  direction LR\n  class Booking {\n    date : Date\n    startTime : Time\n  }\n  class Payment {\n    amount : Money\n  }\n  class Rate {\n    dayType : Text\n    pricePerHour : Money\n  }\n  FutsalCentre \"1\" -- \"1..*\" Court : Has\n  Player \"1\" -- \"*\" Booking : Makes\n  Booking \"*\" -- \"1\" Court : Reserves\n  Booking \"1\" -- \"0..1\" Payment : Paid-by",
+     "caption": "Also: Manager, and a Rate description class shared by the courts. No courtID, no CancelBooking().",
+     "notes": "~2 min. Classes: FutsalCentre, Court, Booking, Player, Payment, Manager, and Rate (dayType, pricePerHour) because the rate is shared and must exist with no booking. Booking Paid-by Payment is 0..1 before payment. Other reasonable answers are fine if the multiplicities follow a stated rule."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Noun phrases, then sort: class, attribute, synonym, out of scope",
+      "Category list finds unnamed classes",
+      "Shared, lasting info: a **description class**",
+      "The line is the link: **no foreign keys**",
+      "No operations in a domain model"
+     ],
+     "notes": "~1 min. Homework: the 3.2 try 'Conceptual classes for Handle Returns', steps 3-4 (on the next slide)."
+    },
+    {
+     "type": "exit",
+     "tag": "Homework · 3.2 try",
+     "questions": [
+      "Handle Returns: which noun phrases are attributes, and of which class?",
+      "Name the new conceptual classes and their categories. Should *receipt* now be a class?"
+     ],
+     "answers": [
+      "sale number: `saleID` of Sale; item ID: of ProductDescription; quantity, refund amount (derived): of the return line; total refund: derived, of the return. VAT: calculated.",
+      "**Return** (transaction), **ReturnLineItem** (line item), **Refund** (transaction), **Supervisor** (person role). Receipt: maybe, as proof of purchase (record of finance); leaving it out is fine with a reason."
+     ],
+     "notes": "~1 min to set. Students read the Handle Returns text in the notes at home. Answers are checked at the start of Session 5; reveal them then, not now."
+    }
+   ]
+  },
+  {
+   "title": "Attributes, generalization, composition",
+   "topics": "3.3",
+   "objectives": [
+    "Add attributes that are simple data types",
+    "Apply the 100% and Is-a rules and the four motivations",
+    "Choose composition only when it clearly applies"
+   ],
+   "notes": "Session 5 of 10 (60 min). Attributes and the foreign-key mistake, generalization of Payment, composition vs aggregation, and the domain model / DCD / ER comparison. Exit ticket at the end is also the unit check in Session 10.",
+   "slides": [
+    {
+     "type": "starter",
+     "tag": "Homework check · 3.2 try",
+     "minutes": 5,
+     "questions": [
+      "Handle Returns: which noun phrases are attributes, and of which class?",
+      "Name the new conceptual classes and their categories. Should *receipt* now be a class?"
+     ],
+     "answers": [
+      "sale number: `saleID` of Sale; item ID: of ProductDescription; quantity and refund amount (derived): of the return line; total refund: derived, of the return; VAT: calculated.",
+      "**Return** (transaction), **ReturnLineItem** (line item), **Refund** (transaction), **Supervisor** (person role). Receipt: proof of purchase, a record of finance, so a team may add it; leaving it out is fine with a reason."
+     ],
+     "notes": "~5 min. Students check their homework against the answer key. Note: here saleID is the number written on the receipt, an attribute of Sale itself, not a foreign key in another class."
+    },
+    {
+     "type": "concept",
+     "title": "Finding attributes",
+     "tag": "3.3 · Attributes",
+     "points": [
+      "Add one when the use case needs a value **remembered**",
+      "Receipt shows the date: Sale has `dateTime`",
+      "Cashier enters a quantity: SalesLineItem has `quantity`",
+      "Usually just `name : type`",
+      "Derived: `/total : Money`"
+     ],
+     "code": "visibility name : type multiplicity\n    = default {property}\n\ndateTime : DateTime\nquantity : Integer\n/total : Money",
+     "notes": "~3 min. Attribute: a logical data value of an object. The full UML notation is on the right; a domain model uses only name : type. The slash marks a derived attribute, calculated from the line items."
+    },
+    {
+     "type": "table",
+     "title": "Three attribute guidelines",
+     "tag": "3.3 · Attributes",
+     "headers": [
+      "Guideline",
+      "Example"
+     ],
+     "rows": [
+      [
+       "1. Attributes are **simple data types**",
+       "Boolean, Date, Number, Text; Address, ItemID, Money"
+      ],
+      [
+       "2. Relate classes with **associations**, not attributes",
+       "**no foreign keys**"
+      ],
+      [
+       "3. Use a **data type** for parts, rules or units",
+       "`price : Money` (NPR 45), not `Number`"
+      ]
+     ],
+     "notes": "~3 min. A phone number has parts, an item ID has a check digit, money has a currency. Data types are usually shown as attribute types, not separate boxes."
+    },
+    {
+     "type": "warning",
+     "title": "A foreign key hides a relationship",
+     "tag": "3.3 · Figure 3.6",
+     "wrong": {
+      "text": "A number from your DBMS course:",
+      "code": "Cashier\n  name : Text\n  currentRegisterNumber : Integer"
+     },
+     "right": {
+      "text": "Show the relationship as what it is: an association.",
+      "code": "Cashier 0..1 —— Works-on —— 0..1 Register"
+     },
+     "notes": "~4 min. Say it plainly: 'In the ER diagram the key is the link. In the domain model the line is the link. Do not draw it twice.' The domain model is not a database schema; how to store the link is decided much later."
+    },
+    {
+     "type": "question",
+     "tag": "ConcepTest 2",
+     "question": "A student's domain model gives `Sale` the attribute `registerNumber : Integer`. What is the best judgement?",
+     "options": [
+      "Correct: it records which register captured the sale",
+      "Wrong: remove it; Register *Captures* Sale already records the link",
+      "Wrong: replace it with an operation `GetRegister()`",
+      "Wrong: make a subclass `RegisterSale`"
+     ],
+     "answer": "B",
+     "explain": "The association line **is** the link; a key attribute duplicates it.",
+     "notes": "~10 min. Vote, discuss, vote again. A: the DBMS foreign-key habit. C: 'domain models have methods'. D: using generalization for any relationship."
+    },
+    {
+     "type": "bigidea",
+     "title": "Two rules for a conceptual subclass",
+     "tag": "3.3 · Generalization",
+     "statement": "**100% rule**: all of the superclass's attributes and associations apply to the subclass. **Is-a rule**: every subclass member is a superclass member.",
+     "sub": "Every payment has an `amount` and *pays* one Sale (100%). A cash payment *is a* payment (Is-a).",
+     "notes": "~3 min. Generalization: the set of instances of one conceptual class is a subset of another. Hollow triangle at the general class (Unit 2)."
+    },
+    {
+     "type": "table",
+     "title": "When is a subclass worth it?",
+     "tag": "3.3 · Four motivations",
+     "headers": [
+      "The subclass…",
+      "Sagarmatha Mart"
+     ],
+     "rows": [
+      [
+       "1. has **additional attributes**",
+       "cash: `amountTendered`, to work out change"
+      ],
+      [
+       "2. has **additional associations**",
+       "card *Paid-with* Card; wallet *Paid-from* WalletAccount"
+      ],
+      [
+       "3. is **handled differently**",
+       "a card needs bank authorization; cash does not"
+      ],
+      [
+       "4. is an **animate thing** that behaves differently",
+       "an animal, a robot"
+      ]
+     ],
+     "caption": "None applies? No subclass: regular and first-time customers are not split.",
+     "notes": "~4 min. Abstract: if every member of the superclass must be in a subclass, it is abstract. No payment is 'just a payment', so Payment is abstract: italics in UML, <<abstract>> in Mermaid."
+    },
+    {
+     "type": "diagram",
+     "title": "Generalization of Payment",
+     "tag": "3.3 · Figure 3.8",
+     "mermaid": "%%{init: {\"htmlLabels\": false}}%%\nclassDiagram\n  direction LR\n  class Payment {\n    <<abstract>>\n    amount : Money\n  }\n  class CashPayment {\n    amountTendered : Money\n  }\n  class CardPayment\n  class WalletPayment\n  class Card {\n    lastFourDigits : Text\n  }\n  class WalletAccount {\n    mobileNumber : PhoneNumber\n  }\n  Payment <|-- CashPayment\n  Payment <|-- CardPayment\n  Payment <|-- WalletPayment\n  Sale \"1\" -- \"0..1\" Payment : Paid-by\n  CardPayment \"*\" -- \"1\" Card : Paid-with\n  WalletPayment \"*\" -- \"1\" WalletAccount : Paid-from",
+     "caption": "Paid-by is drawn once, to Payment; every subclass inherits it (100% rule).",
+     "notes": "~4 min. Each subclass is there for a reason: CashPayment has an extra attribute; the other two have extra associations; all three are handled differently."
+    },
+    {
+     "type": "compare",
+     "title": "Composition, not aggregation",
+     "tag": "3.3 · Whole–part",
+     "left": {
+      "heading": "Composition (filled diamond)",
+      "points": [
+       "Part belongs to **one** whole at a time",
+       "Part always belongs to a whole",
+       "Whole creates and deletes its parts",
+       "Sale ◆— SalesLineItem"
+      ]
+     },
+     "right": {
+      "heading": "Aggregation (hollow diamond)",
+      "points": [
+       "Loose, vague whole–part",
+       "No clear meaning beyond an association",
+       "Larman: **do not bother**",
+       "**If in doubt, leave it out**"
+      ]
+     },
+     "notes": "~4 min. Store–Register is a plain association: if a branch closes, registers move to another branch, not destroyed. Signs of composition: the part's lifetime is bound to the whole; an obvious assembly; deleting the sale deletes its lines."
+    },
+    {
+     "type": "activity",
+     "title": "Pairs: two domain-model judgements",
+     "mode": "pairs",
+     "minutes": 10,
+     "steps": [
+      "(1) `SalesLineItem` has `quantity`, `itemID` and `saleNumber`. Which two break a guideline? What replaces them?",
+      "(2) Should Customer have subclasses `CashCustomer` and `CardCustomer`? Apply the motivation list"
+     ],
+     "notes": "~10 min. 3.3 check Q1 and Q3. (1) itemID and saleNumber are foreign keys: replace with Records-sale-of ProductDescription and the composition Sale Contains SalesLineItem; only quantity stays. (2) No: no extra attributes or associations, not handled or behaving differently; the same customer pays cash today and card tomorrow. The kind of payment is already modeled by Payment's subclasses."
+    },
+    {
+     "type": "table",
+     "title": "Which model is your DBMS habit from?",
+     "tag": "3.3 · Comparison",
+     "headers": [
+      "",
+      "Domain model (OOA)",
+      "Design class diagram",
+      "ER diagram"
+     ],
+     "rows": [
+      [
+       "Describes",
+       "real-world concepts",
+       "software classes",
+       "database tables"
+      ],
+      [
+       "Operations",
+       "never",
+       "yes: methods",
+       "no"
+      ],
+      [
+       "Arrows",
+       "no",
+       "yes",
+       "no"
+      ],
+      [
+       "Foreign keys",
+       "never: associations",
+       "no: references",
+       "yes"
+      ],
+      [
+       "Attribute types",
+       "Money, DateTime",
+       "`decimal`, `DateTime`",
+       "`DECIMAL(10,2)`"
+      ]
+     ],
+     "notes": "~6 min. Ask: 'foreign key: which column?' (ER only). 'Methods?' (DCD only). The domain model has neither."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Attributes: simple data types, **never foreign keys**",
+      "100% rule and Is-a rule, plus a motivation",
+      "Payment is **abstract**: always cash, card or wallet",
+      "Composition when the part lives and dies with the whole",
+      "Aggregation: if in doubt, leave it out"
+     ],
+     "notes": "~1 min."
+    },
+    {
+     "type": "exit",
+     "questions": [
+      "A domain model shows `Payment` with `amount : Money`, `saleID : Integer` and `Authorize()`. Name the two errors and fix them.",
+      "In one sentence each: what is a system event, and why does the SSD show `:System` and not `:Sale`?"
+     ],
+     "answers": [
+      "`saleID` is a foreign key: replace it with the association Sale *Paid-by* Payment. `Authorize()` is an operation: domain models have none. Keep only `amount : Money`.",
+      "A system event is an external input event an actor sends to the system. The SSD treats the system as a **black box**; `:Sale` is an object inside it (design)."
+     ],
+     "notes": "~3 min. The guide's exit ticket (Q1 is practice Q7). Q2 previews Session 7; accept a partial answer today. The same ticket is the unit check in Session 10."
+    }
+   ]
+  },
+  {
+   "title": "Activity diagrams",
+   "topics": "3.4",
+   "objectives": [
+    "Use the activity diagram notation and partitions",
+    "Tell a fork from a decision, a join from a merge",
+    "Build an activity diagram from a process description"
+   ],
+   "notes": "Session 6 of 10 (60 min). Activity diagram notation and tokens, Figure 3.9 (Process Sale), ConcepTest 3, then build Figure 3.10 (Reorder Stock) live.",
+   "slides": [
+    {
+     "type": "starter",
+     "tag": "Retrieval · 3.3",
+     "minutes": 5,
+     "questions": [
+      "State the 100% rule and the Is-a rule.",
+      "Is Payment abstract? Why?"
+     ],
+     "answers": [
+      "100%: all of the superclass's attributes and associations apply to the subclass. Is-a: every subclass member is a member of the superclass.",
+      "Yes: every payment is cash, card or wallet; no payment is \"just a payment\"."
+     ],
+     "notes": "~5 min."
+    },
+    {
+     "type": "bigidea",
+     "title": "What is an activity diagram?",
+     "tag": "3.4 · Definition",
+     "statement": "An **activity diagram** shows the sequential and **parallel** activities in a process: what is done, in what order, under what conditions, and **by whom**.",
+     "sub": "Used for business processes, workflows, use case flows. An **action** is one step; an **activity** is the whole behavior.",
+     "notes": "~2 min. In plain words: a flowchart with extra powers: steps at the same time, and who does each step."
+    },
+    {
+     "type": "table",
+     "title": "Activity diagram notation",
+     "tag": "3.4 · Notation",
+     "headers": [
+      "Element",
+      "Drawn as",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Initial node",
+       "small filled circle",
+       "flow starts"
+      ],
+      [
+       "Action",
+       "rounded rectangle, verb phrase",
+       "one step: \"Scan item\""
+      ],
+      [
+       "Decision",
+       "diamond, guards `[more items]`",
+       "**one** outgoing flow taken"
+      ],
+      [
+       "Merge",
+       "diamond, several in, one out",
+       "joins alternatives; **does not wait**"
+      ],
+      [
+       "Fork",
+       "thick bar, one in, several out",
+       "flows run **in parallel**"
+      ],
+      [
+       "Join",
+       "thick bar, several in, one out",
+       "**waits for all** flows"
+      ],
+      [
+       "Activity final",
+       "bull's-eye",
+       "whole activity ends"
+      ],
+      [
+       "Partition",
+       "named column (swimlane)",
+       "who does these actions"
+      ]
+     ],
+     "caption": "Also: flow final (circle with X), object node, time event (hourglass), call activity (rake).",
+     "notes": "~4 min. Draw each symbol on the board as you go. In Mermaid figures, black boxes labelled fork/join stand for the thick bars, and a big filled circle for the bull's-eye."
+    },
+    {
+     "type": "concept",
+     "title": "Tokens: how to read the flow",
+     "tag": "3.4 · UML 2 semantics",
+     "points": [
+      "A coin (token) moves along the arrows",
+      "An action runs when a token arrives on **each** incoming flow",
+      "Decision: token goes down **one** path",
+      "Fork: **copies** the token for each flow",
+      "Join: waits for a token on **every** flow"
+     ],
+     "image": "notation/act_fork.png",
+     "split": 0.65,
+     "notes": "~3 min. This is why alternative paths must meet at a merge node first: an action with two incoming flows waits for both."
+    },
+    {
+     "type": "diagram",
+     "title": "Process Sale activity diagram (1): the item loop",
+     "tag": "3.4 · Figure 3.9, part 1",
+     "mermaid": "%%{init: {\"flowchart\": {\"nodeSpacing\": 15, \"rankSpacing\": 18, \"subGraphTitleMargin\": {\"top\": 4, \"bottom\": 8}}}}%%\nflowchart LR\n  subgraph CU[Customer]\n    S(( )):::start --> A1(Arrive<br/>with goods)\n  end\n  subgraph CA[Cashier]\n    A2(Start<br/>new sale) --> M{ } --> A3(Enter<br/>item)\n    D{ }\n    A6(End<br/>sale)\n  end\n  subgraph SY[POS System]\n    A4(Record line item,<br/>show price and<br/>running total)\n  end\n  A1 --> A2\n  A3 --> A4 --> D\n  D -- \"[more items]\" --> M\n  D -- \"[no more items]\" --> A6\n\n  classDef start fill:#000,stroke:#000\n  classDef stop fill:#000,stroke:#000,stroke-width:4px\n  classDef bar fill:#000,stroke:#000,color:#fff",
+     "caption": "Empty diamonds: merge (before Enter item) and decision (after Record line item).",
+     "notes": "~3 min. Figure 3.9 in two parts, with the partitions drawn as rows so the text stays readable; the full figure is in the notes. Trace the token: customer, cashier starts a sale, enters an item, system records it. [more items] goes back through the merge; [no more items] ends the sale. The decision is in the Cashier partition because only the cashier knows whether more goods are on the counter."
+    },
+    {
+     "type": "diagram",
+     "title": "Process Sale activity diagram (2): pay and leave",
+     "tag": "3.4 · Figure 3.9, part 2",
+     "mermaid": "%%{init: {\"flowchart\": {\"nodeSpacing\": 15, \"rankSpacing\": 18, \"subGraphTitleMargin\": {\"top\": 4, \"bottom\": 8}}}}%%\nflowchart LR\n  subgraph CA[Cashier]\n    A6(End sale)\n    A10(Bag the goods)\n  end\n  subgraph SY[POS System]\n    A7(Show total<br/>with VAT)\n    A8(Record<br/>payment) --> F[fork]:::bar\n    A11(Print receipt)\n    A12(Update inventory)\n    J[join]:::bar\n  end\n  subgraph CU[Customer]\n    A9(Pay by cash,<br/>card or wallet)\n    A13(Leave with goods<br/>and receipt) --> E((( ))):::stop\n  end\n  A6 --> A7 --> A9 --> A8\n  F --> A10 & A11 & A12\n  A10 & A11 & A12 --> J\n  J --> A13\n\n  classDef start fill:#000,stroke:#000\n  classDef stop fill:#000,stroke:#000,stroke-width:4px\n  classDef bar fill:#000,stroke:#000,color:#fff",
+     "caption": "Black boxes stand for the thick fork and join bars; the big dot for the bull's-eye.",
+     "notes": "~3 min. After payment the fork copies the token three times: bag goods, print receipt, update inventory, in any order; the join waits for all three. The cashier never prints the receipt; the system never bags goods."
+    },
+    {
+     "type": "question",
+     "tag": "ConcepTest 3",
+     "question": "After \"Record payment\", the POS prints the receipt *and* the stock is updated; both must finish before the customer leaves. Which symbols?",
+     "options": [
+      "A decision, then a merge",
+      "A fork, then a join",
+      "A fork, then a merge",
+      "Two separate activity diagrams"
+     ],
+     "answer": "B",
+     "explain": "Both paths run; the **join waits** for both. A merge passes each flow on as it arrives.",
+     "notes": "~10 min. Act it out: for a decision one student walks one way; for a fork two students walk at once, and the join waits until both arrive. A: a decision takes only one path. C: only a join waits. D: 'parallel work cannot be drawn'."
+    },
+    {
+     "type": "algorithm",
+     "title": "Reorder Stock: seven steps",
+     "tag": "3.4 · Worked example",
+     "steps": [
+      "**Partitions**: Inventory System, Store Manager, Supplier, Accounts",
+      "**Start**: time event \"Every night 10 pm\"",
+      "**Actions**, as verb phrases: Check stock levels…",
+      "**Decisions**: `[none low]` / `[some low]`; `[rejected]` / `[approved]`",
+      "**Parallel**: fork after Deliver goods, join before end",
+      "**Object node**: Purchase order",
+      "**Check** guards; every path reaches a final node"
+     ],
+     "notes": "~6 min. Read the Reorder Stock text from the notes. Students call out each next step before you add it on the board. Actions: Check stock levels; Prepare reorder list; Review list; Edit list; Send purchase order; Deliver goods; Update stock; Pay invoice."
+    },
+    {
+     "type": "diagram",
+     "title": "Reorder Stock (1): check and review",
+     "tag": "3.4 · Figure 3.10, part 1",
+     "mermaid": "%%{init: {\"flowchart\": {\"nodeSpacing\": 15, \"rankSpacing\": 18, \"subGraphTitleMargin\": {\"top\": 4, \"bottom\": 8}}}}%%\nflowchart LR\n  subgraph IS[Inventory System]\n    S(( )):::start --> T[/Every night<br/>10 pm\\]\n    T --> C(Check stock<br/>levels) --> D1{ }\n    P(Prepare<br/>reorder list)\n    SP(Send purchase<br/>order)\n  end\n  subgraph SM[Store Manager]\n    M2{ } --> R(Review<br/>list) --> D2{ }\n    ED(Edit<br/>list)\n  end\n  D1 -- \"[none low]\" --> E1((( ))):::stop\n  D1 -- \"[some low]\" --> P --> M2\n  D2 -- \"[rejected]\" --> ED --> M2\n  D2 -- \"[approved]\" --> SP\n\n  classDef start fill:#000,stroke:#000\n  classDef stop fill:#000,stroke:#000,stroke-width:4px\n  classDef bar fill:#000,stroke:#000,color:#fff",
+     "caption": "Trapezium = hourglass time event. The Edit list loop re-enters through a merge.",
+     "notes": "~3 min. Figure 3.10 in two parts, partitions as rows. Compare with the board version. [none low] goes straight to the final node. The loop from Edit list re-enters through the merge before Review list."
+    },
+    {
+     "type": "diagram",
+     "title": "Reorder Stock (2): deliver, then in parallel",
+     "tag": "3.4 · Figure 3.10, part 2",
+     "mermaid": "%%{init: {\"flowchart\": {\"nodeSpacing\": 15, \"rankSpacing\": 18, \"subGraphTitleMargin\": {\"top\": 4, \"bottom\": 8}}}}%%\nflowchart LR\n  subgraph IS[Inventory System]\n    SP(Send purchase<br/>order) --> PO[Purchase order]\n    U(Update<br/>stock)\n  end\n  subgraph SU[Supplier]\n    DG(Deliver<br/>goods) --> F[fork]:::bar\n  end\n  subgraph AC[Accounts]\n    PI(Pay<br/>invoice)\n  end\n  PO --> DG\n  F --> U & PI\n  U & PI --> J[join]:::bar --> E2((( ))):::stop\n\n  classDef start fill:#000,stroke:#000\n  classDef stop fill:#000,stroke:#000,stroke-width:4px\n  classDef bar fill:#000,stroke:#000,color:#fff",
+     "caption": "Plain rectangle \"Purchase order\" = object node. Fork and join: stock and invoice in parallel.",
+     "notes": "~3 min. The purchase order passes from the system to the supplier as an object node. After delivery the fork starts Update stock and Pay invoice at the same time; the join waits for both before the end."
+    },
+    {
+     "type": "warning",
+     "title": "A loop must re-enter through a merge",
+     "tag": "3.4 · Misconception",
+     "wrong": {
+      "text": "Loop arrow straight back into **Review list**: two flows enter one action = implicit join. It waits forever."
+     },
+     "right": {
+      "text": "Bring the loop into a **merge node** first; the merge passes on whichever flow arrives."
+     },
+     "notes": "~3 min. In UML 2, two flows entering an action directly mean an implicit join: the action would wait for both. Always merge alternative flows first."
+    },
+    {
+     "type": "activity",
+     "title": "Pairs: fork vs decision, and guards",
+     "mode": "pairs",
+     "minutes": 10,
+     "steps": [
+      "(1) In Figure 3.9, replace the fork and join with a decision and a merge: what changes in the meaning?",
+      "(2) Guards `[amount > 1000]` and `[amount < 1000]`: what is wrong? Fix it"
+     ],
+     "notes": "~10 min. 3.4 check Q1-2. (1) A decision takes only one path: bag or print or update, so two never happen; the merge also does not wait. With fork/join all three happen and the customer leaves after all three. (2) Not complete: at exactly 1000 neither guard is true and the flow is stuck. Fix: [amount >= 1000] and [amount < 1000], or [else]."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Actions, flows, decisions and merges",
+      "Fork and join: **parallel** work; the join waits",
+      "Partitions: **who** does each action",
+      "Guards complete and non-overlapping",
+      "Loops re-enter through a merge"
+     ],
+     "notes": "~1 min."
+    },
+    {
+     "type": "exit",
+     "questions": [
+      "Which would you choose to show how an online order at a Nepali e-commerce site moves between the customer, the warehouse and the delivery rider: an activity diagram or a sequence diagram? Justify your choice."
+     ],
+     "answers": [
+      "An **activity diagram** with partitions: it is a *process* across several parties, with hand-overs and possibly parallel work. A sequence diagram focuses on messages and shows conditions and parallel work less clearly."
+     ],
+     "notes": "~4 min. 3.4 check Q3."
+    }
+   ]
+  },
+  {
+   "title": "System sequence diagrams",
+   "topics": "3.5",
+   "objectives": [
+    "Draw an SSD for one scenario, with the system as a black box",
+    "Name system events by intent",
+    "Draw an instance SSD with real values"
+   ],
+   "notes": "Session 7 of 10 (60 min). SSD definition and notation, build Figure 3.11 from the step table, ConcepTest 4, external systems and instance SSDs, then the ssd-builder page. Have ssd-builder.html open.",
+   "slides": [
+    {
+     "type": "starter",
+     "tag": "Retrieval · 3.4",
+     "minutes": 5,
+     "questions": [
+      "Why must a loop re-enter through a merge node?"
+     ],
+     "answers": [
+      "Two flows entering one action form an implicit join: the action waits for both, which never arrive together. A merge passes on whichever flow arrives."
+     ],
+     "notes": "~5 min."
+    },
+    {
+     "type": "bigidea",
+     "title": "What is a system sequence diagram?",
+     "tag": "3.5 · Definition",
+     "statement": "An **SSD** shows, for **one scenario** of a use case, the events actors send to the system, in order. The system is a **black box**: one lifeline.",
+     "sub": "**System event**: an external input an actor sends. **System operation**: what the system runs in response (same name).",
+     "notes": "~2 min. Draw a box on the board, label it :System and shade it. 'You cannot see in. You only see what goes in and what comes out.' Analysis decides what, not how, so Sale stays out."
+    },
+    {
+     "type": "table",
+     "title": "Process Sale: event, reply or nothing?",
+     "tag": "3.5 · Building Figure 3.11",
+     "headers": [
+      "Use case step",
+      "System event?",
+      "SSD message"
+     ],
+     "rows": [
+      [
+       "1. Customer arrives with goods",
+       "No",
+       "—"
+      ],
+      [
+       "2. Cashier starts a new sale",
+       "Yes",
+       "`MakeNewSale()`"
+      ],
+      [
+       "3. Cashier enters item identifier",
+       "Yes, with data",
+       "`EnterItem(itemID, quantity)`"
+      ],
+      [
+       "4. System shows description, price, total (repeat 3–4)",
+       "Reply, in a loop",
+       "`description, total`; `loop [more items]`"
+      ],
+      [
+       "5. System presents total with taxes",
+       "Yes, plus reply",
+       "`EndSale()`; `total with taxes`"
+      ],
+      [
+       "6. Cashier tells customer the total",
+       "No: people talking",
+       "—"
+      ],
+      [
+       "7. Customer pays, cashier enters cash",
+       "Yes",
+       "`MakePayment(amount)`"
+      ],
+      [
+       "8–9. Log the sale, send data, present receipt",
+       "Reply",
+       "`change due, receipt`"
+      ],
+      [
+       "10. Customer leaves",
+       "No",
+       "—"
+      ]
+     ],
+     "reveal": true,
+     "mono": [
+      2
+     ],
+     "notes": "~8 min, under a minute per row. Before each row: the class says 'event, reply or nothing'. Ask at row 6: why not? Nothing crosses the system boundary. Row 10 is the same: the customer leaving sends nothing to the system."
+    },
+    {
+     "type": "diagram",
+     "title": "SSD for Process Sale",
+     "tag": "3.5 · Figure 3.11",
+     "mermaid": "%%{init: {\"sequence\": {\"mirrorActors\": false}}}%%\nsequenceDiagram\n  actor Cashier\n  participant S as :System\n  Cashier->>S: MakeNewSale()\n  loop more items\n    Cashier->>S: EnterItem(itemID, quantity)\n    S-->>Cashier: description, total\n  end\n  Cashier->>S: EndSale()\n  S-->>Cashier: total with taxes\n  Cashier->>S: MakePayment(amount)\n  S-->>Cashier: change due, receipt",
+     "caption": "Four system operations: MakeNewSale, EnterItem, EndSale, MakePayment.",
+     "notes": "~5 min. Notation: actor and :System each have a lifeline, time downward. Solid arrow = system event with parameters; dashed arrow = reply (optional); loop frame with guard [more items]. Unit 1's Program 1.6 already used these four names. Larman writes them camelCase (makeNewSale); we use PascalCase like the C# methods."
+    },
+    {
+     "type": "question",
+     "tag": "ConcepTest 4",
+     "question": "The cashier scans a barcode with a hand scanner. Which message belongs in the SSD?",
+     "options": [
+      "`ScanBarcode()`",
+      "`EnterItem(itemID, quantity)`",
+      "`ProductCatalog.GetProductDescription(itemID)`",
+      "Nothing; scanning is hardware"
+     ],
+     "answer": "B",
+     "explain": "Name events by **intent**, not device. Scan, type or tap: all mean *enter an item*.",
+     "notes": "~8 min. A: naming by device. C: putting internal objects into the black box. D: 'only typed input counts'. If the shop replaces scanners with RFID, EnterItem and every design built on it stay the same. Good names start with a verb: MakeNewSale, not NewSale."
+    },
+    {
+     "type": "diagram",
+     "title": "SSD with an external system: card payment",
+     "tag": "3.5 · Figure 3.12",
+     "mermaid": "%%{init: {\"sequence\": {\"mirrorActors\": false}}}%%\nsequenceDiagram\n  actor Cashier\n  participant S as :System\n  participant B as :PaymentAuthorizationService\n  Note over Cashier,S: MakeNewSale, EnterItem and EndSale as in Figure 3.11\n  Cashier->>S: MakeCardPayment(amount, card)\n  S->>B: RequestApproval(card, amount)\n  B-->>S: approval reply\n  S-->>Cashier: approval status, receipt",
+     "caption": "The Payment Authorization Service is outside our system: a second black box.",
+     "notes": "~3 min. An alternative scenario gets its own SSD. The bank or wallet company was an actor in Unit 2's use case diagram. Its insides are hidden too."
+    },
+    {
+     "type": "diagram",
+     "title": "Instance SSD (1): the three items",
+     "tag": "3.5 · Figure 3.13, part 1",
+     "mermaid": "%%{init: {\"sequence\": {\"mirrorActors\": false}}}%%\nsequenceDiagram\n  actor Cashier\n  participant S as :System\n  Cashier->>S: MakeNewSale()\n  Cashier->>S: EnterItem(1001, 4)\n  S-->>Cashier: Instant noodles, NPR 25.00, total 100.00\n  Cashier->>S: EnterItem(1002, 3)\n  S-->>Cashier: Bathing soap, NPR 60.00, total 280.00\n  Cashier->>S: EnterItem(1003, 2)\n  S-->>Cashier: Biscuits, NPR 45.00, total 370.00",
+     "caption": "4 × 25 = 100; + 3 × 60 = 280; + 2 × 45 = 370.00.",
+     "notes": "~2 min. Figure 3.13 in two parts so the values stay readable. Generic SSD = parameter names; instance SSD = real values: the sale from Unit 1's Program 1.6. 4 noodles x 25 = 100; 3 soaps x 60 = 180 (280); 2 biscuits x 45 = 90 (370). The three EnterItem messages are the three passes through the loop."
+    },
+    {
+     "type": "diagram",
+     "title": "Instance SSD (2): end the sale and pay",
+     "tag": "3.5 · Figure 3.13, part 2",
+     "mermaid": "%%{init: {\"sequence\": {\"mirrorActors\": false}}}%%\nsequenceDiagram\n  actor Cashier\n  participant S as :System\n  Note over Cashier,S: after the three items: total 370.00\n  Cashier->>S: EndSale()\n  S-->>Cashier: total with taxes 418.10\n  Cashier->>S: MakePayment(500)\n  S-->>Cashier: change due 81.90, receipt",
+     "caption": "VAT 13% of 370.00 = 48.10; total 418.10; change from 500 = 81.90.",
+     "notes": "~2 min. Ask for the total before showing it: VAT 13% of 370.00 = 48.10, so 418.10; change 500.00 - 418.10 = 81.90. Same total and change as Unit 1's Program 1.6: an instance SSD doubles as a test."
+    },
+    {
+     "type": "activity",
+     "title": "SSD builder: Process Sale",
+     "mode": "class",
+     "minutes": 17,
+     "steps": [
+      "**Part A**: vote on each step: event, reply or not in SSD, then mark it and press **Check**",
+      "**Part B**, pairs: items `1003 x 2, 1005 x 1`, pay NPR 500; predict the four replies, then **Run all**",
+      "Now predict: pay NPR 250. What happens?"
+     ],
+     "notes": "~17 min. Project ssd-builder.html. Part A about 7 min, Part B about 10. Expected for Part B: total 271.20, change 228.80. With NPR 250 the payment is refused: less than 271.20. Ask pairs to explain the reply."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "SSD: **one scenario**, system as a **black box**",
+      "System events: solid arrows; replies: dashed",
+      "Name by **intent**: `EnterItem`, not `ScanBarcode`",
+      "External systems get their own lifeline",
+      "Instance SSD with real values doubles as a test"
+     ],
+     "notes": "~1 min."
+    },
+    {
+     "type": "exit",
+     "questions": [
+      "From this step of a library use case, write the system event: \"The librarian scans the member's card and then scans each book's barcode.\""
+     ],
+     "answers": [
+      "`EnterMember(memberID)`, then in a loop `EnterBook(copyID)`. Names state the intent; scanning is only the input device."
+     ],
+     "notes": "~7 min. 3.5 check Q1."
+    }
+   ]
+  },
+  {
+   "title": "Tutorial: activity diagram and SSD practice",
+   "topics": "3.4, 3.5",
+   "objectives": [
+    "Draw the Handle Returns activity diagram",
+    "Draw the Handle Returns SSD",
+    "Find and fix the common errors"
+   ],
+   "notes": "Session 8 of 10 (60 min, tutorial). Groups do the two Handle Returns tries from the notes and compare with the answer key figures.",
+   "slides": [
+    {
+     "type": "starter",
+     "tag": "Retrieval · 3.5",
+     "minutes": 5,
+     "questions": [
+      "Why is \"Cashier tells Customer the total\" not in the SSD of Figure 3.11?",
+      "Explain why an SSD for Process Sale shows the Payment Authorization Service but not the `ProductCatalog`."
+     ],
+     "answers": [
+      "It is a conversation between two people; nothing crosses the system boundary.",
+      "The Payment Authorization Service is **external**, so it gets a lifeline. `ProductCatalog` is **inside** the black box, so it is hidden."
+     ],
+     "notes": "~5 min. 3.5 check Q2-3."
+    },
+    {
+     "type": "concept",
+     "title": "Handle Returns: the rules",
+     "tag": "3.2 try · Case text",
+     "points": [
+      "Cashier enters the **sale number**; system finds the sale",
+      "For each item: item ID, quantity; system shows refund",
+      "End return: total refund **with VAT**",
+      "Above **NPR 5,000**: a Supervisor must approve",
+      "Refused: the return is cancelled"
+     ],
+     "lead": "Refunds are **always cash**; the system prints a return slip.",
+     "notes": "~2 min. Students open the Handle Returns text in the 3.2 try of the notes. Groups of 3-4."
+    },
+    {
+     "type": "activity",
+     "title": "Groups: activity diagram for Handle Returns",
+     "mode": "groups",
+     "minutes": 18,
+     "steps": [
+      "(Done) Partitions: Customer, Cashier, Supervisor, POS System",
+      "(Done) Bring goods and receipt → Start return → Enter sale number → Find original sale",
+      "Add the item loop: which symbol before it re-enters?",
+      "Add the NPR 5,000 decision with **complete guards**, and the Supervisor",
+      "After Record refund: slip **and** stock. Which symbols?"
+     ],
+     "notes": "~18 min. 3.4 try steps 3-5. Walk round; look for a loop straight into an action, guards like [> 5000] and [< 5000], and a decision instead of a fork."
+    },
+    {
+     "type": "diagram",
+     "title": "Answer (1): the returned-item loop",
+     "tag": "3.4 try · Answer key, part 1",
+     "mermaid": "%%{init: {\"flowchart\": {\"nodeSpacing\": 15, \"rankSpacing\": 18, \"subGraphTitleMargin\": {\"top\": 4, \"bottom\": 8}}}}%%\nflowchart LR\n  subgraph CA[Cashier]\n    A3(Enter sale<br/>number)\n    M1{ } --> A5(Enter returned<br/>item)\n    D2{ }\n    A7(End<br/>return)\n  end\n  subgraph SY[POS System]\n    A4(Find original<br/>sale)\n    A6(Show refund<br/>amount)\n  end\n  A3 --> A4 --> M1\n  A5 --> A6 --> D2\n  D2 -- \"[more items]\" --> M1\n  D2 -- \"[no more items]\" --> A7",
+     "caption": "Starts after the given steps. The loop re-enters through a merge before \"Enter returned item\".",
+     "notes": "~2 min. The answer figure in three parts, partitions as rows; part 1 starts after the steps that were given (Bring goods and receipt, Start return). Without the merge, Enter returned item has two incoming flows, an implicit join that waits forever."
+    },
+    {
+     "type": "diagram",
+     "title": "Answer (2): the NPR 5,000 rule",
+     "tag": "3.4 try · Answer key, part 2",
+     "mermaid": "%%{init: {\"flowchart\": {\"nodeSpacing\": 15, \"rankSpacing\": 18, \"subGraphTitleMargin\": {\"top\": 4, \"bottom\": 8}}}}%%\nflowchart LR\n  subgraph SY[POS System]\n    A8(Show total refund<br/>with VAT) --> D1{ }\n    X(Cancel<br/>return) --> E1((( ))):::stop\n  end\n  subgraph SV[Supervisor]\n    AP(Review<br/>refund) --> D3{ }\n  end\n  subgraph CA[Cashier]\n    M2{ } --> A9(Give cash<br/>refund)\n  end\n  D1 -- \"[total above<br/>NPR 5,000]\" --> AP\n  D1 -- \"[NPR 5,000<br/>or less]\" --> M2\n  D3 -- \"[approved]\" --> M2\n  D3 -- \"[refused]\" --> X\n  classDef stop fill:#000,stroke:#000,stroke-width:4px",
+     "caption": "Complete guards: [total above NPR 5,000] and [NPR 5,000 or less]; both paying paths meet at a merge.",
+     "notes": "~2 min. Continues from End return in part 1. The Supervisor's own decision has [approved] and [refused]; refused cancels the return. Both paths that lead to paying meet at a second merge node."
+    },
+    {
+     "type": "diagram",
+     "title": "Answer (3): slip and stock in parallel",
+     "tag": "3.4 try · Answer key, part 3",
+     "mermaid": "%%{init: {\"flowchart\": {\"nodeSpacing\": 15, \"rankSpacing\": 18, \"subGraphTitleMargin\": {\"top\": 4, \"bottom\": 8}}}}%%\nflowchart LR\n  subgraph CA[Cashier]\n    A9(Give cash<br/>refund)\n  end\n  subgraph SY[POS System]\n    A10(Record<br/>refund) --> F[fork]:::bar\n    P(Print<br/>return slip)\n    U(Add items<br/>to stock)\n    J[join]:::bar\n  end\n  subgraph CU[Customer]\n    A12(Leave with<br/>refund) --> E2((( ))):::stop\n  end\n  A9 --> A10\n  F --> P & U\n  P & U --> J --> A12\n  classDef start fill:#000,stroke:#000\n  classDef stop fill:#000,stroke:#000,stroke-width:4px\n  classDef bar fill:#000,stroke:#000,color:#fff",
+     "caption": "Both happen, in any order: fork and join, not a decision.",
+     "notes": "~1 min. A decision would choose only one of printing the slip and restocking."
+    },
+    {
+     "type": "activity",
+     "title": "Groups: SSD for Handle Returns",
+     "mode": "groups",
+     "minutes": 15,
+     "steps": [
+      "(Done) `MakeNewReturn(saleID)`; reply: the original sale's lines",
+      "(Done) Loop: `EnterReturnItem(itemID, quantity)`",
+      "Write the remaining events and replies. How does the Supervisor approve above NPR 5,000?",
+      "A student names the first event `ScanReceiptBarcode()`. What guideline does this break?"
+     ],
+     "notes": "~15 min. 3.5 try steps 3 and 5. Hint if stuck: an opt frame (like a loop frame, but runs zero or one time) for the approval."
+    },
+    {
+     "type": "diagram",
+     "title": "Answer: SSD for Handle Returns (1)",
+     "tag": "3.5 try · Answer key, part 1",
+     "mermaid": "%%{init: {\"sequence\": {\"mirrorActors\": false}}}%%\nsequenceDiagram\n  actor Cashier\n  participant S as :System\n  Cashier->>S: MakeNewReturn(saleID)\n  S-->>Cashier: original sale lines\n  loop more items\n    Cashier->>S: EnterReturnItem(itemID, quantity)\n    S-->>Cashier: description, refund so far\n  end\n  Cashier->>S: EndReturn()\n  S-->>Cashier: total refund with VAT",
+     "caption": "Named by intent: MakeNewReturn(saleID), not ScanReceiptBarcode().",
+     "notes": "~2 min. The answer SSD in two parts. ScanReceiptBarcode() names the input device, not the intent; if the number is typed, the name is wrong. Use MakeNewReturn(saleID)."
+    },
+    {
+     "type": "diagram",
+     "title": "Answer: SSD for Handle Returns (2)",
+     "tag": "3.5 try · Answer key, part 2",
+     "mermaid": "%%{init: {\"sequence\": {\"mirrorActors\": false}}}%%\nsequenceDiagram\n  actor Cashier\n  actor Supervisor\n  participant S as :System\n  Note over Cashier,S: after EndReturn: total refund with VAT\n  opt total refund above NPR 5,000\n    Supervisor->>S: ApproveRefund(supervisorID)\n  end\n  Cashier->>S: MakeRefund(amount)\n  S-->>Cashier: return slip",
+     "caption": "The opt frame runs only when the refund is above NPR 5,000.",
+     "notes": "~3 min. Instance SSD for homework thinking: 2 biscuits from sale 1043, refund 90.00, VAT 11.70, total 101.70; below 5,000, so the opt frame is skipped."
+    },
+    {
+     "type": "table",
+     "title": "Errors to look for",
+     "tag": "Board review",
+     "headers": [
+      "Error",
+      "Fix"
+     ],
+     "rows": [
+      [
+       "Loop arrow straight into an action",
+       "re-enter through a **merge**"
+      ],
+      [
+       "Guards `[> 5000]` and `[< 5000]`",
+       "complete: `[above NPR 5,000]` / `[NPR 5,000 or less]`"
+      ],
+      [
+       "Decision for slip **and** stock",
+       "**fork** and **join**"
+      ],
+      [
+       "`:Return` or `:Sale` inside the SSD",
+       "one `:System` black box"
+      ],
+      [
+       "`ScanReceiptBarcode()`",
+       "name by intent: `MakeNewReturn(saleID)`"
+      ]
+     ],
+     "notes": "~6 min. Add the errors you actually saw while walking round. Homework: practice Q14, the college admission activity diagram."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Loops re-enter through a merge",
+      "Guards complete at the boundary value",
+      "Both happen? Fork and join",
+      "SSD: one black box; opt frame for an optional step",
+      "Name events by intent"
+     ],
+     "notes": "~1 min. Homework: practice Q14."
+    },
+    {
+     "type": "exit",
+     "questions": [
+      "In the Handle Returns activity diagram, why does the slip-and-stock step need a fork, not a decision?",
+      "Why is `ScanReceiptBarcode()` a poor name for the first system event?"
+     ],
+     "answers": [
+      "Both must happen, in any order; a decision would choose only one.",
+      "It names the input device, not the intent. If the number is typed, the name is wrong. Use `MakeNewReturn(saleID)`."
+     ],
+     "notes": "~3 min."
+    }
+   ]
+  },
+  {
+   "title": "Use-case realization and sequence diagrams",
+   "topics": "3.6",
+   "objectives": [
+    "Define a use-case realization",
+    "Trace the chain from use case to design sequence diagram",
+    "Explain how an SSD message becomes a design message"
+   ],
+   "notes": "Session 9 of 10 (60 min). Realization (Figure 3.14), the chain (Figure 3.15), Figure 3.11 vs Figure 3.16, and the EnterItem worked example. Unit 4 will justify why Register receives the event (GRASP Controller).",
+   "slides": [
+    {
+     "type": "starter",
+     "tag": "Retrieval · Figure 3.11",
+     "minutes": 5,
+     "questions": [
+      "List the four system operations of Process Sale."
+     ],
+     "answers": [
+      "`MakeNewSale()`, `EnterItem(itemID, quantity)`, `EndSale()`, `MakePayment(amount)`."
+     ],
+     "notes": "~5 min. Write them on the board and leave them there all session."
+    },
+    {
+     "type": "bigidea",
+     "title": "What is a use-case realization?",
+     "tag": "3.6 · Definition",
+     "statement": "A **use-case realization** describes how a use case is carried out in the design model by **collaborating objects**: sequence diagrams plus class diagrams.",
+     "sub": "The use case says *what* the user gets; the realization shows *which objects, sending which messages*, make it happen.",
+     "notes": "~3 min. Hook: the owner asks 'where in the software is Process Sale?'. 'Somewhere in the code' is not an answer; the realization is."
+    },
+    {
+     "type": "diagram",
+     "title": "A use case and its realization",
+     "tag": "3.6 · Figure 3.14",
+     "mermaid": "flowchart TB\n  R([Process Sale realization]):::collab\n  R -. realizes .-> UC([Process Sale])\n  R --> SD[Sequence diagrams:<br/>one per system operation]\n  R --> CD[Design class diagram]\n  classDef collab stroke-dasharray: 6 4",
+     "caption": "UML: a collaboration (dashed ellipse) and a realization arrow (dashed, hollow triangle).",
+     "notes": "~3 min. Mermaid cannot draw the hollow triangle; the dashed arrow labelled 'realizes' stands for it."
+    },
+    {
+     "type": "diagram",
+     "title": "From use case to design: the chain",
+     "tag": "3.6 · Figure 3.15",
+     "mermaid": "%%{init: {\"flowchart\": {\"nodeSpacing\": 15, \"rankSpacing\": 18}}}%%\nflowchart LR\n  U[Use case<br/>text] --> S[SSD: system<br/>events] --> O[System<br/>operations]\n  O --> C[Contracts,<br/>optional] --> I\n  O --> I[Design sequence<br/>diagram per<br/>system operation]\n  DM[Domain<br/>model] -- class names,<br/>attributes --> I\n  I --> DCD[Design class<br/>diagram] --> Code[Code,<br/>Unit 5]\n  I --> Code",
+     "caption": "Each system event gets one design sequence diagram; the DCD collects their classes and methods.",
+     "notes": "~4 min. Use case text gives the SSD; each system event is a system operation (optionally with a contract); each gets a design sequence diagram whose first message arrives at one software object (for Process Sale, Register). The domain model supplies class names and attributes."
+    },
+    {
+     "type": "table",
+     "title": "Sequence diagrams and use cases",
+     "tag": "3.6 · Relationship",
+     "headers": [
+      "Use case",
+      "Scenario",
+      "SSD (black box)",
+      "Design sequence diagrams"
+     ],
+     "rows": [
+      [
+       "Process Sale",
+       "Main success (cash)",
+       "Figure 3.11",
+       "`MakeNewSale`, `EnterItem`, `EndSale`, `MakePayment`"
+      ],
+      [
+       "Process Sale",
+       "Pay by card",
+       "Figure 3.12",
+       "adds `MakeCardPayment`"
+      ],
+      [
+       "Handle Returns",
+       "Main success",
+       "3.5 try",
+       "`MakeNewReturn`, `EnterReturnItem`, …"
+      ]
+     ],
+     "caption": "Use case → scenarios → one SSD each → one design diagram per system event.",
+     "notes": "~5 min. Read across each row as a sentence."
+    },
+    {
+     "type": "diagram",
+     "title": "The black box opened: EnterItem",
+     "tag": "3.6 · Figure 3.16",
+     "mermaid": "%%{init: {\"sequence\": {\"mirrorActors\": false, \"actorMargin\": 10, \"width\": 120}}}%%\nsequenceDiagram\n  actor Cashier\n  participant R as :Register\n  participant C as :ProductCatalog\n  participant S as :Sale\n  participant L as :SalesLineItem\n  Cashier->>R: EnterItem(itemID, quantity)\n  R->>C: GetProductDescription(itemID)\n  C-->>R: desc\n  R->>S: MakeLineItem(desc, quantity)\n  S->>L: create(desc, quantity)",
+     "caption": "Compare with Figure 3.11: which message is the same? What is new?",
+     "notes": "~6 min. Put Figure 3.11 beside it (notes or board). The first message is the same system event, now arriving at :Register instead of :System. Everything after it is new: the inside of the black box. Register asks the catalog and tells the sale, as in Unit 1's Figure 1.7. Unit 4 (GRASP Controller) will justify Register."
+    },
+    {
+     "type": "compare",
+     "title": "Same message, two diagrams",
+     "tag": "3.6 · Check question 3",
+     "left": {
+      "heading": "To `:System` (SSD, analysis)",
+      "points": [
+       "The whole system must respond",
+       "The inside is hidden",
+       "Black box"
+      ]
+     },
+     "right": {
+      "heading": "To `:Register` (design)",
+      "points": [
+       "Which software object receives it",
+       "The rest shows how Register gets the work done",
+       "White box"
+      ]
+     },
+     "notes": "~5 min. `EnterItem(itemID, quantity)` in both. Ask pairs to say the difference in one sentence before you show the slide text."
+    },
+    {
+     "type": "concept",
+     "title": "Every message chain traces back",
+     "tag": "3.6 · Traceability",
+     "points": [
+      "Every chain starts from a **system event**",
+      "Every system event comes from a **use case step**",
+      "Step with no diagram: design **incomplete**",
+      "Diagram with no step: work **nobody asked for**"
+     ],
+     "mermaid": "flowchart TB\n  U[Use case step] --> E[System event]\n  E --> D[Design sequence diagram]",
+     "notes": "~4 min. This is the meaning of 'the sequence diagrams of a realization trace back to the use case'."
+    },
+    {
+     "type": "table",
+     "title": "Realizing EnterItem, step by step",
+     "tag": "3.6 · Worked example",
+     "headers": [
+      "Step",
+      "Result"
+     ],
+     "rows": [
+      [
+       "1. Use case step",
+       "Cashier enters item ID; system records the line"
+      ],
+      [
+       "2. SSD",
+       "`EnterItem(itemID, quantity)`; return `description, total`"
+      ],
+      [
+       "3. Contract",
+       "new SalesLineItem, linked to Sale and ProductDescription; quantity set"
+      ],
+      [
+       "4. Design diagram",
+       "Register → ProductCatalog, Register → Sale; Sale creates the line"
+      ]
+     ],
+     "reveal": true,
+     "notes": "~12 min, about 3 per row. At step 3, students say where each word of the contract comes from in Figure 3.7: SalesLineItem, Sale, ProductDescription, itemID, quantity are all domain-model names. At step 4: the catalog contains the descriptions, so ask it; the sale contains the lines, so tell it. Unit 4 explains why (GRASP)."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "Realization = how objects carry out a use case",
+      "Use case → SSD → system operations → design sequence diagrams",
+      "First design message = the system event, now to `:Register`",
+      "Contracts use domain-model words",
+      "Everything traces back to a use case step"
+     ],
+     "notes": "~3 min."
+    },
+    {
+     "type": "exit",
+     "questions": [
+      "A design sequence diagram begins with the message `ApplyDiscount(code)` to `:Register`, but no SSD contains `ApplyDiscount`. What does this tell you, and what should the team do?"
+     ],
+     "answers": [
+      "It cannot be traced to any use case step: unrequested work. Ask the owner. If needed, add it to the use case text, SSD and glossary, then keep it; if not, remove it."
+     ],
+     "notes": "~10 min. 3.6 check Q1. Give 4 minutes to write; then discuss two answers."
+    }
+   ]
+  },
+  {
+   "title": "Class diagram and use cases; unit review",
+   "topics": "3.6",
+   "objectives": [
+    "Say where DCD classes, methods, attributes and arrows come from",
+    "Compare the domain model with the design class diagram",
+    "Review the unit with exam questions"
+   ],
+   "notes": "Session 10 of 10 (60 min). DCD from the realization (Figure 3.17), the EndSale try, then a unit review with practice Q8, Q10, Q12. Exit ticket = unit check.",
+   "slides": [
+    {
+     "type": "starter",
+     "tag": "Retrieval · 3.6",
+     "minutes": 5,
+     "questions": [
+      "Explain the difference between the SSD message `EnterItem(itemID, quantity)` to `:System` and the same message to `:Register` in Figure 3.16."
+     ],
+     "answers": [
+      "To `:System` (analysis): the system as a whole must respond; the inside is hidden. To `:Register` (design): which object receives it; the rest shows how Register gets other objects to do the work."
+     ],
+     "notes": "~5 min. 3.6 check Q3."
+    },
+    {
+     "type": "table",
+     "title": "Where the DCD comes from",
+     "tag": "3.6 · Class diagram and use cases",
+     "headers": [
+      "DCD part",
+      "Comes from",
+      "Example"
+     ],
+     "rows": [
+      [
+       "**Classes**",
+       "participants of the sequence diagrams",
+       "Register, ProductCatalog, Sale, SalesLineItem"
+      ],
+      [
+       "**Methods**",
+       "messages a class **receives**",
+       "`MakeLineItem` sent to `:Sale`"
+      ],
+      [
+       "**Attributes**",
+       "mostly the **domain model**",
+       "Sale's `dateTime`, ProductDescription's `price`"
+      ],
+      [
+       "**Navigability**",
+       "who sends messages to whom",
+       "Register → ProductCatalog"
+      ]
+     ],
+     "notes": "~4 min. A DCD shows software classes with attributes, methods and navigability (which class holds a reference to which)."
+    },
+    {
+     "type": "diagram",
+     "title": "DCD for Process Sale (1): Register",
+     "tag": "3.6 · Figure 3.17, part 1",
+     "mermaid": "classDiagram\n  direction LR\n  class Register {\n    +EnterItem(itemID, quantity)\n    +MakeNewSale()\n    +EndSale()\n    +MakePayment(amount)\n  }\n  class ProductCatalog {\n    +GetProductDescription(itemID) ProductDescription\n  }\n  class Sale {\n    -dateTime : DateTime\n    +MakeLineItem(desc, quantity)\n    +GetTotal() Money\n  }\n  Register --> ProductCatalog : catalog\n  Register --> Sale : currentSale",
+     "caption": "Methods from messages; arrows from who calls whom; role names on the arrows.",
+     "notes": "~2 min. Figure 3.17 in two parts. Register receives the four system events, so it has four methods. It sends messages to ProductCatalog and Sale, so it holds references: arrows with role names catalog and currentSale."
+    },
+    {
+     "type": "diagram",
+     "title": "DCD for Process Sale (2): Sale and its lines",
+     "tag": "3.6 · Figure 3.17, part 2",
+     "mermaid": "classDiagram\n  direction LR\n  class Sale {\n    -dateTime : DateTime\n    +MakeLineItem(desc, quantity)\n    +GetTotal() Money\n  }\n  class SalesLineItem {\n    -quantity : int\n    +GetSubtotal() Money\n  }\n  class ProductDescription {\n    -itemID : ItemID\n    -description : string\n    -price : Money\n  }\n  Sale *-- \"1..*\" SalesLineItem : lineItems\n  SalesLineItem --> ProductDescription : description\n  ProductCatalog --> \"1..*\" ProductDescription : descriptions",
+     "caption": "Attributes from the domain model, now with software types (int, string).",
+     "notes": "~2 min. SalesLineItem → ProductDescription: the line item keeps the description it was created with, to get the price for its subtotal. Ask: compared with Figure 3.7, which classes are missing? (Customer, Cashier, Item, Store, Payment in this part.)"
+    },
+    {
+     "type": "table",
+     "title": "Domain model vs design class diagram",
+     "tag": "3.6 · Comparison",
+     "headers": [
+      "",
+      "Domain model (Fig 3.7)",
+      "DCD (Fig 3.17)"
+     ],
+     "rows": [
+      [
+       "Boxes mean",
+       "real-world concepts",
+       "software classes"
+      ],
+      [
+       "Operations",
+       "none",
+       "methods, from messages"
+      ],
+      [
+       "Lines",
+       "named associations, no arrows",
+       "navigable, with role names"
+      ],
+      [
+       "Which classes",
+       "all concepts the business needs",
+       "only those the realized use cases need"
+      ],
+      [
+       "Example",
+       "Customer, Cashier, Item shown",
+       "Customer, Cashier, Item absent"
+      ]
+     ],
+     "caption": "The DCD is not \"the domain model plus methods\".",
+     "notes": "~5 min. Customer is missing because no system operation needs it yet. The DCD may also add software-only classes. Traceability: every class and method exists because some use case needs it (traceability matrix in the notes)."
+    },
+    {
+     "type": "activity",
+     "title": "Pairs: realize EndSale",
+     "mode": "pairs",
+     "minutes": 16,
+     "steps": [
+      "(Done) SSD: `EndSale()`, return `total with taxes`",
+      "(Done) Contract: the current Sale's `isComplete` becomes true",
+      "Which object receives `EndSale` first? Whom must it message, and why?",
+      "Which methods and attributes join the DCD? Which come from the domain model?",
+      "For the 3.5 example sale, what value does the return carry?",
+      "Then: why does `Sale` have `MakeLineItem` but no `GetProductDescription`?"
+     ],
+     "notes": "~16 min. 3.6 try steps 3-5, then 3.6 check Q2. Answers on the next slide."
+    },
+    {
+     "type": "table",
+     "title": "Answers: EndSale and check question 2",
+     "tag": "3.6 try · Answer key",
+     "headers": [
+      "Question",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "Receives `EndSale`",
+       "`Register`; it messages `Sale` (`BecomeComplete()`, `GetTotal()`): the sale knows its lines and state"
+      ],
+      [
+       "DCD additions",
+       "`Register.EndSale()`, `Sale.BecomeComplete()`, `Sale.GetTotal()`, `isComplete : Boolean`"
+      ],
+      [
+       "From the domain model",
+       "`/total`; `isComplete` came from the contract: add it to the domain model too"
+      ],
+      [
+       "Return value",
+       "NPR **418.10** (370.00 + VAT 48.10)"
+      ],
+      [
+       "`MakeLineItem` on Sale",
+       "methods come from messages **received**; `GetProductDescription` goes to `ProductCatalog`"
+      ]
+     ],
+     "notes": "~4 min. Contracts often reveal attributes like isComplete. GetTotal uses SalesLineItem.GetSubtotal()."
+    },
+    {
+     "type": "activity",
+     "title": "Unit review: marking points",
+     "mode": "groups",
+     "minutes": 12,
+     "steps": [
+      "Each group takes one: **Q8**, **Q10** or **Q12**",
+      "Q8: model, types, importance (5 marks)",
+      "Q10: generalization, 100% and Is-a rules, payments (5)",
+      "Q12: sequence diagrams and use cases (5)",
+      "List the marking points with marks",
+      "Compare with the answer key"
+     ],
+     "notes": "~12 min. Groups write their marking points on paper, then compare with the next slide and the answer key in the notes."
+    },
+    {
+     "type": "table",
+     "title": "Marking points from the answer key",
+     "tag": "Practice questions",
+     "headers": [
+      "Q",
+      "Marking points"
+     ],
+     "rows": [
+      [
+       "Q8",
+       "definition (1); by aspect (1.5); by level or form (1); importance (1.5)"
+      ],
+      [
+       "Q10",
+       "generalization defined (1); 100% rule (1); Is-a rule (1); Payment, motivations, abstract (2)"
+      ],
+      [
+       "Q12",
+       "realization (1); scenarios and SSDs (1); one design diagram per event (1.5); example (1); traceability (0.5)"
+      ]
+     ],
+     "notes": "~5 min. Each group reports which points they missed. Q12 example: EnterItem from use case step to SSD to Register, ProductCatalog, Sale."
+    },
+    {
+     "type": "summary",
+     "points": [
+      "DCD classes = sequence diagram participants",
+      "Methods = messages received; arrows = who calls whom",
+      "Attributes mostly from the domain model",
+      "DCD holds only what realized use cases need",
+      "Everything traces back to a use case"
+     ],
+     "notes": "~1 min. Unit 4 opens the black box properly with GRASP."
+    },
+    {
+     "type": "exit",
+     "tag": "Unit check",
+     "questions": [
+      "A domain model shows `Payment` with `amount : Money`, `saleID : Integer` and `Authorize()`. Name the two errors and fix them.",
+      "In one sentence each: what is a system event, and why does the SSD show `:System` and not `:Sale`?"
+     ],
+     "answers": [
+      "`saleID` is a foreign key: replace it with the association Sale *Paid-by* Payment. `Authorize()` is an operation: domain models have none. Keep only `amount : Money`.",
+      "A system event is an external input event an actor sends to the system. The SSD treats the system as a **black box**; `:Sale` is an object inside it (design)."
+     ],
+     "notes": "~4 min. Same ticket as Session 5: compare the results to see what has stuck. Re-teach foreign keys or the black box in Unit 4's first session if many still miss them."
+    }
+   ]
+  }
+ ]
+}
