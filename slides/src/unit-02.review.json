@@ -1,0 +1,13 @@
+{
+  "score": 8,
+  "verdict": "PASS",
+  "issues": [
+    {"severity": "major", "where": "Slides 30, 108, 119, 145 (S2 'Four common mechanisms', S6 'When is a subclass justified?', S7 'One iteration ends in a working increment', S8 'Q13 (c): iteration plan')", "problem": "Algorithm steps written as indented sub-lines get their own numbers and no visible indent, so detail lines show as separate steps (e.g. 7 'mechanisms' instead of 4, '7. then the next iteration starts at step 1').", "fix": "Folded each sub-line into its parent step; the loop-back line moved to the side points.", "fixed": true},
+    {"severity": "minor", "where": "Fill-in Session 2, item 7", "problem": "Labelled 'Exit ticket', but it is the pairs activity (2.2 Check Q3). The guide's exit ticket is different.", "fix": "Relabelled 'Pairs activity'.", "fixed": true},
+    {"severity": "minor", "where": "Fill-in Session 5, item 7", "problem": "The 'Exit ticket' asked about a book's states (Session 6 starter content), not the guide's Session 5 exit ticket.", "fix": "Replaced it with the guide's exit ticket (two structure, two behavior diagrams; hardware nodes) and its answer.", "fixed": true},
+    {"severity": "minor", "where": "Slide 48, Program 2.1 excerpt", "problem": "The excerpt calls GetSubtotal(), which it does not define, so it does not compile even with Program 1.1's classes.", "fix": "Added the notes' GetSubtotal line to the excerpt and updated the highlight and speaker notes.", "fixed": true},
+    {"severity": "minor", "where": "Fill-in Session 7, item 5 ('Lifecycle Architecture in week {{5}}')", "problem": "Week 5 appeared only in the speaker notes, not on any slide.", "fix": "The 13-weeks slide now has the sub-line 'Lifecycle Architecture moves from week 7 to week 5.'", "fixed": true},
+    {"severity": "minor", "where": "Slide 141, group case", "problem": "The guide's step 4 ('one group presents; the others check arrow directions only') was missing.", "fix": "Added it to the last step.", "fixed": true},
+    {"severity": "minor", "where": "Session 7, slides 120-124", "problem": "Table-heavy run (table, algorithm, table, table, table). Figure 2.14 is shown as a table, not as a figure.", "fix": "Tried the notes' mermaid as a diagram slide, but at slide width the 11-node LR flow became unreadably small. Kept the table, which is clearer.", "fixed": false}
+  ]
+}

@@ -1,0 +1,2249 @@
+{
+  "unit": 2,
+  "notes": "Unit 2: Unified Modeling Language (UML). 8 sessions of 60 minutes (6 theory, 2 tutorials). 2.1 what UML is and its history; 2.2 building blocks, class notation and the six relationships; 2.3 the fourteen diagrams; 2.4 include, extend, generalization, specialization; 2.5 iterative development and the UP. Running case: Sagarmatha Mart POS, NPR, VAT 13%. Say once: Larman writes makeNewSale(); we write MakeNewSale().",
+  "map_notes": "Show the plan. Unit 1 gave the ideas of OO; this unit gives the language to draw them (UML) and the process to use them (the Unified Process).",
+  "sessions": [
+    {
+      "title": "What UML is, and its history",
+      "topics": "2.1",
+      "objectives": [
+        "Define UML, model and artifact",
+        "Give the four jobs of UML and what UML is not",
+        "Tell the story from the method wars to UML 2"
+      ],
+      "notes": "Session 1 of 8 (60 min). Today: why software needed one standard notation, what UML is and is not, and how Booch, OMT and OOSE merged into UML. Many dates carry [verify] in the notes; the exam anchors are the three methods, Rational 1994-95, OMG adopts UML 1.1 in 1997, UML 2.x, 2.5.1 latest.",
+      "slides": [
+        {
+          "type": "starter",
+          "questions": [
+            "In Unit 1, `CashPayment`, `CardPayment` and `WalletPayment` formed one kind of hierarchy, and `Sale` with its `SalesLineItem`s formed another. Name the two kinds.",
+            "What are the main outputs of OOA and of OOD? Name two for each.",
+            "In the waterfall model, when does the customer first see working software?"
+          ],
+          "answers": [
+            "The payments form an **is-a** hierarchy (generalization). The sale and its line items form a **part-of** hierarchy (in UML: composition, the filled diamond).",
+            "OOA: use cases and the domain model. OOD: class diagrams and interaction diagrams (such as sequence diagrams).",
+            "Only near the end, after requirements, design and coding are complete and testing begins or the system is delivered."
+          ],
+          "minutes": 5,
+          "notes": "~5 min. Paper, from memory, then compare with a neighbour. Take two answers per question. Q1 comes back in Session 3 (generalization, composition); Q3 comes back in Session 7 (the UP).",
+          "tag": "Before you start"
+        },
+        {
+          "type": "bigidea",
+          "title": "Five students, five notations",
+          "tag": "The big picture · Hook",
+          "statement": "Ramesh draws classes as clouds, Sita as boxes. Bikash's arrows mean \"calls\", Anita's mean \"inherits\". **What would fix this?**",
+          "sub": "Five students, one POS project, one week later nobody can read anyone else's drawing.",
+          "notes": "~4 min. Tell the story: five students build the Sagarmatha Mart POS as their major project. After a week two of them have coded Payment in two different ways. Ask 'What would fix this?' and take three answers without judging. Do not give the answer yet; it is on the next slide."
+        },
+        {
+          "type": "concept",
+          "title": "The fix: one standard set of symbols",
+          "tag": "The big picture",
+          "points": [
+            "An electrician in Pokhara reads a plan drawn in Biratnagar",
+            "Because the **symbols are standard**",
+            "Software needs the same: classes, objects, messages, states",
+            "That standard is **UML**"
+          ],
+          "mermaid": "flowchart TB\n  A[One person draws a design] --> B[Standard symbols]\n  B --> C[Another reads, checks, codes it]",
+          "notes": "~3 min. Compare with the answers the class gave. Engineers in other fields solved this long ago; software needed a standard set of symbols so a design drawn by one person can be read, checked and coded by another. This unit: history, building blocks, diagrams, special relationships, and the Unified Process."
+        },
+        {
+          "type": "bigidea",
+          "title": "What is UML?",
+          "tag": "2.1 · Definition",
+          "statement": "The **Unified Modeling Language (UML)** is a standard graphical language for **visualizing, specifying, constructing and documenting** the artifacts of a software-intensive system.",
+          "sub": "Maintained by the **Object Management Group (OMG)**. Model = a simplified description made for a purpose. Artifact = any information a project produces.",
+          "notes": "~4 min. Students say the definition back. In plain words: UML is a set of standard pictures, with exact meanings, for drawing software. Model: a simplified description of a system, made for a purpose. Artifact: a requirement, a diagram, source code, a test plan. Ask: name three artifacts of a student project (proposal, class diagram, code)."
+        },
+        {
+          "type": "table",
+          "title": "The four jobs of UML",
+          "tag": "2.1 · The four jobs",
+          "headers": [
+            "Job",
+            "What it means",
+            "Sagarmatha Mart example"
+          ],
+          "rows": [
+            [
+              "**Visualizing**",
+              "make the structure visible",
+              "class diagram on the whiteboard: `Sale` holds `SalesLineItem`s"
+            ],
+            [
+              "**Specifying**",
+              "state decisions exactly",
+              "a sale has `1..*` line items, not \"some\""
+            ],
+            [
+              "**Constructing**",
+              "connect models to code",
+              "a tool turns the `Payment` hierarchy into C# skeletons"
+            ],
+            [
+              "**Documenting**",
+              "record for later readers",
+              "a new programmer reads the diagrams before the code"
+            ]
+          ],
+          "caption": "Each job is a reason to draw a diagram.",
+          "notes": "~6 min. Go row by row and ask for one more example from their own projects. Constructing: forward engineering (diagram to code) and reverse engineering (code to diagram); Unit 5 does this. Specifying: '1..*' leaves no room for argument; 'some' does."
+        },
+        {
+          "type": "compare",
+          "title": "Three ways to use UML",
+          "tag": "2.1 · Larman",
+          "left": {
+            "heading": "Sketch and blueprint (this course)",
+            "points": [
+              "**Sketch**: quick, partial, at a whiteboard",
+              "The most common use",
+              "**Blueprint**: detailed diagrams for programmers"
+            ]
+          },
+          "right": {
+            "heading": "UML as a programming language",
+            "points": [
+              "A complete model",
+              "A tool generates the program",
+              "Still rare"
+            ]
+          },
+          "notes": "~3 min. Craig Larman describes three ways to use UML: sketch, blueprint and programming language. This course uses sketches and blueprints. Ask: which way did you use diagrams in your last project? (Usually a sketch, often drawn after the code.)"
+        },
+        {
+          "type": "activity",
+          "title": "Think-pair-share",
+          "mode": "pairs",
+          "minutes": 4,
+          "task": "A friend says: **\"We are using UML, so we don't need a development process.\"** What is wrong with this statement? Think alone (1 min), then agree with your partner on one sentence.",
+          "notes": "~4 min. 2.1 Check Q1. Take two or three pairs. Expected: UML is a language, not a process. It gives symbols and their meaning, but says nothing about which activities to do, in what order, or who does them. The team still needs a process such as the UP or Scrum."
+        },
+        {
+          "type": "table",
+          "title": "What UML is not",
+          "tag": "2.1 · What UML is not",
+          "headers": [
+            "UML is not…",
+            "Because…"
+          ],
+          "rows": [
+            [
+              "a **method** or process",
+              "it gives symbols and meaning only; the UP is a process that *uses* UML"
+            ],
+            [
+              "a **programming language**",
+              "you do not run a class diagram; tools make only skeletons"
+            ],
+            [
+              "a guide to **good design**",
+              "a terrible design can be drawn in perfect UML"
+            ]
+          ],
+          "caption": "UML records the thinking; Units 3 and 4 teach how to think.",
+          "notes": "~3 min. Link back to the think-pair-share. You could use UML inside Scrum or even waterfall. Misconception: 'UML means drawing every diagram in full detail before coding' is one style (blueprint), not a rule of UML."
+        },
+        {
+          "type": "concept",
+          "title": "The method wars, about 1989–1994",
+          "tag": "2.1 · History",
+          "points": [
+            "OO programming spreads: Smalltalk, C++",
+            "Many authors, many OO methods, many notations",
+            "A class: a **cloud** in one book, a **box** in another",
+            "Teams argued about notation, not design",
+            "Three became most popular: **Booch, OMT, OOSE**"
+          ],
+          "image": "notation/cls_class.png",
+          "split": 0.7,
+          "notes": "~3 min. The User Guide reports that the number of methods grew from fewer than 10 to more than 50 in this period [verify]; do not test the number. Others of the time: Coad-Yourdon, Shlaer-Mellor, Fusion. Start drawing the Figure 2.2 timeline on the board now and add to it as you go. The picture is today's UML class box, which came from OMT."
+        },
+        {
+          "type": "table",
+          "title": "The three methods merged into UML",
+          "tag": "2.1 · History",
+          "headers": [
+            "",
+            "Booch method",
+            "OMT",
+            "OOSE"
+          ],
+          "rows": [
+            [
+              "**Author**",
+              "Grady Booch",
+              "James Rumbaugh et al.",
+              "Ivar Jacobson"
+            ],
+            [
+              "**Strength**",
+              "design and construction",
+              "analysis, data-heavy systems",
+              "requirements, use cases"
+            ],
+            [
+              "**Gave UML**",
+              "design notation; packages, components",
+              "class diagram notation",
+              "use cases, use case diagrams"
+            ]
+          ],
+          "caption": "Booch at Rational; OMT at General Electric (1991 book); OOSE at Objectory AB, Sweden (1992 book).",
+          "notes": "~4 min. Booch classes were dashed clouds; OMT classes were boxes. Jacobson's great idea was the use case: describe the system by the stories of how its users use it. Ask: which method gave UML its use cases? (OOSE, Jacobson.)"
+        },
+        {
+          "type": "algorithm",
+          "title": "Unification, 1994–1997",
+          "tag": "2.1 · History",
+          "steps": [
+            "1994: Rumbaugh leaves GE, joins Booch at Rational",
+            "October 1995: draft Unified Method 0.8",
+            "1995: Rational buys Objectory; Jacobson joins with use cases",
+            "The \"three amigos\" unify only the *language*: UML",
+            "1996: UML 0.9 and 0.91",
+            "UML Partners (IBM, HP, Microsoft, Oracle…) offer UML 1.0 to OMG",
+            "November 1997: OMG adopts **UML 1.1** as a standard"
+          ],
+          "points": [
+            "From 1997 UML belongs to the **OMG**, not one company"
+          ],
+          "notes": "~4 min. Add each step to the board timeline. Several dates carry [verify] in the notes (0.8 in October 1995, 0.9/0.91 in 1996, UML 1.0 to OMG January 1997). The anchor for the exam: OMG adopted UML 1.1 in November 1997. The three amigos chose to unify the language, not a full method."
+        },
+        {
+          "type": "table",
+          "title": "A short history of UML",
+          "tag": "2.1 · Figure 2.2",
+          "headers": [
+            "When",
+            "What happened"
+          ],
+          "rows": [
+            [
+              "1989–1994",
+              "method wars: Booch, OMT, OOSE and many more"
+            ],
+            [
+              "1994",
+              "Rumbaugh joins Booch at Rational"
+            ],
+            [
+              "1995",
+              "Unified Method 0.8; Jacobson joins with use cases"
+            ],
+            [
+              "1996",
+              "UML 0.9 and 0.91"
+            ],
+            [
+              "**1997**",
+              "**UML 1.1 adopted by OMG**"
+            ],
+            [
+              "1998–2003",
+              "UML 1.2 to 1.5"
+            ],
+            [
+              "2005",
+              "UML 2.0 released"
+            ],
+            [
+              "2015–2017",
+              "UML 2.5 and 2.5.1"
+            ]
+          ],
+          "caption": "Figure 2.2. UML 2 renamed collaboration → communication diagram and added new diagrams; 14 types since 2.2.",
+          "notes": "~4 min. Finish with growth: minor revisions 1.2 to 1.5 (1998-2003); UML 1.4.2 was also ISO/IEC 19501 (2005) [verify]. UML 2.0 adopted 2003, released 2005 [verify]: more exact, collaboration diagram renamed communication diagram, composite structure, interaction overview and timing diagrams added, package diagram official: 13 types; the 14th, profile diagram, in UML 2.2 [verify]. UML 2.5 (2015) simplified the specification; 2.5.1 (2017) is the latest as of 2026 [verify]. Why it helped: one notation for students, companies and tools (StarUML, Visual Paradigm, draw.io); the three methods cover the whole life cycle; OMG ownership means anyone can use it."
+        },
+        {
+          "type": "activity",
+          "title": "Q8 marking points from memory",
+          "mode": "pairs",
+          "minutes": 6,
+          "steps": [
+            "Q8: *Explain the history of UML, from the method wars to UML 2.* (5 marks)",
+            "Without notes, write the **five** marking points",
+            "Give each point its marks (total 5)",
+            "Then compare with the next slide"
+          ],
+          "notes": "~6 min. Pairs write; walk round. Do not show the next slide until most pairs have five points."
+        },
+        {
+          "type": "table",
+          "title": "Q8: the marking points",
+          "tag": "Q8 · Answer",
+          "headers": [
+            "Marking point",
+            "Marks"
+          ],
+          "rows": [
+            [
+              "The method wars: many OO methods and notations, causing confusion",
+              "1"
+            ],
+            [
+              "Booch, OMT (Rumbaugh), OOSE (Jacobson) with the strength of each",
+              "1.5"
+            ],
+            [
+              "Unification at Rational: Rumbaugh 1994, Jacobson 1995, renamed UML",
+              "1"
+            ],
+            [
+              "Standardization: UML Partners, OMG adopts UML 1.1 in 1997",
+              "1"
+            ],
+            [
+              "UML 2.x: major revision, new diagrams, 2.5.1 latest",
+              "0.5"
+            ]
+          ],
+          "notes": "~2 min. Pairs tick their points. The model answer is in the notes (Answers, Q8); a 5-mark answer is about 250 words."
+        },
+        {
+          "type": "summary",
+          "points": [
+            "UML = standard **language** for visualizing, specifying, constructing, documenting",
+            "A language, **not** a method, not a programming language",
+            "Booch (design) + OMT (analysis) + OOSE (use cases)",
+            "Merged at Rational 1994–1997; **OMG adopts UML 1.1 in 1997**",
+            "UML 2.x today: 14 diagram types, 2.5.1 latest"
+          ],
+          "notes": "~1 min. Key idea of 2.1: UML says how to draw a design, not how to find a good one."
+        },
+        {
+          "type": "exit",
+          "questions": [
+            "Name the three methods merged into UML and their authors.",
+            "Is UML a process? One sentence."
+          ],
+          "answers": [
+            "Booch method (Grady Booch), OMT (James Rumbaugh), OOSE (Ivar Jacobson).",
+            "No: UML is a language (symbols and their meaning); a process such as the UP says what to do, in what order, and who does it."
+          ],
+          "notes": "~4 min. Collect the slips. If many say UML is a process, open Session 2 with the 'What UML is not' table again."
+        }
+      ]
+    },
+    {
+      "title": "Building blocks and class notation",
+      "topics": "2.2",
+      "objectives": [
+        "Name the three building blocks and the four kinds of thing",
+        "Read and write class notation: compartments, visibility, multiplicity",
+        "Use stereotypes, tagged values and constraints"
+      ],
+      "notes": "Session 2 of 8 (60 min). Today: the 'grammar' of UML (things, relationships, diagrams), the class box in detail, and the common mechanisms. Students read Figure 2.4 aloud.",
+      "slides": [
+        {
+          "type": "starter",
+          "questions": [
+            "Which of the three methods merged into UML gave it the use case, and why was that idea important?",
+            "Explain why a standard owned by the OMG was better for the software industry than three competing notations owned by their authors."
+          ],
+          "answers": [
+            "OOSE, by Ivar Jacobson. The use case describes the system from the user's view, as stories of how actors reach goals; it gave UML a way to capture requirements and drive planning and testing.",
+            "One open standard owned by a neutral body lets every tool, book, course and company use the same symbols; no single company controls it, so everyone can adopt it and contribute."
+          ],
+          "minutes": 5,
+          "notes": "~5 min. 2.1 Check Q2 and Q3, from memory. Take two answers each.",
+          "tag": "2.1 Check yourself"
+        },
+        {
+          "type": "bigidea",
+          "title": "Words, rules, sentences",
+          "tag": "2.2 · Definition",
+          "statement": "UML has three building blocks: **things** (the nouns), **relationships** (the verbs) and **diagrams** (the sentences).",
+          "sub": "Notation = the set of graphical symbols used to draw them. \"Sale the line contains item\" is nonsense without rules.",
+          "notes": "~3 min. Open with the English grammar comparison: if you know the words but not the rules, the sentence is nonsense. Things: basic elements (class, use case, package). Relationships: ways things connect (generalization, association). Diagrams: graphical views of a chosen set of things and relationships."
+        },
+        {
+          "type": "diagram",
+          "title": "The building blocks of UML",
+          "tag": "2.2 · Figure 2.3",
+          "mermaid": "flowchart TB\n  B[UML building blocks] --> T[Things]\n  B --> R[Relationships]\n  B --> D[Diagrams]\n  T --> T1[Structural]\n  T --> T2[Behavioral]\n  T --> T3[Grouping]\n  T --> T4[Annotational]\n  R --> R1[Dependency, association,<br/>generalization, realization]\n  D --> D1[Structure and<br/>behavior diagrams]",
+          "caption": "Figure 2.3 (shortened), using the grouping in the User Guide.",
+          "notes": "~4 min. Walk the tree. Four kinds of thing: structural (nouns, static), behavioral (verbs, over time), grouping (package), annotational (note). Four basic relationships, more on them in Session 3. Diagrams: structure and behavior, in Session 5. The full figure in the notes lists the members of each kind of thing."
+        },
+        {
+          "type": "table",
+          "title": "Structural things: the nouns",
+          "tag": "2.2 · Things",
+          "headers": [
+            "Thing",
+            "Drawn as",
+            "POS example"
+          ],
+          "rows": [
+            [
+              "Class",
+              "rectangle with compartments",
+              "`Sale`"
+            ],
+            [
+              "Interface",
+              "«interface» box, or a lollipop",
+              "`ITaxCalculator`"
+            ],
+            [
+              "Use case",
+              "oval",
+              "Process Sale"
+            ],
+            [
+              "Collaboration",
+              "dashed oval",
+              "objects that carry out Process Sale"
+            ],
+            [
+              "Active class",
+              "class box, double side lines",
+              "a `ReceiptPrinter` job queue"
+            ],
+            [
+              "Component",
+              "rectangle with component icon",
+              "`Payments.dll`"
+            ],
+            [
+              "Artifact",
+              "«artifact» rectangle, page icon",
+              "`pos-setup.exe`"
+            ],
+            [
+              "Node",
+              "3-D box (cube)",
+              "counter PC, database server"
+            ]
+          ],
+          "notes": "~5 min. Go row by row; the notes' table shows each symbol. Ask for the POS example before you point at it for class, interface and node. Students do not need to draw active class or collaboration yet."
+        },
+        {
+          "type": "compare",
+          "title": "The other three kinds of thing",
+          "tag": "2.2 · Things",
+          "left": {
+            "heading": "Behavioral things: the verbs",
+            "points": [
+              "**Interaction**: messages among objects (Figure 1.7)",
+              "**State machine**: states and events",
+              "**Activity**: a flow of steps"
+            ]
+          },
+          "right": {
+            "heading": "Grouping and annotational",
+            "points": [
+              "**Package**: folder-like box with a tab",
+              "Sales, Catalog, Payments = three packages",
+              "**Note**: folded-corner box, dashed line to its element"
+            ]
+          },
+          "notes": "~3 min. Package is the only grouping thing; note is the only annotational thing. The Sales, Catalog and Payments modules of Figure 1.5 would be three packages."
+        },
+        {
+          "type": "concept",
+          "title": "A class box: three compartments",
+          "tag": "2.2 · Class notation",
+          "points": [
+            "**Name**, attributes, operations; only the name is required",
+            "Visibility: `+` public, `-` private, `#` protected, `~` package",
+            "`- isComplete : Boolean = false`",
+            "Static: underlined. Abstract: *italics* or `{abstract}`",
+            "Object: sale1043 : Sale, underlined, with values"
+          ],
+          "mermaid": "classDiagram\n  class Sale {\n    -dateTime : DateTime\n    -isComplete : Boolean\n    +MakeLineItem(desc, quantity) void\n    +GetTotal() Money\n  }",
+          "split": 0.55,
+          "notes": "~4 min. The figure leaves out the default '= false' on isComplete (the bullet shows it). Attribute syntax: visibility name : Type [multiplicity] = default. Operation syntax: visibility name(parameter : Type) : ReturnType, e.g. + MakeLineItem(desc : ProductDescription, quantity : Integer). Mermaid writes the return type after the brackets; standard UML writes + GetTotal() : Money. We write operations in C# PascalCase (MakeNewSale); Larman's book writes them in camelCase (makeNewSale): same method."
+        },
+        {
+          "type": "table",
+          "title": "Multiplicity: how many at each end",
+          "tag": "2.2 · Multiplicity",
+          "headers": [
+            "Multiplicity",
+            "Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "`1`",
+              "exactly one",
+              "each line item belongs to exactly 1 sale"
+            ],
+            [
+              "`0..1`",
+              "zero or one",
+              "a sale has 0 or 1 payment (none until paid)"
+            ],
+            [
+              "`*` or `0..*`",
+              "zero or more",
+              "a promotion groups any number of products"
+            ],
+            [
+              "`1..*`",
+              "one or more",
+              "a completed sale has at least 1 line item"
+            ]
+          ],
+          "mono": [
+            0
+          ],
+          "notes": "~3 min. Ask: which multiplicity for 'a student is enrolled in one or more courses'? (1..*). Multiplicity is written at the far end: the number of objects at that end for one object at this end."
+        },
+        {
+          "type": "diagram",
+          "title": "Class notation together",
+          "tag": "2.2 · Figure 2.4",
+          "mermaid": "classDiagram\n  direction LR\n  class Sale {\n    -dateTime : DateTime\n    -isComplete : Boolean\n    +MakeLineItem(desc, quantity) void\n    +GetTotal() Money\n  }\n  class SalesLineItem {\n    -quantity : Integer\n    +GetSubtotal() Money\n  }\n  class ProductDescription {\n    -itemID : Integer\n    -description : String\n    -price : Money\n  }\n  Sale \"1\" *-- \"1..*\" SalesLineItem : contains\n  SalesLineItem \"*\" --> \"1\" ProductDescription : described by",
+          "caption": "Figure 2.4: compartments, visibility, multiplicity, navigability.",
+          "notes": "~4 min. Leave this on screen for the read-aloud activity on the next slide. The open arrowhead on the second line is navigability: a line item can reach its description, but the description keeps no list of line items."
+        },
+        {
+          "type": "activity",
+          "title": "Read Figure 2.4 aloud",
+          "mode": "class",
+          "minutes": 4,
+          "steps": [
+            "One student per line: say it as one English sentence",
+            "Line 1: `Sale` to `SalesLineItem`, with both numbers",
+            "Line 2: `SalesLineItem` to `ProductDescription`",
+            "What does the open arrowhead add?",
+            "What does `-` before `quantity` mean?"
+          ],
+          "notes": "~4 min. Expected: 'One Sale contains one or more SalesLineItems, and owns them.' 'Each SalesLineItem is described by exactly one ProductDescription; a description may describe many line items.' Arrowhead: navigability, the line item can reach the description, not the reverse. '-' means private."
+        },
+        {
+          "type": "algorithm",
+          "title": "Four common mechanisms",
+          "tag": "2.2 · Common mechanisms",
+          "steps": [
+            "**Specifications**: a full description behind every symbol; the box is a view",
+            "**Adornments**: extra marks: visibility, multiplicities, role names, arrows",
+            "**Common divisions**: class/object; interface/implementation",
+            "**Extensibility mechanisms**: extend UML without changing the standard"
+          ],
+          "points": [
+            "Rules make a model **well-formed**: names, scope, visibility, integrity, execution"
+          ],
+          "notes": "~4 min. Specifications: Sale can show all its attributes on one diagram and only its name on another. Common divisions: class and object (Sale and sale1043 : Sale); interface and implementation (ITaxCalculator and VatCalculator). The four common mechanisms work the same way on every diagram. The User Guide groups UML's rules as rules for names, scope (where a name has meaning), visibility (who can see a name), integrity (how things may relate) and execution (what running a dynamic model means)."
+        },
+        {
+          "type": "table",
+          "title": "Three extensibility mechanisms",
+          "tag": "2.2 · Extensibility",
+          "headers": [
+            "Mechanism",
+            "Does what",
+            "Written as"
+          ],
+          "rows": [
+            [
+              "**Stereotype**",
+              "a new kind of element from an existing one",
+              "«interface», «include», «entity»"
+            ],
+            [
+              "**Tagged value**",
+              "a new property of an element",
+              "`{version = 2.1}`, `{author = Sita}`"
+            ],
+            [
+              "**Constraint**",
+              "a rule that must hold",
+              "`{ordered}`, `{quantity >= 1}`"
+            ]
+          ],
+          "caption": "In UML 2, tagged values are properties of a stereotype: «versioned» {version = 2.1}.",
+          "notes": "~4 min. Stereotypes go in guillemets above the name; tagged values and constraints go in braces. Another constraint: {total = sum of line subtotals}. A note can carry a constraint: {a Sale cannot change after isComplete = true}."
+        },
+        {
+          "type": "activity",
+          "title": "One of each for the POS",
+          "mode": "pairs",
+          "minutes": 7,
+          "steps": [
+            "Write one **stereotype** on a POS element",
+            "Write one **tagged value** on a POS element",
+            "Write one **constraint** on a POS element",
+            "Use the right brackets: « » or { }"
+          ],
+          "notes": "~7 min. 2.2 Check Q3. Take three pairs to the board. Model answer: stereotype «interface» on ITaxCalculator; tagged value {version = 2.1} on the Payments package; constraint {quantity >= 1} on SalesLineItem. Check the brackets: guillemets for stereotypes, braces for the other two."
+        },
+        {
+          "type": "compare",
+          "title": "One rule, two notations",
+          "tag": "2.2 · Board drill",
+          "left": {
+            "heading": "UML constraint",
+            "points": [
+              "On `SalesLineItem`:",
+              "`{quantity >= 1}`",
+              "A rule that must always hold"
+            ]
+          },
+          "right": {
+            "heading": "C#: Program 1.3",
+            "points": [
+              "`AddLineItem` checks the same rule",
+              "An **invariant** of `Sale`"
+            ],
+            "code": "if (quantity <= 0)\n    throw new ArgumentOutOfRangeException(\n        nameof(quantity),\n        \"quantity must be at least 1.\");"
+          },
+          "notes": "~5 min. Board drill: the {quantity >= 1} constraint and Program 1.3's invariant are the same rule, written once in UML and once in C#. Ask: what is the other invariant of Program 1.3, and how would you write it as a UML constraint? (Nothing is added after the sale is complete: {a Sale cannot change after isComplete = true}.)"
+        },
+        {
+          "type": "summary",
+          "points": [
+            "Building blocks: **things**, **relationships**, **diagrams**",
+            "Things: structural, behavioral, grouping, annotational",
+            "Class box: name, attributes, operations; `+ - # ~`",
+            "Multiplicity: `1`, `0..1`, `*`, `1..*`",
+            "Extend UML: «stereotype», `{tag = value}`, `{constraint}`"
+          ],
+          "notes": "~1 min. Read with the class."
+        },
+        {
+          "type": "exit",
+          "questions": [
+            "Name the four kinds of thing.",
+            "Write `{quantity >= 1}`: which extensibility mechanism is it?"
+          ],
+          "answers": [
+            "Structural, behavioral, grouping and annotational.",
+            "A constraint: a rule that must hold, written in braces."
+          ],
+          "notes": "~4 min. Collect the slips. Common slip: calling {quantity >= 1} a tagged value; both use braces, but a tagged value is name = value, a property, not a rule."
+        }
+      ]
+    },
+    {
+      "title": "The six relationships, in UML and C#",
+      "topics": "2.2",
+      "objectives": [
+        "Draw the six class relationships with the right end symbol",
+        "Tell aggregation, composition and dependency apart",
+        "Match each relationship to its C# form"
+      ],
+      "notes": "Session 3 of 8 (60 min). Today: the four basic relationships, the six class relationships, Figure 2.5 beside Program 2.1, and the relationship drill page. Hardest idea: any 'has' becomes a diamond, and a parameter becomes an association.",
+      "slides": [
+        {
+          "type": "starter",
+          "questions": [
+            "Name the four kinds of structural thing you remember.",
+            "What is a stereotype?"
+          ],
+          "answers": [
+            "Any four of: class, interface, use case, collaboration, active class, component, artifact, node.",
+            "A new kind of element made from an existing one, written in guillemets: «interface», «include»."
+          ],
+          "minutes": 5,
+          "notes": "~5 min. From memory. Take answers round the room until all eight structural things are named."
+        },
+        {
+          "type": "table",
+          "title": "Four basic relationships",
+          "tag": "2.2 · Relationships",
+          "headers": [
+            "Relationship",
+            "Says",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "**Dependency**",
+              "\"uses\"",
+              "a change in the supplier may affect the client"
+            ],
+            [
+              "**Association**",
+              "\"is connected to\"",
+              "a structural link; objects can reach each other"
+            ],
+            [
+              "**Generalization**",
+              "\"is a kind of\"",
+              "the child inherits the parent's features"
+            ],
+            [
+              "**Realization**",
+              "\"promises and keeps\"",
+              "a class carries out an interface's contract"
+            ]
+          ],
+          "caption": "Aggregation and composition are special associations for whole–part links: six in all.",
+          "notes": "~3 min. Read each meaning. Counting aggregation and composition separately gives six relationships in class diagrams. Learn them as a set."
+        },
+        {
+          "type": "table",
+          "title": "The six class relationships",
+          "tag": "2.2 · Six relationships",
+          "headers": [
+            "Relationship",
+            "Drawn as",
+            "POS example",
+            "Usual C#"
+          ],
+          "rows": [
+            [
+              "Association",
+              "solid line",
+              "Register — ProductCatalog",
+              "a field"
+            ],
+            [
+              "Aggregation",
+              "**hollow** ◇ at whole",
+              "Promotion ◇— Product",
+              "list made elsewhere"
+            ],
+            [
+              "Composition",
+              "**filled** ◆ at whole",
+              "Sale ◆— SalesLineItem",
+              "list it creates"
+            ],
+            [
+              "Generalization",
+              "**hollow △** at parent",
+              "CashPayment → Payment",
+              "`: Payment`"
+            ],
+            [
+              "Realization",
+              "**dashed**, △",
+              "VatCalculator ⇢ ITax…",
+              "`: ITaxCalculator`"
+            ],
+            [
+              "Dependency",
+              "**dashed**, open arrow",
+              "Sale ⇢ ITaxCalculator",
+              "a parameter"
+            ]
+          ],
+          "caption": "The symbol at the end of the line carries the meaning. Product = ProductDescription.",
+          "notes": "~5 min. Association may have an open arrow for direction; usual C# is a field holding a reference. Aggregation in C#: a list of objects made elsewhere; composition: a private list the whole creates itself; dependency: a parameter or local variable. Stress: the symbol at the END of the line carries the meaning. A Promotion is a new class: a group of products on special offer, such as a 'Dashain offer'. Biscuits exist whether or not they are in the offer, and the same biscuits may be in two offers at once: the parts are shared, so the diamond is hollow. Draw each end symbol on the board as you go."
+        },
+        {
+          "type": "warning",
+          "title": "The triangle sits at the parent",
+          "tag": "2.2 · Common mistake",
+          "wrong": {
+            "text": "\"The generalization arrow points from parent to child, because inheritance flows down.\""
+          },
+          "right": {
+            "text": "The hollow triangle is always at the **parent**: the child points to what it is a kind of.",
+            "code": "CashPayment --|> Payment"
+          },
+          "notes": "~2 min. Read every arrow as a sentence from its tail: 'CashPayment is a kind of Payment'. The triangle is where the sentence ends."
+        },
+        {
+          "type": "compare",
+          "title": "Hollow or filled diamond?",
+          "tag": "2.2 · Common mistake",
+          "left": {
+            "heading": "Aggregation ◇: shared parts",
+            "points": [
+              "Parts live on their own",
+              "A part may be in two wholes",
+              "A product in the Dashain offer"
+            ]
+          },
+          "right": {
+            "heading": "Composition ◆: owned parts",
+            "points": [
+              "The whole creates and owns them",
+              "One whole at a time; die with it",
+              "A line item in one sale"
+            ]
+          },
+          "notes": "~2 min. Two questions: 'Does the whole create and own it, and does it die with the whole?' (filled). 'Does it live on its own and get shared?' (hollow). Neither? Plain association. Only a parameter? Dependency. When unsure, a plain association is safer than a wrong diamond."
+        },
+        {
+          "type": "diagram",
+          "title": "Figure 2.5 (1): the associations",
+          "tag": "2.2 · Figure 2.5",
+          "mermaid": "classDiagram\n  direction LR\n  Register \"1\" --> \"1\" ProductCatalog : looks up in\n  Register \"1\" --> \"0..1\" Sale : current sale\n  ProductCatalog \"1\" --> \"*\" ProductDescription : contains\n  Promotion \"*\" o-- \"*\" ProductDescription : groups\n  Sale \"1\" *-- \"1..*\" SalesLineItem : contains\n  SalesLineItem \"*\" --> \"1\" ProductDescription",
+          "caption": "Figure 2.5, first half: association, aggregation (Promotion), composition (Sale).",
+          "notes": "~2 min. Figure 2.5 is split over two slides so it can be read. Students find association (Register to ProductCatalog), aggregation (Promotion to ProductDescription, hollow diamond) and composition (Sale to SalesLineItem, filled diamond)."
+        },
+        {
+          "type": "diagram",
+          "title": "Figure 2.5 (2): interface and inheritance",
+          "tag": "2.2 · Figure 2.5",
+          "mermaid": "classDiagram\n  direction LR\n  class ITaxCalculator {\n    <<interface>>\n    +TaxFor(amount) Money\n  }\n  class Payment {\n    <<abstract>>\n    +amount : Money\n  }\n  VatCalculator ..|> ITaxCalculator\n  Sale ..> ITaxCalculator : uses\n  CashPayment --|> Payment",
+          "caption": "Figure 2.5, second half: realization, dependency, generalization. Program 2.1 writes the whole model in C#.",
+          "notes": "~2 min. Realization (VatCalculator to ITaxCalculator, dashed with triangle), dependency (Sale to ITaxCalculator, dashed open arrow), generalization (CashPayment to Payment, solid with triangle)."
+        },
+        {
+          "type": "table",
+          "title": "Hand-check Program 2.1 first",
+          "tag": "Program 2.1 · Predict",
+          "lead": "4 noodles @ NPR 25, 2 biscuits @ NPR 45, VAT 13%, cash NPR 500",
+          "headers": [
+            "Step",
+            "Working",
+            "NPR"
+          ],
+          "rows": [
+            [
+              "Subtotal",
+              "4 × 25 + 2 × 45",
+              "190.00"
+            ],
+            [
+              "VAT",
+              "13% of 190",
+              "24.70"
+            ],
+            [
+              "Total",
+              "190 + 24.70",
+              "214.70"
+            ],
+            [
+              "Change",
+              "500 − 214.70",
+              "285.30"
+            ]
+          ],
+          "reveal": true,
+          "mono": [
+            2
+          ],
+          "notes": "~4 min. Students hand-check before each row appears. Program 2.1 prints: '2 line items, total NPR 214.70', 'Cash NPR 500.00, change NPR 285.30', 'Dashain offer: 1 product(s)'."
+        },
+        {
+          "type": "code",
+          "title": "Program 2.1: three relationships in code",
+          "code": "public class Promotion    // aggregation\n{\n  List<ProductDescription> products = new();\n  public void Add(ProductDescription product) =>\n    products.Add(product);  // made elsewhere\n}\npublic class Sale         // composition\n{\n  List<SalesLineItem> lineItems = new();\n  public void MakeLineItem(\n      ProductDescription product, int quantity) =>\n    lineItems.Add(new SalesLineItem(product, quantity));\n  public decimal GetSubtotal() =>\n    lineItems.Sum(item => item.GetSubtotal());\n  public decimal GetTotal(ITaxCalculator tax) =>\n    GetSubtotal() + tax.TaxFor(GetSubtotal());\n}",
+          "highlight": [
+            5,
+            12,
+            15,
+            16
+          ],
+          "callouts": [
+            "`Promotion.Add`: receives a product made elsewhere: **shared**",
+            "`MakeLineItem`: the sale creates its own lines: **owned**",
+            "`GetTotal(tax)`: no field, only a parameter: **dependency**"
+          ],
+          "notes": "~3 min. Shortened excerpt of Program 2.1: the fields are private readonly in the full program (Name, Count and LineCount left out; SalesLineItem comes from Program 1.1; full program in the notes). Point at Promotion.Add (shared), MakeLineItem (owned), GetTotal(tax) (dependency). Sale keeps no ITaxCalculator field; it uses one only during a method call."
+        },
+        {
+          "type": "question",
+          "tag": "ConcepTest 1",
+          "question": "In Program 2.1, `Sale.GetTotal(ITaxCalculator tax)` uses the calculator passed in, and `Sale` has no field of that type. The UML line from `Sale` to `ITaxCalculator` is:",
+          "options": [
+            "Association",
+            "Dependency",
+            "Realization",
+            "Aggregation"
+          ],
+          "answer": "B",
+          "explain": "A **dashed arrow**: the calculator is used only during one call.",
+          "notes": "~7 min. Vote, pairs discuss, vote again. A: thinks any use of another class is a lasting link; an association needs a stored reference. C: confuses 'uses an interface' with 'implements an interface'; only VatCalculator realizes it. D: treats 'the sale needs a calculator' as whole-part."
+        },
+        {
+          "type": "table",
+          "title": "Requirement sentences to UML",
+          "tag": "2.2 · Worked example",
+          "lead": "\"A store has several registers. Each register records sales. A receipt printer prints a sale it is given. Card and wallet payments are payments.\"",
+          "headers": [
+            "Sentence",
+            "Relationship",
+            "Drawn as"
+          ],
+          "rows": [
+            [
+              "A store has several registers",
+              "**composition** (scrapped with the store)",
+              "`Store \"1\" *-- \"1..*\" Register`"
+            ],
+            [
+              "Each register records sales",
+              "**association** (not part of)",
+              "`Register \"1\" -- \"*\" Sale`"
+            ],
+            [
+              "A printer prints a sale it is given",
+              "**dependency** (`Print(sale)`)",
+              "`ReceiptPrinter ..> Sale`"
+            ],
+            [
+              "Card and wallet payments are payments",
+              "**generalization**",
+              "`CardPayment --|> Payment`"
+            ]
+          ],
+          "reveal": true,
+          "mono": [
+            2
+          ],
+          "notes": "~7 min. Classes first (nouns): Store, Register, Sale, ReceiptPrinter, Payment, CardPayment, WalletPayment. Cover each answer; students decide each line first. Row 1: if registers were moved between branches, aggregation would fit better; the words alone do not decide, the domain rule does. Check aloud: 'a register is part of a store' (true), 'a sale is part of a register' (false, so no diamond), 'a card payment is a payment' (true)."
+        },
+        {
+          "type": "activity",
+          "title": "Interactive: the relationship drill",
+          "mode": "class",
+          "minutes": 13,
+          "steps": [
+            "Open `uml-relationship-drill.html` (projected)",
+            "Item 2, the Dashain offer: **vote** hollow or filled diamond, at which end?",
+            "Go through all twelve; the class votes before each click",
+            "For each miss, say the sentence aloud: \"is part of\" / \"is a kind of\""
+          ],
+          "notes": "~13 min. Item 2: hollow diamond at Promotion (the offer shares products that live in the catalog). Keep the pace at about one minute per item. When the class misses one, make them say the 'is part of' or 'is a kind of' sentence before moving on."
+        },
+        {
+          "type": "summary",
+          "points": [
+            "Four basic: dependency, association, generalization, realization",
+            "Six in class diagrams: + aggregation ◇, composition ◆",
+            "Triangle at the **parent**; diamond at the **whole**",
+            "Field → association; parameter only → **dependency**",
+            "Unsure? A plain association beats a wrong diamond"
+          ],
+          "notes": "~1 min. Key idea: the symbol at the end of the line tells you which relationship it is."
+        },
+        {
+          "type": "exit",
+          "questions": [
+            "Draw the end symbols for composition and generalization.",
+            "`Printer.Print(Sale s)`, no fields: which relationship?"
+          ],
+          "answers": [
+            "Composition: filled diamond at the whole. Generalization: hollow triangle at the parent.",
+            "Dependency: a dashed line with an open arrowhead from `Printer` to `Sale`."
+          ],
+          "notes": "~4 min. Collect the slips. If many draw a diamond for the printer, open Session 4 with the 'hollow or filled diamond' questions."
+        }
+      ]
+    },
+    {
+      "title": "Tutorial: relationships practice",
+      "topics": "2.2",
+      "objectives": [
+        "Read class-diagram lines and write their C#",
+        "Write 2-mark answers in 60 words",
+        "Model three links from your own project"
+      ],
+      "notes": "Session 4 of 8 (60 min, tutorial). Practice only, no new content. Pairs. Have the answer key for Q1-Q4 and Q7 ready, and students' phones or laptops for the drill page.",
+      "slides": [
+        {
+          "type": "starter",
+          "questions": [
+            "Explain why the line from `Promotion` to `ProductDescription` has a hollow diamond but the line from `Sale` to `SalesLineItem` has a filled one.",
+            "A class `ReportGenerator` has a method `Print(Sale s)` and no fields. Which relationship joins it to `Sale`, and how is it drawn?"
+          ],
+          "answers": [
+            "A product lives on its own in the catalog and may be in several promotions: **shared**, hollow. A line item is created by its sale and belongs only to it: **owned**, filled.",
+            "Dependency: a dashed line with an open arrowhead from `ReportGenerator` to `Sale`; it uses the sale only during `Print`."
+          ],
+          "minutes": 5,
+          "notes": "~5 min. 2.2 Check Q1 and Q2, from memory.",
+          "tag": "2.2 Check yourself"
+        },
+        {
+          "type": "activity",
+          "title": "Try: read the notation",
+          "mode": "pairs",
+          "minutes": 9,
+          "steps": [
+            "Line 1 (done): a customer holds 0 or more cards; plain association",
+            "Line 2: say it in words. A card is deleted: what happens to its points?",
+            "Line 3: which relationship? Write the C#",
+            "Line 4: which relationship? Write the C#",
+            "Two pairs write theirs on the board"
+          ],
+          "code": "Customer \"1\" -- \"0..*\" LoyaltyCard\nLoyaltyCard \"1\" *-- \"1..*\" PointsEntry\nGoldCard --|> LoyaltyCard\nLoyaltyCard ..> Sale : EarnPointsFrom",
+          "notes": "~9 min. Try box 'Read the notation', items 2 and 3. Walk round; pick two pairs with different answers for the board."
+        },
+        {
+          "type": "table",
+          "title": "Read the notation: answers",
+          "tag": "Try box · Answers",
+          "headers": [
+            "Line",
+            "Relationship",
+            "Meaning / C#"
+          ],
+          "rows": [
+            [
+              "2",
+              "**composition**",
+              "a card owns 1 or more points entries; deleted with the card"
+            ],
+            [
+              "3",
+              "**generalization**",
+              "`public class GoldCard : LoyaltyCard`"
+            ],
+            [
+              "4",
+              "**dependency**",
+              "`public void EarnPointsFrom(Sale sale)`, no `Sale` field"
+            ]
+          ],
+          "notes": "~3 min. Line 2: filled diamond at LoyaltyCard; points entries cannot move to another card. Line 4: the card uses a sale only for a moment."
+        },
+        {
+          "type": "activity",
+          "title": "Short-answer drill: Q3, Q4, Q7",
+          "mode": "individual",
+          "minutes": 10,
+          "steps": [
+            "**Q3:** Differentiate aggregation and composition, one example each",
+            "**Q4:** What is a stereotype in UML? Give two examples",
+            "**Q7:** `Sale` has a private `List<SalesLineItem> lineItems`, creates every line itself, never gives them out. Which relationship, how drawn?",
+            "60 words each; then swap and mark"
+          ],
+          "notes": "~10 min. 2-mark answers: about 60 words each. Then swap with a neighbour and mark with the next slide."
+        },
+        {
+          "type": "table",
+          "title": "Marking Q3, Q4, Q7",
+          "tag": "Q3, Q4, Q7 · Answers",
+          "headers": [
+            "Q",
+            "Key points"
+          ],
+          "rows": [
+            [
+              "Q3",
+              "aggregation: shared parts, e.g. Promotion ◇ products"
+            ],
+            [
+              "Q3",
+              "composition: owned parts, e.g. Sale ◆ line items"
+            ],
+            [
+              "Q4",
+              "new kind of element from an existing one: «interface», «include»"
+            ],
+            [
+              "Q7",
+              "**composition**: filled diamond at Sale, 1 to 1..*"
+            ]
+          ],
+          "notes": "~3 min. Q3: in aggregation the parts can exist without the whole; in composition they are destroyed with it. Q7: the private field is Unit 1's encapsulation; the lines belong to the sale alone and live only as long as it does."
+        },
+        {
+          "type": "activity",
+          "title": "Draw your own: three links",
+          "mode": "individual",
+          "minutes": 20,
+          "steps": [
+            "Open `uml-relationship-drill.html` on your phone or laptop",
+            "Use the **Draw your own** panel",
+            "Draw three links from your own major project",
+            "Justify each in one sentence: \"is part of\", \"is a kind of\", \"uses\"",
+            "Show a neighbour; they check the end symbols"
+          ],
+          "notes": "~20 min. Walk round and ask each student to read one link aloud as a sentence. Watch for a diamond on every 'has', and for triangles drawn at the child."
+        },
+        {
+          "type": "activity",
+          "title": "Two-minute quiz: Q2 and Q1",
+          "mode": "individual",
+          "minutes": 5,
+          "steps": [
+            "**Q2:** List the three kinds of building blocks of UML",
+            "**Q1:** What is UML? Who are the \"three amigos\"?",
+            "Write; then a neighbour marks"
+          ],
+          "notes": "~5 min. 2 minutes writing, then neighbours mark with the next slide."
+        },
+        {
+          "type": "table",
+          "title": "Marking Q2 and Q1",
+          "tag": "Q1, Q2 · Answers",
+          "headers": [
+            "Q",
+            "Answer"
+          ],
+          "rows": [
+            [
+              "Q2",
+              "things, relationships, diagrams"
+            ],
+            [
+              "Q1",
+              "standard language to visualize, specify, construct, document software"
+            ],
+            [
+              "Q1",
+              "three amigos: Booch, Rumbaugh, Jacobson"
+            ]
+          ],
+          "notes": "~2 min. Q2 full answer: things (structural, behavioral, grouping, annotational), relationships (dependency, association, generalization, realization) and diagrams. Q1: the three amigos created UML at Rational Software."
+        },
+        {
+          "type": "summary",
+          "points": [
+            "End symbol = meaning: ◇ shared, ◆ owned, △ kind of",
+            "Dashed + open arrow: dependency (parameter only)",
+            "Dashed + triangle: realization (implements)",
+            "Say every link as a sentence before you draw it"
+          ],
+          "notes": "~1 min. Unit 2 so far: the language. Next: the diagrams."
+        },
+        {
+          "type": "exit",
+          "title": "Preview for Session 5",
+          "questions": [
+            "Bring one question you would ask about a library system."
+          ],
+          "answers": [
+            "Any question about the library: who uses it, what exists, or what happens when. Session 5 matches each kind of question to a UML diagram."
+          ],
+          "notes": "~2 min. Set the preview. Students write the question on a slip and bring it to Session 5."
+        }
+      ]
+    },
+    {
+      "title": "UML diagrams",
+      "topics": "2.3",
+      "objectives": [
+        "Classify the 14 UML 2 diagrams as structure or behavior",
+        "Recognize use case, object, state machine and activity diagrams",
+        "Choose a diagram for a modeling question"
+      ],
+      "notes": "Session 5 of 8 (60 min). Today: diagram vs model, the fourteen diagram types, a tour of four diagrams on the POS, and choosing a diagram by its question. Use students' library questions from Session 4 if time allows.",
+      "slides": [
+        {
+          "type": "starter",
+          "questions": [
+            "Name the six class relationships.",
+            "Draw the end symbol of each."
+          ],
+          "answers": [
+            "Association, aggregation, composition, generalization, realization, dependency.",
+            "Plain line (optional open arrow); hollow diamond at the whole; filled diamond at the whole; hollow triangle at the parent; dashed line with hollow triangle; dashed line with open arrow."
+          ],
+          "minutes": 5,
+          "notes": "~5 min. Students draw on paper; one student draws all six on the board."
+        },
+        {
+          "type": "bigidea",
+          "title": "One house, many plans",
+          "tag": "2.3 · Hook",
+          "statement": "An architect in Bhaktapur draws a floor plan, an elevation, an electrical plan and a plumbing plan. **Why not one picture?**",
+          "sub": "Software too: what the POS is made of, what it does, in what order.",
+          "notes": "~3 min. Take two answers. Each plan shows the same house from one angle, for one reader. No single picture can show what the POS is made of, what it does, and in what order."
+        },
+        {
+          "type": "bigidea",
+          "title": "Diagram, view, structure, behavior",
+          "tag": "2.3 · Definition",
+          "statement": "A **diagram** is a graphical view of a set of model elements. **Structure diagrams** show what exists; **behavior diagrams** show what happens over time.",
+          "sub": "Each diagram is a view (projection) of the model, chosen for one purpose.",
+          "notes": "~3 min. Usually drawn as nodes (things) joined by paths (relationships). Structure diagrams: the static parts, what exists and how it is connected. Behavior diagrams: the dynamic parts."
+        },
+        {
+          "type": "compare",
+          "title": "Model vs diagram",
+          "tag": "2.3 · Model and diagram",
+          "left": {
+            "heading": "Model",
+            "points": [
+              "The **full** description of the system",
+              "`Sale` exists **once**",
+              "All its attributes, operations, relationships"
+            ]
+          },
+          "right": {
+            "heading": "Diagram",
+            "points": [
+              "Shows **part** of the model",
+              "`Sale` may appear on **ten** diagrams",
+              "Removing it from one does not delete it"
+            ]
+          },
+          "notes": "~4 min. Figure 2.4 shows Sale with attributes; Figure 2.5 shows it with only its name. Both are views of the same model element. Ask: if I hide an attribute on one diagram, is it gone from the system? (No.)"
+        },
+        {
+          "type": "activity",
+          "title": "Sort the fourteen",
+          "mode": "individual",
+          "minutes": 3,
+          "task": "Two columns, **Structure** and **Behavior**. Sort: class, object, package, component, composite structure, deployment, profile, use case, activity, state machine, sequence, communication, interaction overview, timing.",
+          "notes": "~3 min. Alone, on paper, before the next slide reveals the answer. Hint: 7 and 7."
+        },
+        {
+          "type": "compare",
+          "title": "The fourteen diagram types of UML 2.5",
+          "tag": "2.3 · Figure 2.6",
+          "left": {
+            "heading": "Structure diagrams (7)",
+            "points": [
+              "Class, object, package",
+              "Component, composite structure",
+              "Deployment, profile"
+            ]
+          },
+          "right": {
+            "heading": "Behavior diagrams (7)",
+            "points": [
+              "Use case, activity, state machine",
+              "**Interaction diagrams (4):**",
+              "sequence, communication",
+              "interaction overview, timing"
+            ]
+          },
+          "notes": "~3 min. Figure 2.6 in the notes draws this as a tree. Students check their columns. Older UML 1.x books list nine diagrams: class, object, use case, sequence, collaboration, statechart, activity, component and deployment. In UML 2, collaboration became communication and statechart became state machine. 'The nine UML diagrams' in an exam means that older list."
+        },
+        {
+          "type": "table",
+          "title": "Structure diagrams: the question each answers",
+          "tag": "2.3 · Purposes",
+          "headers": [
+            "Diagram",
+            "Question it answers",
+            "POS example"
+          ],
+          "rows": [
+            [
+              "Class",
+              "classes, attributes, operations, relationships?",
+              "Figure 2.4"
+            ],
+            [
+              "Object",
+              "which objects and values at one moment?",
+              "sale 1043 (Figure 2.8)"
+            ],
+            [
+              "Package",
+              "how is the model grouped?",
+              "Sales, Catalog, Payments"
+            ],
+            [
+              "Component",
+              "which software parts, which interfaces?",
+              "`Payments.dll`"
+            ],
+            [
+              "Composite structure",
+              "what is inside one class at run time?",
+              "parts inside a `Register`"
+            ],
+            [
+              "Deployment",
+              "which software on which hardware?",
+              "counter PCs, database server"
+            ],
+            [
+              "Profile",
+              "which stereotypes extend UML?",
+              "«posDevice»"
+            ]
+          ],
+          "notes": "~2 min. Quick read; the notes' table also says which unit teaches each. Composite structure and profile are advanced; recognize only."
+        },
+        {
+          "type": "table",
+          "title": "Behavior diagrams: the question each answers",
+          "tag": "2.3 · Purposes",
+          "headers": [
+            "Diagram",
+            "Question it answers",
+            "POS example"
+          ],
+          "rows": [
+            [
+              "Use case",
+              "who uses the system, for what?",
+              "Cashier → Process Sale"
+            ],
+            [
+              "Activity",
+              "what is the flow of steps?",
+              "steps of Process Sale"
+            ],
+            [
+              "State machine",
+              "which states does one object pass through?",
+              "a `Sale`"
+            ],
+            [
+              "Sequence",
+              "who sends which message, in what order?",
+              "enter item (Figure 1.7)"
+            ],
+            [
+              "Communication",
+              "same, drawn on links, numbered",
+              "enter item, numbered"
+            ],
+            [
+              "Interaction overview",
+              "how do interactions fit into a flow?",
+              "Process Sale as smaller interactions"
+            ],
+            [
+              "Timing",
+              "how do states change against time?",
+              "card reader timeout, 30 s"
+            ]
+          ],
+          "notes": "~2 min. The last four are the interaction diagrams. Interaction overview and timing are advanced."
+        },
+        {
+          "type": "diagram",
+          "title": "Use case diagram",
+          "tag": "2.3 · Figure 2.7",
+          "mermaid": "flowchart LR\n  C[Cashier] --- PS([Process Sale])\n  C --- HR([Handle Returns])\n  M[Store Manager] --- MI([Manage Inventory])\n  subgraph POS[Sagarmatha Mart POS]\n    PS\n    HR\n    MI\n  end\n  PS --- PA[Payment Authorization Service]",
+          "caption": "Figure 2.7 (flowchart approximation). Real UML: actors are stick figures, use cases ovals, boundary a plain rectangle.",
+          "notes": "~4 min. Actors are roles of people or systems outside our system; use cases are ovals inside the system boundary; a line joins an actor to each use case it takes part in. The Payment Authorization Service (the bank or wallet company that approves card and wallet payments) is also an actor: an actor can be another computer system. The real detail is in the written use case text (Unit 3)."
+        },
+        {
+          "type": "concept",
+          "title": "Object diagram: a photo of memory",
+          "tag": "2.3 · Figure 2.8",
+          "points": [
+            "Objects and links at **one moment**",
+            "Same sale as Program 2.1",
+            "Real UML: names **underlined**",
+            "Plain links, no multiplicities"
+          ],
+          "mermaid": "flowchart TB\n  S[\"sale1043 : Sale<br/>isComplete = false\"] --- L1[\"line1 : SalesLineItem<br/>quantity = 4\"]\n  S --- L2[\"line2 : SalesLineItem<br/>quantity = 2\"]\n  L1 --- P1[\"noodles : ProductDescription<br/>itemID = 1001, price = 25\"]\n  L2 --- P2[\"biscuits : ProductDescription<br/>itemID = 1003, price = 45\"]",
+          "split": 0.38,
+          "notes": "~3 min. Figure 2.8 in TB direction. An object diagram shows actual objects, so every count is known: no multiplicities. Useful for checking a class diagram with a concrete case. isComplete is the flag of Program 1.3, which Program 2.1 leaves out. Sequence diagram: Figure 1.7 in Unit 1; a communication diagram shows the same messages on the links, numbered."
+        },
+        {
+          "type": "concept",
+          "title": "State machine diagram of a Sale",
+          "tag": "2.3 · Figure 2.9",
+          "points": [
+            "The life of **one object**",
+            "States: rounded boxes; events on the arrows",
+            "Start: filled circle; end: bullseye",
+            "After `EndSale`: no more items, no way back"
+          ],
+          "mermaid": "stateDiagram-v2\n  [*] --> EnteringItems : MakeNewSale\n  EnteringItems --> EnteringItems : EnterItem\n  EnteringItems --> AwaitingPayment : EndSale\n  AwaitingPayment --> Paid : MakePayment\n  EnteringItems --> Cancelled : Cancel\n  AwaitingPayment --> Cancelled : Cancel\n  Paid --> [*]\n  Cancelled --> [*]",
+          "split": 0.4,
+          "notes": "~4 min. Read Figure 2.9: a sale starts in EnteringItems and stays there while items are entered; EndSale moves it to AwaitingPayment, where no more items are accepted (the rule Program 1.3 checks in code); a payment makes it Paid. Before it is paid, a sale can be Cancelled. These are the state names Unit 4 uses; Unit 4 adds guards."
+        },
+        {
+          "type": "diagram",
+          "title": "Activity diagram (1): entering the items",
+          "tag": "2.3 · Figure 2.10",
+          "caption": "Figure 2.10, first half (flowchart approximation). Real UML: start is a filled circle, actions rounded rectangles.",
+          "mermaid": "flowchart LR\n  A((Start)) --> B[Start new sale]\n  B --> C[Scan item]\n  C --> D{More items?}\n  D -- yes --> C\n  D -- no --> E[End sale, show total]",
+          "notes": "~2 min. Figure 2.10 is split over two slides so it can be read. A flow of actions with decisions; suits business processes and the steps of a use case. The loop back from the decision repeats Scan item."
+        },
+        {
+          "type": "diagram",
+          "title": "Activity diagram (2): taking payment",
+          "tag": "2.3 · Figure 2.10",
+          "caption": "Figure 2.10, second half. Real UML: the branches meet at a merge diamond; the end is a bullseye. Shows *what* steps, not *who*.",
+          "mermaid": "flowchart LR\n  E[End sale, show total] --> F{Payment type?}\n  F -- cash --> G[Take cash, give change]\n  F -- card or wallet --> H[Get authorization]\n  G --> I[Print receipt]\n  H --> I\n  I --> J((End))",
+          "notes": "~2 min. Bars split and join parallel flows (not in this figure). Misconception: an activity diagram is not a sequence diagram turned sideways. Activity: what steps, no owner needed. Sequence: who asks whom. Hold up Figure 1.7 beside this one. Also: a class diagram is not an ER diagram; it also shows operations, generalization, interfaces and navigability."
+        },
+        {
+          "type": "question",
+          "tag": "ConcepTest 2",
+          "question": "The team asks: \"After a refund is paid out, can it still be cancelled?\" Which diagram answers this best?",
+          "options": [
+            "Class diagram",
+            "Sequence diagram",
+            "State machine diagram of `Refund`",
+            "Use case diagram"
+          ],
+          "answer": "C",
+          "explain": "The life of **one object** and which events are allowed in each state.",
+          "notes": "~7 min. Vote, pairs discuss, vote again. A: thinks a status attribute shows the allowed changes; it shows only that the attribute exists. B: thinks 'events in time' means messages between objects. D: mixes up the user's goal with the rules of one object."
+        },
+        {
+          "type": "table",
+          "title": "Which diagram answers the team's question?",
+          "tag": "2.3 · Worked example",
+          "headers": [
+            "The team asks",
+            "Diagram"
+          ],
+          "rows": [
+            [
+              "Who uses the system, and for what?",
+              "**use case**"
+            ],
+            [
+              "When the cashier scans an item, which object asks the catalog for the price?",
+              "**sequence**"
+            ],
+            [
+              "Can a sale take more items after `EndSale`?",
+              "**state machine** of `Sale`"
+            ],
+            [
+              "Which classes do we need, and how are they linked?",
+              "**class**"
+            ],
+            [
+              "App on counter PCs, database on a server: how connected?",
+              "**deployment**"
+            ]
+          ],
+          "reveal": true,
+          "notes": "~8 min. Read each question; the class names the diagram before the row appears. The rule behind every answer: first decide whether the question is about structure (what exists) or behavior (what happens); then pick the diagram whose question matches. For most student projects: class, use case and sequence diagrams, plus a state machine for any object with an important life cycle."
+        },
+        {
+          "type": "summary",
+          "points": [
+            "A diagram is one **view** of one model",
+            "14 types: 7 structure, 7 behavior (4 interaction)",
+            "Structure = what exists; behavior = what happens",
+            "State machine: the life of **one object**",
+            "Pick the diagram whose question matches yours"
+          ],
+          "notes": "~1 min. Read with the class."
+        },
+        {
+          "type": "exit",
+          "questions": [
+            "Name two structure and two behavior diagrams.",
+            "Which diagram shows hardware nodes?"
+          ],
+          "answers": [
+            "Structure: e.g. class, object, package, component, deployment. Behavior: e.g. use case, activity, state machine, sequence.",
+            "The deployment diagram."
+          ],
+          "notes": "~4 min. Collect the slips. Common slip: listing the use case diagram as structure."
+        }
+      ]
+    },
+    {
+      "title": "Include, extend, generalization, specialization",
+      "topics": "2.4",
+      "objectives": [
+        "Use «include» and «extend» with the right arrow direction",
+        "Generalize actors and use cases",
+        "Decide when a subclass is justified"
+      ],
+      "notes": "Session 6 of 8 (60 min). Today: include, extend, actor and use case generalization (Figure 2.11), class generalization and specialization (Figure 2.12, Program 2.2), and the 100% and is-a rules. Hardest idea: «extend» is not Java's extends.",
+      "slides": [
+        {
+          "type": "starter",
+          "questions": [
+            "A library book can be *available*, *on loan*, *reserved* or *lost*. Which diagram shows this and what moves it between states? Why not a class diagram?",
+            "Name the four interaction diagrams of UML 2. Which shows time order most clearly?"
+          ],
+          "answers": [
+            "A state machine diagram of `Book`, with events such as `Issue`, `Return`, `Reserve`, `ReportLost`. A class diagram shows only that `Book` has a `status` attribute.",
+            "Sequence, communication, interaction overview, timing. The sequence diagram: time runs down the page."
+          ],
+          "minutes": 5,
+          "notes": "~5 min. 2.3 Check Q1 and Q3, from memory.",
+          "tag": "2.3 Check yourself"
+        },
+        {
+          "type": "concept",
+          "title": "Include: always, written once",
+          "tag": "2.4 · Include",
+          "points": [
+            "Process Sale and Handle Returns both look up the product",
+            "Write it once: **Look Up Product**",
+            "The base *always* runs it; incomplete without it",
+            "Arrow from **base** to included",
+            "Like calling one function from two places"
+          ],
+          "mermaid": "flowchart TB\n  PS([Process Sale]) -. \"«include»\" .-> LP([Look Up Product])\n  HR([Handle Returns]) -. \"«include»\" .-> LP",
+          "split": 0.55,
+          "notes": "~4 min. Look Up Product: scan the barcode; the system finds the description and price; if the barcode is unknown, the cashier types the item ID. Written twice, it must be fixed twice. At the right step each base says 'Include Look Up Product'. The arrow goes from the base because the base knows about it."
+        },
+        {
+          "type": "concept",
+          "title": "Extend: sometimes, plugged in",
+          "tag": "2.4 · Extend",
+          "points": [
+            "Loyalty card shown before paying: 5% off, add points",
+            "Extension point in Process Sale: *before payment*",
+            "Condition: *[customer shows a membership card]*",
+            "Base is complete and does **not** know it",
+            "Arrow from **extension** to base"
+          ],
+          "mermaid": "flowchart TB\n  LD([Apply Loyalty Discount]) -. \"«extend» before payment\" .-> PS([Process Sale])",
+          "split": 0.55,
+          "notes": "~4 min. Most sales have no card. Process Sale's text does not mention loyalty at all. Why the direction matters: if the shop later adds 'Donate Change to Charity' as another extension, Process Sale does not change at all, much as polymorphism let Unit 1 add a payment type without changing the register."
+        },
+        {
+          "type": "table",
+          "title": "«include» vs «extend»",
+          "tag": "2.4 · Include and extend",
+          "headers": [
+            "Criterion",
+            "«include»",
+            "«extend»"
+          ],
+          "rows": [
+            [
+              "Always performed?",
+              "yes, every time",
+              "no, only when a condition holds"
+            ],
+            [
+              "Arrow direction",
+              "base → included",
+              "extending → base"
+            ],
+            [
+              "Base knows the other?",
+              "yes",
+              "no"
+            ],
+            [
+              "Base complete alone?",
+              "no",
+              "yes"
+            ],
+            [
+              "Purpose",
+              "reuse common steps",
+              "optional behavior, base unchanged"
+            ],
+            [
+              "Like in code",
+              "a function call",
+              "a plug-in or event handler"
+            ]
+          ],
+          "caption": "The arrow starts at the use case that knows about the other.",
+          "notes": "~5 min. Say: 'the arrow starts at the use case that knows about the other'. POS examples: Process Sale «include» Look Up Product; Apply Loyalty Discount «extend» Process Sale. Misconception: breaking every use case into small included pieces turns the diagram into a function-call chart; use include only for real shared behavior."
+        },
+        {
+          "type": "question",
+          "tag": "ConcepTest 3",
+          "question": "At Sagarmatha Mart, a customer *may* ask for a gift-wrap during Process Sale; Process Sale is complete without it. Which is right?",
+          "options": [
+            "Process Sale «include» Gift Wrap",
+            "Gift Wrap is a generalization of Process Sale",
+            "Gift Wrap «extend» Process Sale, arrow from Gift Wrap",
+            "Process Sale «extend» Gift Wrap"
+          ],
+          "answer": "C",
+          "explain": "Optional behavior plugged in at an extension point; the base does not know it.",
+          "notes": "~7 min. Vote, pairs discuss, vote again. A: confuses optional with always-performed. B: reads «extend» as Java extends. D: right relationship, wrong direction; draws the arrow from the base. Write 'class CashPayment extends Payment' (Java) next to the extend arrow and cross out the link: same word, different meaning."
+        },
+        {
+          "type": "compare",
+          "title": "Generalizing actors and use cases",
+          "tag": "2.4 · Generalization",
+          "left": {
+            "heading": "Actor generalization",
+            "points": [
+              "Supervisor does all a Cashier does",
+              "+ approves refunds above NPR 5,000",
+              "Triangle at **Cashier**",
+              "\"A supervisor is a kind of cashier\""
+            ]
+          },
+          "right": {
+            "heading": "Use case generalization",
+            "points": [
+              "**Make Payment** is general",
+              "Pay by Cash, Card, Wallet are kinds of it",
+              "Triangle at **Make Payment**",
+              "Used less often than include and extend"
+            ]
+          },
+          "notes": "~3 min. Supervisor then takes part in every use case Cashier does, without drawing the lines twice. Each payment child has its own special steps: count change; contact the bank; send a request to the phone. Use use case generalization only when the children really are kinds of the parent."
+        },
+        {
+          "type": "diagram",
+          "title": "Figure 2.11 (1): include, extend, actors",
+          "tag": "2.4 · Figure 2.11",
+          "mermaid": "flowchart LR\n  Sup[Supervisor] -- is a kind of --> Cas[Cashier]\n  Cas --- PS\n  Cas --- HR\n  subgraph POS[Sagarmatha Mart POS]\n    PS([Process Sale])\n    HR([Handle Returns])\n    LP([Look Up Product])\n    LD([\"Apply Loyalty Discount\"])\n    MP([Make Payment])\n    PS -. \"«include»\" .-> LP\n    HR -. \"«include»\" .-> LP\n    PS -. \"«include»\" .-> MP\n    LD -. \"«extend» before payment\" .-> PS\n  end",
+          "caption": "Figure 2.11, first part (flowchart approximation). Real UML: \"is a kind of\" = solid line, hollow triangle at Cashier.",
+          "notes": "~3 min. Figure 2.11 is split over two slides so it can be read. Read it aloud, arrow by arrow, from each tail. In real UML: the 'is a kind of' arrows are unlabelled solid lines with a hollow triangle; «include» and «extend» are dashed open arrows, as drawn; the extension point 'before payment' is listed inside the Process Sale oval; the condition [customer shows a membership card] goes in a note on the «extend» arrow. Pay by Card is left out to save space."
+        },
+        {
+          "type": "diagram",
+          "title": "Figure 2.11 (2): use case generalization",
+          "tag": "2.4 · Figure 2.11",
+          "mermaid": "flowchart LR\n  PS([Process Sale]) -. \"«include»\" .-> MP([Make Payment])\n  PC([Pay by Cash]) -- is a kind of --> MP\n  PW([Pay by Wallet]) -- is a kind of --> MP",
+          "caption": "Figure 2.11, second part. Real UML: hollow triangle at Make Payment. Pay by Card is left out to save space.",
+          "notes": "~2 min. Each child is a kind of Make Payment with its own special steps. Read from each tail: 'Pay by Cash is a kind of Make Payment'."
+        },
+        {
+          "type": "compare",
+          "title": "Two directions of thinking",
+          "tag": "2.4 · Classes",
+          "left": {
+            "heading": "Generalization: bottom-up",
+            "points": [
+              "Cash, card, wallet share amount, time, authorize",
+              "Move common features up",
+              "New superclass `Payment` (abstract)"
+            ]
+          },
+          "right": {
+            "heading": "Specialization: top-down",
+            "points": [
+              "Milk and bread have an expiry date",
+              "20% off on the expiry day",
+              "New subclass for perishables"
+            ]
+          },
+          "notes": "~3 min. The relationship drawn is the same in both cases: a hollow triangle at the superclass. A subclass inherits all attributes, operations and relationships, and may add new ones or override operations. Payment is abstract (name in italics): there is no 'plain payment' at the counter."
+        },
+        {
+          "type": "diagram",
+          "title": "Generalization and specialization of classes",
+          "tag": "2.4 · Figure 2.12",
+          "mermaid": "classDiagram\n  class Payment {\n    <<abstract>>\n    +amount : Money\n    +Authorize()* String\n  }\n  class CashPayment {\n    +ChangeFor(total) Money\n    +Authorize() String\n  }\n  class CardPayment {\n    +lastFour : String\n    +Authorize() String\n  }\n  class WalletPayment {\n    +walletId : String\n    +Authorize() String\n  }\n  Payment <|-- CashPayment\n  Payment <|-- CardPayment\n  Payment <|-- WalletPayment\n  class ProductDescription {\n    +price : Money\n    +PriceOn(day) Money\n  }\n  class PerishableProductDescription {\n    +expiry : Date\n    +PriceOn(day) Money\n  }\n  ProductDescription <|-- PerishableProductDescription",
+          "caption": "Figure 2.12. `*` marks an abstract operation (real UML: italics). {complete, disjoint} can label the payment set.",
+          "notes": "~3 min. Each payment subclass overrides Authorize(). Several subclasses can share one triangle: a generalization set. {complete, disjoint}: every payment is one of the listed kinds (complete) and never two at once (disjoint)."
+        },
+        {
+          "type": "code",
+          "title": "Program 2.2: the subclass changes one operation",
+          "code": "public class PerishableProductDescription\n    : ProductDescription\n{\n  public DateOnly Expiry { get; }    // added attribute\n\n  public PerishableProductDescription(int itemID,\n      string description, decimal price, DateOnly expiry)\n      : base(itemID, description, price) => Expiry = expiry;\n\n  public override decimal PriceOn(DateOnly day) =>\n      day == Expiry ? Math.Round(Price * 0.80m, 2) : Price;\n}\n// superclass: public virtual decimal PriceOn(DateOnly day)\n//                 => Price;",
+          "highlight": [
+            2,
+            4,
+            10,
+            11
+          ],
+          "callouts": [
+            "`: ProductDescription`: specialization",
+            "`Expiry`: **added** attribute",
+            "`override PriceOn`: **changed** behavior",
+            "The loop never asks \"is this perishable?\""
+          ],
+          "notes": "~3 min. Excerpt of Program 2.2 (the list and the full superclass are in the notes). Today is 12 Oct 2026: milk (NPR 110) expires today, bread (NPR 60) in 3 days, biscuits (NPR 45) are not perishable. The loop 'foreach (ProductDescription p in products)' sees only the superclass and prints p.PriceOn(today). Ask: 'what price does the milk print?' before showing the output on the next slide. The override runs by polymorphism (Unit 1)."
+        },
+        {
+          "type": "table",
+          "title": "Predict the output of Program 2.2",
+          "tag": "Program 2.2 · Output",
+          "headers": [
+            "Product",
+            "Why",
+            "Prints"
+          ],
+          "rows": [
+            [
+              "Biscuits",
+              "not perishable",
+              "`Biscuits  NPR  45.00`"
+            ],
+            [
+              "Milk 1 L",
+              "expires today: 80% of 110",
+              "`Milk 1 L  NPR  88.00`"
+            ],
+            [
+              "Bread",
+              "expires in 3 days: full price",
+              "`Bread     NPR  60.00`"
+            ]
+          ],
+          "reveal": true,
+          "notes": "~3 min. Before each row appears, students predict. Milk: 80% of 110 = NPR 88.00. This version of ProductDescription is a stand-alone example; it adds the virtual method that makes specialization possible."
+        },
+        {
+          "type": "algorithm",
+          "title": "When is a subclass justified?",
+          "tag": "2.4 · Larman's rules",
+          "steps": [
+            "**100% rule:** all of the superclass's attributes and associations apply to the subclass (every `Payment` fact fits a `WalletPayment`)",
+            "**Is-a rule:** every member of the subclass is a member of the superclass (every wallet payment *is a* payment)",
+            "**A difference that matters:** extra attributes, extra associations, or handled differently"
+          ],
+          "points": [
+            "\"Large sale\" (over NPR 10,000): passes both rules, nothing extra: use `isLarge` or a check"
+          ],
+          "notes": "~3 min. Both tests must pass, and even then create a subclass only if it differs in a way that matters."
+        },
+        {
+          "type": "table",
+          "title": "Should this be a subclass of Payment?",
+          "tag": "2.4 · Worked example",
+          "headers": [
+            "Proposed subclass",
+            "Tests",
+            "Verdict"
+          ],
+          "rows": [
+            [
+              "Gift voucher payment",
+              "pass; voucher code",
+              "**subclass**"
+            ],
+            [
+              "Payment receipt",
+              "fails is-a",
+              "no: association 1–1"
+            ],
+            [
+              "Large cash payment",
+              "pass; nothing new",
+              "no: a rule in CashPayment"
+            ],
+            [
+              "Supervisor",
+              "an actor",
+              "no: specializes Cashier"
+            ]
+          ],
+          "reveal": true,
+          "notes": "~7 min. The classes are GiftVoucherPayment, PaymentReceipt, LargeCashPayment and Supervisor. Students judge each of the four before the row appears. GiftVoucherPayment: has an amount and pays for a sale (100%), every voucher payment is a payment (is-a), has a voucher code and is authorized by checking the voucher (difference). PaymentReceipt: PaymentReceipt \"1\" -- \"1\" Payment."
+        },
+        {
+          "type": "summary",
+          "points": [
+            "«include»: always, shared; arrow from the **base**",
+            "«extend»: optional, at an extension point; arrow **to** the base",
+            "«extend» is **not** Java's extends",
+            "Generalization (bottom-up), specialization (top-down): same triangle",
+            "Subclass: 100% rule + is-a rule + a real difference"
+          ],
+          "notes": "~1 min. Key idea of 2.4: the arrow starts at the use case that knows about the other."
+        },
+        {
+          "type": "exit",
+          "questions": [
+            "Which way does the «include» arrow point?",
+            "Should `LargeCashPayment` be a subclass? Why?"
+          ],
+          "answers": [
+            "From the base use case to the included use case (Process Sale ⇢ Look Up Product).",
+            "No. It passes the 100% and is-a rules, but has no new attributes or associations and is handled like other cash; at most a rule inside `CashPayment`."
+          ],
+          "notes": "~4 min. Collect the slips. If many reverse the include arrow, start Session 7 with the 'who knows about whom' rule."
+        }
+      ]
+    },
+    {
+      "title": "Iterative development and the Unified Process",
+      "topics": "2.5",
+      "objectives": [
+        "Explain iterative, incremental and timeboxed development",
+        "Name the four UP phases and their milestones",
+        "Plan the milestone weeks of a small project"
+      ],
+      "notes": "Session 7 of 8 (60 min). Today: iterations, the waterfall vs UP comparison, the four UP characteristics, phases and milestones, disciplines, and the up-iterations page. Hardest idea: phases are not disciplines (not waterfall stages).",
+      "slides": [
+        {
+          "type": "starter",
+          "questions": [
+            "A college library has Issue Book and Renew Book; both check whether the member has unpaid fines. Which relationship, and which way is the arrow?",
+            "\"Pay Fine Online\" can happen during Issue Book if the member has fines and wants to pay at once. Include or extend? Explain."
+          ],
+          "answers": [
+            "Include: a use case Check Fines, with «include» arrows from Issue Book and Renew Book to Check Fines.",
+            "Extend: it happens only under a condition, and Issue Book is complete without it. Arrow from Pay Fine Online to Issue Book, at an extension point such as \"fines found\"."
+          ],
+          "minutes": 5,
+          "notes": "~5 min. 2.4 Check Q1 and Q2, from memory.",
+          "tag": "2.4 Check yourself"
+        },
+        {
+          "type": "bigidea",
+          "title": "Eight months to the first look",
+          "tag": "2.5 · Hook",
+          "statement": "In strict waterfall, the owner first sees the POS after **eight months**. The wallet API has changed, VAT has a new exemption, cashiers say the screen is too slow.",
+          "sub": "Could the owner see a working piece in the first month?",
+          "notes": "~2 min. Code 'finished' months ago must change. Ask the class for one way to avoid this; take two answers."
+        },
+        {
+          "type": "concept",
+          "title": "Iterations, iterative, incremental",
+          "tag": "2.5 · Definitions",
+          "points": [
+            "**Iteration**: short, fixed-length; ends in tested, working software",
+            "**Iterative**: repeat and refine with feedback",
+            "**Incremental**: each iteration adds a piece",
+            "**Timeboxing**: the date is fixed; work moves",
+            "Larman: about **2 to 6 weeks** each"
+          ],
+          "notes": "~2 min. Iterative: the first version of Process Sale handles only cash; feedback improves it. Incremental: each iteration adds new pieces, such as wallet payment, then returns. The UP is both: the system grows like a building floor by floor, with each floor usable."
+        },
+        {
+          "type": "algorithm",
+          "title": "One iteration ends in a working increment",
+          "tag": "2.5 · Figure 2.13",
+          "steps": [
+            "Plan the iteration",
+            "Requirements",
+            "Design",
+            "Implement",
+            "Test and integrate",
+            "Working increment; get feedback"
+          ],
+          "points": [
+            "Then the next iteration starts again at step 1 (Figure 2.13 draws a loop)",
+            "Every iteration: all kinds of work, for a small part"
+          ],
+          "notes": "~2 min. Each pass around the loop ends with a system that runs and can be shown to users. Why iterate? Early feedback catches wrong requirements before much code depends on them, and risky parts are tried while there is still time. The cashiers can say 'the screen is too slow' in week 4, not month 8."
+        },
+        {
+          "type": "table",
+          "title": "Waterfall vs iterative and incremental",
+          "tag": "2.5 · Comparison",
+          "headers": [
+            "Criterion",
+            "Waterfall",
+            "Iterative (UP)"
+          ],
+          "rows": [
+            [
+              "Order",
+              "each activity once, in sequence",
+              "all activities in every iteration"
+            ],
+            [
+              "First working software",
+              "near the end",
+              "after one or two iterations"
+            ],
+            [
+              "Changed requirements",
+              "costly; redo finished stages",
+              "absorbed in the next iteration"
+            ],
+            [
+              "Risk",
+              "found late",
+              "attacked early"
+            ],
+            [
+              "Customer feedback",
+              "at the start and the end",
+              "after every iteration"
+            ],
+            [
+              "Progress measured by",
+              "documents finished",
+              "working, tested software"
+            ]
+          ],
+          "notes": "~4 min. Waterfall fits small, very stable, well-understood projects; iterative fits most real projects, where requirements change. Link to Software Engineering: same comparison they meet there."
+        },
+        {
+          "type": "algorithm",
+          "title": "The Unified Process: four characteristics",
+          "tag": "2.5 · The UP",
+          "steps": [
+            "**Use-case driven**: use cases drive planning, design, testing",
+            "**Architecture-centric**: core architecture built and tested early",
+            "**Iterative and incremental**: short timeboxed iterations",
+            "**Risk-driven**: riskiest, most valuable work first"
+          ],
+          "points": [
+            "Three amigos' book, 1999 [verify]; RUP, 1998 [verify]",
+            "This course follows Larman's light, agile UP"
+          ],
+          "notes": "~3 min. Use-case driven: each iteration builds and tests a chosen set of use cases or scenarios. Architecture-centric: layers for user interface, domain logic and database, and later work fits in. Risk-driven: if something is going to fail, it should fail early and cheaply. Do not test the [verify] years."
+        },
+        {
+          "type": "table",
+          "title": "UP phases, iterations and milestones",
+          "tag": "2.5 · Figure 2.14",
+          "headers": [
+            "Phase",
+            "Iterations (POS plan)",
+            "Ends with milestone"
+          ],
+          "rows": [
+            [
+              "**Inception**",
+              "I1",
+              "Lifecycle Objectives"
+            ],
+            [
+              "**Elaboration**",
+              "E1, E2",
+              "Lifecycle Architecture"
+            ],
+            [
+              "**Construction**",
+              "C1, C2, C3",
+              "Initial Operational Capability"
+            ],
+            [
+              "**Transition**",
+              "T1",
+              "Product Release"
+            ]
+          ],
+          "caption": "Figure 2.14 as a table: each phase holds one or more iterations and ends with a milestone (a go/no-go decision).",
+          "notes": "~3 min. Figure 2.14 in the notes draws this as a flow I1 → E1 → E2 → C1 → C2 → C3 → T1 with a milestone after each phase. A milestone is a checkpoint where the team and the customer decide whether to go on. Inception is NOT a requirements phase: it is a quick feasibility study, often a week or two. Elaboration produces real, tested code, not only designs."
+        },
+        {
+          "type": "table",
+          "title": "The four phases",
+          "tag": "2.5 · The four phases",
+          "headers": [
+            "Phase",
+            "Main goal",
+            "Sagarmatha Mart"
+          ],
+          "rows": [
+            [
+              "**Inception**",
+              "vision and feasibility",
+              "agree the scope"
+            ],
+            [
+              "**Elaboration**",
+              "architecture, risks, requirements",
+              "cash sale; wallet test API"
+            ],
+            [
+              "**Construction**",
+              "build the rest",
+              "returns, inventory, loyalty"
+            ],
+            [
+              "**Transition**",
+              "deploy to users",
+              "pilot, train, go live"
+            ]
+          ],
+          "notes": "~4 min. POS column in full: inception agrees scope (sales, returns, inventory, three payment kinds); elaboration builds Process Sale with cash and wallet payment through the real eSewa or Khalti test API, and stabilizes most requirements; construction adds Handle Returns, Manage Inventory, loyalty discount, reports; transition pilots at counter 1, trains cashiers, goes live on all counters. Inception asks: is it worth doing, and roughly what is it? (vision, most use cases named, a few detailed, key risks, rough estimate). Elaboration asks: can we build it, what is the architecture? Construction, usually the longest, builds and tests the rest; IOC = good enough for beta use. Transition: beta tests, fixes, training, data conversion, deployment."
+        },
+        {
+          "type": "table",
+          "title": "Disciplines: the work inside each iteration",
+          "tag": "2.5 · Disciplines",
+          "headers": [
+            "Discipline",
+            "Inception",
+            "Elaboration",
+            "Construction",
+            "Transition"
+          ],
+          "rows": [
+            [
+              "Business Modeling",
+              "High",
+              "Medium",
+              "Low",
+              "Very low"
+            ],
+            [
+              "Requirements",
+              "High",
+              "High",
+              "Low",
+              "Very low"
+            ],
+            [
+              "Analysis and Design",
+              "Low",
+              "High",
+              "Medium",
+              "Low"
+            ],
+            [
+              "Implementation",
+              "Very low",
+              "**Medium**",
+              "High",
+              "Low"
+            ],
+            [
+              "Test",
+              "Very low",
+              "Medium",
+              "High",
+              "**Medium**"
+            ],
+            [
+              "Deployment",
+              "None",
+              "Very low",
+              "Low",
+              "High"
+            ]
+          ],
+          "caption": "Phases are about time; disciplines are about kinds of work. Phases are not disciplines.",
+          "notes": "~5 min. A rough picture of the UP 'hump chart'. Six core disciplines as in the table; three supporting: Configuration and Change Management, Project Management, Environment. Point at Implementation 'Medium' in elaboration and Test 'Medium' in transition: if elaboration has no code, it is not elaboration."
+        },
+        {
+          "type": "question",
+          "tag": "ConcepTest 4",
+          "question": "During the Sagarmatha Mart elaboration phase, which work is done?",
+          "options": [
+            "Only requirements and diagrams",
+            "Only coding: inception finished the requirements",
+            "Requirements, design, coding and testing",
+            "Beta testing and cashier training"
+          ],
+          "answer": "C",
+          "explain": "Core architecture and risky wallet payment built in real code. Every phase has all disciplines; only the **mix** changes.",
+          "notes": "~7 min. Vote, pairs discuss, vote again. A: maps elaboration onto a waterfall 'design phase'. B: thinks inception is the requirements phase. D: confuses elaboration with transition."
+        },
+        {
+          "type": "table",
+          "title": "Plan: 1-week inception, 3-week iterations",
+          "tag": "2.5 · Worked example",
+          "lead": "I1 · E1 E2 · C1 C2 C3 · T1. Predict each milestone week.",
+          "headers": [
+            "Milestone",
+            "Working",
+            "Week"
+          ],
+          "rows": [
+            [
+              "Lifecycle Objectives",
+              "inception, 1 week",
+              "1"
+            ],
+            [
+              "Lifecycle Architecture",
+              "1 + 2 × 3",
+              "7"
+            ],
+            [
+              "Initial Operational Capability",
+              "7 + 3 × 3",
+              "16"
+            ],
+            [
+              "Product Release",
+              "16 + 3",
+              "19"
+            ]
+          ],
+          "reveal": true,
+          "mono": [
+            1,
+            2
+          ],
+          "notes": "~5 min. Class predicts each week before the row appears (1, 7, 16, 19). Rank by risk and value: Process Sale first (core, shapes the architecture); wallet payment early (outside API, big risk); returns and inventory later; loyalty discount last. E1 (weeks 2-4): Process Sale, cash only, end to end with database and receipt printer. E2 (weeks 5-7): card and wallet against the real test API. The owner sees a working cash sale at the end of week 4."
+        },
+        {
+          "type": "activity",
+          "title": "Interactive: up-iterations.html",
+          "mode": "class",
+          "minutes": 10,
+          "steps": [
+            "Set **2 weeks**, press **Apply length**",
+            "Predict: Lifecycle Architecture week? Product Release week?",
+            "Predict: what works when elaboration ends?",
+            "Step with **Next →** and check",
+            "Tick **Compare with waterfall**: first working sale in each plan?"
+          ],
+          "notes": "~10 min. Projected (first check the 3-week plan on the page matches 1, 7, 16, 19). With 2 weeks: Lifecycle Architecture = 1 + 2 × 2 = week 5; Product Release = 1 + 2 × 2 + 3 × 2 + 1 × 2 = week 13. When elaboration ends: Process Sale with cash, and card and wallet payment against the real test API. Read the waterfall week for the first working sale from the page."
+        },
+        {
+          "type": "bigidea",
+          "title": "13 weeks instead of 19",
+          "tag": "Try box · Shorter iterations",
+          "statement": "With 2-week iterations the plan ends in week **13**, not 19. **Is it the same project?**",
+          "notes": "~2 min. Take a quick show of hands, then two reasons. The answer is on the next slide.",
+          "sub": "Lifecycle Architecture moves from week 7 to week 5."
+        },
+        {
+          "type": "warning",
+          "title": "Shorter timeboxes hold less work",
+          "tag": "Try box · Answer",
+          "wrong": {
+            "text": "\"Same project, 6 weeks faster.\""
+          },
+          "right": {
+            "text": "Same number of iterations, each **shorter**, so each holds less work: less is built. The same system needs more iterations, ending about the same week."
+          },
+          "notes": "~1 min. Try box 'Shorter iterations' item 3. 19 - 13 = 6 weeks shorter, but not the same work done faster."
+        },
+        {
+          "type": "summary",
+          "points": [
+            "Iteration: short, timeboxed, ends in working software",
+            "UP: use-case driven, architecture-centric, iterative, risk-driven",
+            "Inception → Elaboration → Construction → Transition",
+            "Milestones: LO, LA, IOC, Product Release",
+            "Phases are **not** disciplines: every phase codes and tests"
+          ],
+          "notes": "~1 min. Read with the class."
+        },
+        {
+          "type": "exit",
+          "questions": [
+            "Name the four phases and the milestone after elaboration.",
+            "Why does risky work go first?"
+          ],
+          "answers": [
+            "Inception, Elaboration, Construction, Transition. Elaboration ends with Lifecycle Architecture.",
+            "So problems are found early and cheaply, while there is still time and money to change the plan (e.g. the wallet API)."
+          ],
+          "notes": "~4 min. Collect the slips. If many still call elaboration the design phase, show the disciplines table again in Session 8."
+        }
+      ]
+    },
+    {
+      "title": "Tutorial: case practice",
+      "topics": "2.4, 2.5",
+      "objectives": [
+        "Model returns with extend and the subclass tests",
+        "Model the bus ticket case (Q13) in groups",
+        "Mark a 10-mark answer with marking points"
+      ],
+      "notes": "Session 8 of 8 (60 min, tutorial). Practice only. Groups of 3-4 for the bus ticket case (Q13). Course rule: a Supervisor approves refunds above NPR 5,000; refunds are paid in cash only.",
+      "slides": [
+        {
+          "type": "starter",
+          "questions": [
+            "Which milestone ends each phase of the UP? What decision is taken at the end of inception?"
+          ],
+          "answers": [
+            "Inception: Lifecycle Objectives. Elaboration: Lifecycle Architecture. Construction: Initial Operational Capability. Transition: Product Release. After inception the customer and team agree scope, main risks and rough cost, and decide to continue or stop."
+          ],
+          "minutes": 5,
+          "notes": "~5 min. 2.5 Check Q3, from memory.",
+          "tag": "2.5 Check yourself"
+        },
+        {
+          "type": "activity",
+          "title": "Try: model returns",
+          "mode": "pairs",
+          "minutes": 7,
+          "steps": [
+            "Done: Handle Returns «include» Look Up Product",
+            "Supervisor approval above NPR 5,000: use case, relationship, arrow, condition?",
+            "`Refund` with subclasses `CashRefund` and `LargeRefund`: justified?",
+            "Apply the 100% rule, the is-a rule, the difference test"
+          ],
+          "notes": "~7 min. Try box 'Model returns', items 2 and 3. Remind: refunds are paid in cash only."
+        },
+        {
+          "type": "compare",
+          "title": "Model returns: answers",
+          "tag": "Try box · Answers",
+          "left": {
+            "heading": "Supervisor approval",
+            "points": [
+              "**Approve Large Refund** «extend» Handle Returns",
+              "Arrow to Handle Returns, at *before refund*",
+              "Condition *[refund > NPR 5,000]*",
+              "Extend: most returns need no approval"
+            ]
+          },
+          "right": {
+            "heading": "Refund subclasses",
+            "points": [
+              "Both pass the 100% and is-a rules",
+              "Cash only: `CashRefund` = `Refund`",
+              "`LargeRefund`: nothing extra; approval is a use case step",
+              "One `Refund` class + a check `amount > 5000`"
+            ]
+          },
+          "notes": "~3 min. The Supervisor actor takes part in Approve Large Refund. Neither subclass differs in a way that matters."
+        },
+        {
+          "type": "bigidea",
+          "title": "Case: the bus ticket system (Q13)",
+          "tag": "In-class activity · Q13",
+          "statement": "Passengers search buses and book seats (Kathmandu–Pokhara). Booking and changing a booking check seat availability. A student discount code is optional. Card or wallet via a payment gateway. A counter agent does all a passenger does, and can cancel any booking.",
+          "sub": "(a) use case diagram · (b) five classes, class diagram · (c) UP iteration plan",
+          "notes": "~2 min. Read the case aloud. A 10-mark question; groups of 3-4."
+        },
+        {
+          "type": "activity",
+          "title": "Group case: 28 minutes",
+          "mode": "groups",
+          "minutes": 28,
+          "steps": [
+            "Alone (5 min): underline actors, use cases, nouns",
+            "(a) 10 min: Passenger, Counter Agent, Payment Gateway; one «include», one «extend»; agent generalization",
+            "Check every arrow: who knows about whom?",
+            "(b) 10 min: five classes; a composition, an association with multiplicities, a generalization",
+            "One sentence each: \"is part of\" / \"is a kind of\"",
+            "(c) 3 min: phases, iterations, first use case and why; one group presents, others check arrows only"
+          ],
+          "notes": "~28 min. Walk round. Step 4 in the guide is 5 min (part (c) in three lines, one group presents, the others check arrow directions only); here part (c) is 3 min and the presentation fits in the 2 min left of the block. Expected: Book Seat and Change Booking «include» Check Seat Availability; Apply Student Discount «extend» Book Seat; Counter Agent is a kind of Passenger; Trip ◆— Seat."
+        },
+        {
+          "type": "table",
+          "title": "Q13 marking points",
+          "tag": "Q13 · Answers",
+          "headers": [
+            "Part",
+            "Marking point",
+            "Marks"
+          ],
+          "rows": [
+            [
+              "(a)",
+              "3 actors, agent → Passenger; «include», «extend», right directions",
+              "3.5"
+            ],
+            [
+              "(b)",
+              "5 classes; composition, association + multiplicities, generalization, justified",
+              "3.5"
+            ],
+            [
+              "(c)",
+              "four UP phases; first use case justified by risk and value",
+              "3"
+            ]
+          ],
+          "notes": "~2 min. Groups mark their own work with the next three slides."
+        },
+        {
+          "type": "diagram",
+          "title": "Q13 (a): use case diagram",
+          "tag": "Q13 · Model answer",
+          "mermaid": "flowchart LR\n  Ag[Counter Agent] -- is a kind of --> Pa[Passenger]\n  Pa --- SB\n  Pa --- BS\n  Pa --- CB\n  Ag --- CA\n  subgraph BTS[Bus Ticket System]\n    SB([Search Buses])\n    BS([Book Seat])\n    CB([Change Booking])\n    CA([Cancel Any Booking])\n    SA([Check Seat Availability])\n    SD([Apply Student Discount])\n    BS -. \"«include»\" .-> SA\n    CB -. \"«include»\" .-> SA\n    SD -. \"«extend» before payment\" .-> BS\n  end\n  BS --- PG[Payment Gateway]",
+          "caption": "Flowchart approximation. Real UML: stick figures, ovals, hollow triangle at Passenger.",
+          "notes": "~3 min. Book Seat and Change Booking always check seat availability: include, arrows from the bases. The discount happens only when a code is entered and Book Seat is complete without it: extend, arrow to Book Seat. Counter Agent inherits every Passenger use case and adds Cancel Any Booking. The Payment Gateway is an outside system actor."
+        },
+        {
+          "type": "diagram",
+          "title": "Q13 (b): class diagram",
+          "tag": "Q13 · Model answer",
+          "mermaid": "classDiagram\n  direction LR\n  class Payment {\n    <<abstract>>\n    +amount : Money\n  }\n  Bus \"1\" --> \"*\" Trip : runs\n  Trip \"1\" *-- \"1..*\" Seat : has\n  Booking \"*\" --> \"1\" Trip : for\n  Booking \"0..1\" --> \"1..*\" Seat : reserves\n  Passenger \"1\" -- \"*\" Booking : makes\n  Booking \"1\" --> \"0..1\" Payment : paid by\n  Payment <|-- CardPayment\n  Payment <|-- WalletPayment",
+          "caption": "A Trip owns its Seats; one passenger makes many bookings; card and wallet are kinds of Payment.",
+          "notes": "~3 min. Composition: a seat on the 7 a.m. Kathmandu-Pokhara trip on one date has no meaning without that trip (filled diamond at Trip). Association: 1 passenger to * bookings; a booking reserves 1..* seats, a seat may be free, so 0..1 at Booking. Generalization: card and wallet pass the 100% and is-a rules and are handled differently."
+        },
+        {
+          "type": "algorithm",
+          "title": "Q13 (c): iteration plan",
+          "tag": "Q13 · Model answer",
+          "steps": [
+            "**Inception** (1 week): vision, use cases, top risks (payment gateway, double booking)",
+            "**Elaboration 1**: Book Seat + Check Seat Availability, end to end",
+            "**Elaboration 2**: payment through the gateway's test system",
+            "**Construction** (2–3): Change Booking, Cancel Any Booking, discount, reports",
+            "**Transition**: pilot on one route, train agents, release"
+          ],
+          "points": [
+            "Build **Book Seat** first: core of the business, shapes the architecture, biggest risk"
+          ],
+          "notes": "~2 min. Book Seat: no bookings, no income; database, seat locking, user interface; two passengers booking the same seat at the same moment. The student discount is low risk and lower value, so it comes late."
+        },
+        {
+          "type": "summary",
+          "points": [
+            "Optional + condition → «extend», arrow to the base",
+            "Shared and always → «include», arrow from the base",
+            "Subclass only with a difference that matters",
+            "Risky, core use case first, in elaboration"
+          ],
+          "notes": "~1 min. Unit 2 done. Unit 3 uses include and extend to write use cases in full, and builds the domain model as a class diagram."
+        },
+        {
+          "type": "exit",
+          "title": "Homework: Q11 or Q12",
+          "questions": [
+            "Q11: Compare the iterative and incremental life cycle with waterfall. Why is the UP called risk-driven? (5 marks, 250 words)",
+            "Q12: Describe the four UP phases with goals, outputs and milestones; explain use-case driven, architecture-centric, iterative and incremental. (10 marks, 500 words)"
+          ],
+          "answers": [
+            "Marking points: waterfall once in sequence (1); short timeboxed iterations with working increments (1.5); three comparisons (1.5); risk-driven with a reason (1).",
+            "Marking points: each phase with goal, outputs and milestone (1.5 × 4); use-case driven (1); architecture-centric (1); iterative and incremental, timeboxing, not waterfall stages (2)."
+          ],
+          "notes": "~4 min. Set Q11 or Q12 as written homework with the word limit (or the canteen assignment idea from the teacher guide)."
+        }
+      ]
+    }
+  ]
+}
